@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Tryout PBM (TO-5) — Latihan & Pembahasan Interaktif</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Tryout PPU (TO-5) — Latihan & Pembahasan Interaktif</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --surface-elevated: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --text: #0f172a;
@@ -37,7 +35,8 @@
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
 
-      --stabilo-bg: linear-gradient(120deg, rgba(254, 240, 138, 0.92) 0%, rgba(253, 224, 71, 0.95) 100%);
+      --stabilo-bg: linear-gradient(120deg, rgba(254, 240, 138, 0.95) 0%, rgba(253, 224, 71, 0.98) 100%);
+      --stabilo-banner-bg: #fefce8;
       --stabilo-underline: #ca8a04;
       --stabilo-shadow: rgba(234, 179, 8, 0.25);
 
@@ -46,12 +45,10 @@
 
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.14);
+      --shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.16);
       --radius-lg: 18px;
       --radius-md: 12px;
-      --radius-sm: 9px;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     [data-theme="dark"] {
@@ -59,6 +56,7 @@
       --surface: #111827;
       --surface-soft: #1e293b;
       --surface-elevated: #172033;
+      --topbar-bg: rgba(17, 24, 39, 0.94);
       --border: #1f2937;
       --border-strong: #334155;
       --text: #f1f5f9;
@@ -83,7 +81,8 @@
       --danger-soft: rgba(239, 68, 68, 0.14);
       --danger-border: rgba(248, 113, 113, 0.35);
 
-      --stabilo-bg: linear-gradient(120deg, rgba(250, 204, 21, 0.28) 0%, rgba(234, 179, 8, 0.36) 100%);
+      --stabilo-bg: linear-gradient(120deg, rgba(250, 204, 21, 0.3) 0%, rgba(234, 179, 8, 0.38) 100%);
+      --stabilo-banner-bg: rgba(250, 204, 21, 0.1);
       --stabilo-underline: #facc15;
       --stabilo-shadow: rgba(250, 204, 21, 0.22);
 
@@ -110,8 +109,18 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input {
+    button {
       font-family: inherit;
+    }
+
+    #errorNotice {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border-bottom: 1px solid #fecaca;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     /* Top Navbar */
@@ -119,9 +128,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -147,15 +156,16 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #6d28d9 100%);
       color: #fff;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
       font-size: 14px;
       letter-spacing: 0.02em;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
     }
 
     .brand-text h1 {
@@ -163,9 +173,6 @@
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .brand-text p {
@@ -182,7 +189,6 @@
       flex-wrap: wrap;
     }
 
-    /* Segmented Mode Switch */
     .mode-switch {
       display: inline-flex;
       background: var(--surface-soft);
@@ -264,7 +270,6 @@
       background: var(--primary);
     }
 
-    /* Progress Bar thin line */
     .top-progress-track {
       height: 3px;
       background: var(--border);
@@ -274,11 +279,11 @@
     .top-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      background: linear-gradient(90deg, #0284c7, #7c3aed);
       transition: width 0.35s ease;
     }
 
-    /* Main Layout */
+    /* Main Workspace */
     .workspace {
       max-width: 1440px;
       margin: 0 auto;
@@ -289,7 +294,7 @@
       align-items: start;
     }
 
-    /* Passage Panel (Left on Desktop, Top on Mobile) */
+    /* Passage Panel */
     .passage-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -374,11 +379,10 @@
       cursor: pointer;
     }
 
-    /* Stabilo Legend Bar */
     .stabilo-banner {
       display: none;
       padding: 9px 20px;
-      background: color-mix(in srgb, #fef08a 38%, var(--surface));
+      background: var(--stabilo-banner-bg);
       border-bottom: 1px solid var(--border);
       font-size: 12px;
       font-weight: 600;
@@ -387,10 +391,6 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-    }
-
-    [data-theme="dark"] .stabilo-banner {
-      background: rgba(250, 204, 21, 0.1);
     }
 
     .stabilo-banner.visible {
@@ -426,10 +426,17 @@
       border-bottom: 2px dashed var(--err-hl-line);
     }
 
+    .swatch-clue {
+      width: 16px;
+      height: 11px;
+      border-radius: 3px;
+      background: rgba(124, 58, 237, 0.14);
+      border-bottom: 2px solid var(--bahas);
+    }
+
     .refocus-btn {
-      border: none;
-      background: var(--surface);
       border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text);
       font-size: 11.5px;
       font-weight: 700;
@@ -488,34 +495,44 @@
       font-weight: 700;
       color: var(--primary);
       vertical-align: super;
-      margin-right: 1px;
+      margin-right: 2px;
     }
 
-    .s-paren {
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .order-list-passage {
+    .lang-card-list {
       list-style: none;
       padding: 0;
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .order-list-passage li {
-      padding: 10px 14px;
-      border-radius: 10px;
+    .lang-card-list li {
+      padding: 13px 16px;
+      border-radius: 12px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       text-align: left;
     }
 
-    /* Dynamic Stabilo Highlights */
+    .lang-id {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .lang-tr {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Dynamic Stabilo */
     .hl-node {
-      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
       border-radius: 4px;
     }
 
@@ -523,10 +540,9 @@
       background: var(--stabilo-bg);
       border-bottom: 2.5px solid var(--stabilo-underline);
       padding: 1px 4px;
-      margin: 0 -2px;
       box-shadow: 0 2px 10px var(--stabilo-shadow);
       color: var(--text);
-      animation: stabiloPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: stabiloPop 0.4s ease;
     }
 
     .hl-node.active-err {
@@ -535,19 +551,16 @@
       padding: 1px 3px;
       border-radius: 4px;
       color: var(--text);
-      animation: stabiloPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hl-node.active-stabilo .hl-node.active-err {
-      background: rgba(239, 68, 68, 0.22);
-      border-bottom: 2.5px dashed var(--err-hl-line);
-      padding: 0 3px;
+      animation: stabiloPop 0.4s ease;
     }
 
     .hl-node.active-clue {
       border-bottom: 2px solid var(--bahas);
       background: rgba(124, 58, 237, 0.12);
-      padding: 0 3px;
+      padding: 1px 3px;
+      border-radius: 4px;
+      color: var(--text);
+      animation: stabiloPop 0.4s ease;
     }
 
     .inline-cue {
@@ -558,7 +571,6 @@
       border-radius: 999px;
       margin: 0 4px;
       vertical-align: middle;
-      letter-spacing: 0.01em;
     }
 
     .inline-cue.show {
@@ -568,16 +580,14 @@
       background: var(--bahas);
       color: #fff;
       box-shadow: 0 2px 6px rgba(109, 40, 217, 0.3);
-      animation: stabiloPop 0.35s ease;
     }
 
     @keyframes stabiloPop {
-      0% { transform: scale(0.985); filter: brightness(1.15); }
-      50% { filter: brightness(1.06); }
-      100% { transform: scale(1); filter: brightness(1); }
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
     }
 
-    /* Right Panel: Question + Navigator + Bahas */
+    /* Right Panel */
     .question-column {
       display: flex;
       flex-direction: column;
@@ -585,7 +595,6 @@
       min-width: 0;
     }
 
-    /* Compact Question Strip */
     .q-strip-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -620,7 +629,6 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
-      position: relative;
     }
 
     .q-pill:hover {
@@ -657,16 +665,14 @@
     .q-pill.current.correct {
       background: var(--success);
       border-color: var(--success);
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.35);
     }
 
     .q-pill.current.wrong {
       background: var(--danger);
       border-color: var(--danger);
-      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
     }
 
-    /* Main Question Card */
+    /* Question Card */
     .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -729,42 +735,24 @@
       margin-bottom: 18px;
     }
 
-    .q-insert-quote {
-      margin: 12px 0;
-      padding: 12px 15px;
-      border-left: 3.5px solid var(--primary);
-      background: var(--surface-soft);
-      border-radius: 0 10px 10px 0;
-      font-style: italic;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .q-order-box {
-      margin: 12px 0 4px;
-      padding: 12px 14px;
+    .q-lang-box {
+      margin: 0 0 14px;
+      padding: 13px 15px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 14.2px;
-      font-weight: 500;
-      line-height: 1.68;
+      font-size: 14.5px;
+      line-height: 1.75;
     }
 
-    .q-order-box ol {
-      margin: 0;
-      padding-left: 20px;
+    .q-lang-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 3px 0;
     }
 
-    .q-order-box li {
-      margin-bottom: 6px;
-    }
-
-    .q-order-box li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Options List */
     .options-list {
       display: flex;
       flex-direction: column;
@@ -803,17 +791,16 @@
       color: var(--text-secondary);
       font-weight: 800;
       font-size: 13px;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       margin-top: 1px;
-      transition: all 0.16s ease;
     }
 
     .option-btn.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
     }
 
     .option-btn.selected .option-key {
@@ -854,92 +841,8 @@
       align-self: center;
     }
 
-    .option-status.ok {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .option-status.no {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    /* Short Answer Input (Isian Singkat) */
-    .short-answer-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .short-answer-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .short-input {
-      flex: 1;
-      min-width: 140px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 700;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .short-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-
-    .short-input.is-correct {
-      border-color: var(--success);
-      background: var(--success-soft);
-    }
-
-    .short-input.is-wrong {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-    }
-
-    .short-hint {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .quick-num-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .quick-num-btn {
-      min-width: 36px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-
-    .quick-num-btn:hover, .quick-num-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .option-status.ok { background: var(--success); color: #fff; }
+    .option-status.no { background: var(--danger); color: #fff; }
 
     /* Action Bar */
     .q-actions {
@@ -965,7 +868,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s ease;
     }
 
     .nav-btn:hover:not(:disabled) {
@@ -992,12 +894,6 @@
       align-items: center;
       gap: 7px;
       box-shadow: 0 6px 16px rgba(109, 40, 217, 0.28);
-      transition: all 0.18s ease;
-    }
-
-    .bahas-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.36);
     }
 
     .bahas-cta.is-open {
@@ -1015,16 +911,10 @@
       border: 1.5px solid var(--bahas-border);
       background: var(--surface-elevated);
       overflow: hidden;
-      animation: slideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .bahas-panel.open {
       display: block;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .bahas-top {
@@ -1119,7 +1009,7 @@
       margin-top: 14px;
       padding: 9px 12px;
       border-radius: 10px;
-      background: color-mix(in srgb, #fef08a 40%, var(--surface-soft));
+      background: var(--stabilo-banner-bg);
       border: 1px solid #facc15;
       font-size: 12.8px;
       font-weight: 600;
@@ -1131,20 +1021,18 @@
       flex-wrap: wrap;
     }
 
-    [data-theme="dark"] .hl-inline-tip {
-      background: rgba(250, 204, 21, 0.12);
-      border-color: rgba(250, 204, 21, 0.4);
-    }
-
     /* Mobile Bottom Sticky Bar */
     .mobile-bottom-bar {
       display: none;
     }
 
-    /* Modal (Score & Mobile Navigator) */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
       z-index: 60;
@@ -1169,7 +1057,6 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: slideDown 0.22s ease;
     }
 
     .modal-head {
@@ -1264,11 +1151,11 @@
       flex-wrap: wrap;
     }
 
-    /* Responsive Adjustments for Tablet & Mobile (HP) */
+    /* Mobile Responsive */
     @media (max-width: 1023px) {
       .workspace {
         grid-template-columns: 1fr;
-        padding: 12px 12px 90px;
+        padding: 12px 12px 92px;
         gap: 12px;
       }
 
@@ -1314,7 +1201,7 @@
         left: 0;
         right: 0;
         z-index: 45;
-        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        background: var(--topbar-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-top: 1px solid var(--border);
@@ -1363,10 +1250,7 @@
         padding: 10px 12px;
       }
 
-      .brand-text p {
-        display: none;
-      }
-
+      .brand-text p,
       .progress-pill {
         display: none;
       }
@@ -1387,30 +1271,31 @@
   </style>
 </head>
 <body>
-  <!-- Top Bar -->
+  <div id="errorNotice"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-badge">PBM</div>
+        <div class="brand-badge">PPU</div>
         <div class="brand-text">
-          <h1>Tryout Prosus Inten — TO-5 (2026/2027)</h1>
-          <p>Pemahaman Bacaan dan Menulis • 20 Soal Lengkap + Auto-Stabilo</p>
+          <h1>Tryout Prosus Inten — PPU TO-5 (2026/2027)</h1>
+          <p>Pengetahuan dan Pemahaman Umum • 20 Soal + Auto-Stabilo</p>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <div class="progress-pill" id="progressPill" title="Jumlah soal yang sudah dijawab">
+        <div class="progress-pill" id="progressPill">
           <span class="progress-dot"></span>
           <span id="progressText">0/20 Terjawab</span>
         </div>
 
         <div class="mode-switch" role="group" aria-label="Pilih mode belajar">
-          <button class="mode-btn active" data-mode="latihan" id="btnModeLatihan">Latihan</button>
-          <button class="mode-btn" data-mode="bahas" id="btnModeBahas">✨ Mode Bahas</button>
+          <button type="button" class="mode-btn active" data-mode="latihan" id="btnModeLatihan">Latihan</button>
+          <button type="button" class="mode-btn" data-mode="bahas" id="btnModeBahas">✨ Mode Bahas</button>
         </div>
 
-        <button class="icon-btn primary-pill" id="btnScoreModal">📊 Skor</button>
-        <button class="icon-btn" id="btnTheme" title="Ganti Tema Gelap/Terang">🌙</button>
+        <button type="button" class="icon-btn primary-pill" id="btnScoreModal">📊 Skor</button>
+        <button type="button" class="icon-btn" id="btnTheme" title="Ganti Tema Gelap/Terang">🌙</button>
       </div>
     </div>
     <div class="top-progress-track">
@@ -1418,9 +1303,8 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="workspace">
-    <!-- Left / Top Passage Column -->
+    <!-- Panel Teks Bacaan -->
     <section class="passage-card" aria-label="Teks Bacaan">
       <div class="passage-header">
         <div class="passage-meta">
@@ -1428,58 +1312,52 @@
           <span class="teks-instruction" id="teksInstruction">Untuk Soal 01 s.d. 03</span>
         </div>
         <div class="passage-tools">
-          <button class="font-btn" id="btnFontDown" title="Perkecil Teks">A-</button>
-          <button class="font-btn" id="btnFontUp" title="Perbesar Teks">A+</button>
-          <button class="mobile-expand-btn" id="btnMobileExpand">⤢ Perbesar Teks</button>
+          <button type="button" class="font-btn" id="btnFontDown" title="Perkecil Teks">A-</button>
+          <button type="button" class="font-btn" id="btnFontUp" title="Perbesar Teks">A+</button>
+          <button type="button" class="mobile-expand-btn" id="btnMobileExpand">⤢ Perbesar Teks</button>
         </div>
       </div>
 
       <div class="stabilo-banner" id="stabiloBanner">
         <div class="legend-items">
-          <span class="legend-chip"><span class="swatch-stabilo"></span> Bukti / Target Jawaban</span>
-          <span class="legend-chip"><span class="swatch-err"></span> Bagian Salah / Diperbaiki</span>
+          <span class="legend-chip"><span class="swatch-stabilo"></span> Bukti / Kunci</span>
+          <span class="legend-chip"><span class="swatch-clue"></span> Pembanding</span>
+          <span class="legend-chip"><span class="swatch-err"></span> Kesalahan</span>
         </div>
-        <button class="refocus-btn" id="btnRefocusStabilo">🎯 Sorot ke Teks</button>
+        <button type="button" class="refocus-btn" id="btnRefocusStabilo">🎯 Sorot ke Teks</button>
       </div>
 
-      <div class="passage-body" id="passageBody">
-        <!-- Rendered dynamically -->
-      </div>
+      <div class="passage-body" id="passageBody"></div>
     </section>
 
-    <!-- Right / Bottom Question Column -->
+    <!-- Panel Soal & Pembahasan -->
     <section class="question-column">
-      <!-- Desktop Question Navigator -->
       <div class="q-strip-card">
         <div class="q-strip-head">
-          <span>Navigasi Soal (01 – 20)</span>
-          <span id="stripSummary">Klik nomor untuk berpindah</span>
+          <span>Navigasi Soal PPU (01 – 20)</span>
+          <span>Klik nomor untuk berpindah</span>
         </div>
         <div class="q-grid" id="desktopQGrid"></div>
       </div>
 
-      <!-- Active Question Card -->
       <article class="question-card" id="questionCard">
         <div class="q-header">
           <div class="q-badge-group">
             <span class="q-number-badge" id="qNumberBadge">Soal 01</span>
-            <span class="q-topic-badge" id="qTopicBadge">EYD V • Huruf Kapital</span>
+            <span class="q-topic-badge" id="qTopicBadge">Kelogisan Kalimat</span>
           </div>
           <span class="q-type-badge" id="qTypeBadge">Pilihan Ganda</span>
         </div>
 
         <div class="q-stem" id="qStem"></div>
-
         <div id="qInteractionArea"></div>
 
-        <!-- Desktop Action Buttons -->
         <div class="q-actions">
-          <button class="nav-btn" id="btnPrev">← Sebelumnya</button>
-          <button class="bahas-cta" id="btnToggleBahas">✨ Bahas Soal Ini</button>
-          <button class="nav-btn" id="btnNext">Selanjutnya →</button>
+          <button type="button" class="nav-btn" id="btnPrev">← Sebelumnya</button>
+          <button type="button" class="bahas-cta" id="btnToggleBahas">✨ Bahas Soal Ini</button>
+          <button type="button" class="nav-btn" id="btnNext">Selanjutnya →</button>
         </div>
 
-        <!-- Discussion / Bahas Panel -->
         <div class="bahas-panel" id="bahasPanel">
           <div class="bahas-top">
             <div class="bahas-verdict" id="bahasVerdict"></div>
@@ -1491,20 +1369,20 @@
     </section>
   </main>
 
-  <!-- Mobile Bottom Sticky Navigation -->
+  <!-- Navigasi Bawah HP -->
   <nav class="mobile-bottom-bar" aria-label="Navigasi Soal Mobile">
-    <button class="mob-nav-btn" id="mobPrev">←</button>
-    <button class="mob-nav-btn" id="mobGridBtn">1 / 20 ▾</button>
-    <button class="mob-bahas-btn" id="mobBahasBtn">✨ Bahas</button>
-    <button class="mob-nav-btn" id="mobNext">→</button>
+    <button type="button" class="mob-nav-btn" id="mobPrev">←</button>
+    <button type="button" class="mob-nav-btn" id="mobGridBtn">1 / 20 ▾</button>
+    <button type="button" class="mob-bahas-btn" id="mobBahasBtn">✨ Bahas</button>
+    <button type="button" class="mob-nav-btn" id="mobNext">→</button>
   </nav>
 
-  <!-- Modal: Score / Mobile Grid -->
+  <!-- Modal Skor & Daftar Soal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <h2 id="modalTitle">Rekap Jawaban & Skor</h2>
-        <button class="modal-close" id="btnCloseModal">✕</button>
+        <button type="button" class="modal-close" id="btnCloseModal">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer" id="modalFooter"></div>
@@ -1512,618 +1390,627 @@
   </div>
 
   <script>
+    window.onerror = function (msg, url, line) {
+      var box = document.getElementById("errorNotice");
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "Terjadi kendala skrip (baris " + line + "): " + msg;
+      }
+    };
+
     // =========================================================================
-    // DATA TEKS BACAAN (Disalin utuh sesuai naskah soal + penanda stabilo dinamis)
+    // DATA TEKS BACAAN (Disalin utuh dari PDF PPU Hal. 13-18 + penanda stabilo)
     // =========================================================================
-    const PASSAGES = {
+    var PASSAGES = {
       teks1: {
         badge: "Teks 1",
         instruction: "Bacalah tulisan di bawah untuk menjawab soal 01 s.d. 03!",
-        html: `
-          <p>
-            <span class="s-num">1</span> Atas perintah langsung Presiden Republik Indonesia, Menteri Lingkungan Hidup <span class="hl-node" data-hl-err="1">Dan</span> Kepala Badan Pengendalian Lingkungan Hidup (KLH/BPLH), Moh Jumhur Hidayat, meninjau langsung penanganan kebakaran hutan dan lahan <span class="hl-node" data-hl-err="1">(Karhutla)</span> di Banjarbaru, Kalimantan Selatan.
-            <span class="s-num">2</span> Inspeksi lapangan ini dilakukan untuk memastikan koordinasi dan penanganan <span class="hl-node" data-hl-err="1 2"><strong>Karhutla</strong></span> di Kalimantan berjalan efektif.
-            <span class="s-num">3</span> Langkah ini dilakukan <span class="hl-node" data-hl-err="1">Pemerintah</span> guna meredam eskalasi kebakaran, melindungi kesehatan warga, serta menegakkan hukum secara tegas bagi para pelaku perusak lingkungan hidup.
-            <span class="hl-node" data-hl="1"><span class="s-num">4</span>Menjelaskan situasi penanganan di lapangan, <span class="hl-node" data-hl-clue="1">Menteri Jumhur</span> menegaskan bahwa <span class="hl-node" data-hl="3">prioritas mutlak yang harus diselesaikan pertama kali adalah memadamkan titik api secara total.</span></span>
-            <span class="hl-node" data-hl="3"><span class="s-num">5</span> [...]<span class="inline-cue" data-cue="3">→ Oleh karena itu</span>, seluruh kekuatan dikerahkan</span> dalam satu gerak bersama yang melibatkan <span class="hl-node" data-hl-err="1">Pemerintah Pusat</span>, <span class="hl-node" data-hl-err="1 2"><strong>Pemda</strong></span> setempat, kementerian/lembaga, BNPB, BMKG, TNI, Polri, hingga partisipasi aktif masyarakat.
-            <span class="s-num">6</span> Selain mengandalkan upaya teknis di lapangan, Menteri Jumhur juga menyampaikan pesan dan dukungan moral agar seluruh pihak berikhtiar memohon bantuan dari Tuhan Yang <span class="hl-node" data-hl-err="2"><strong>Mahakuasa</strong></span> agar kekeringan ini dapat segera berakhir.
-          </p>
-          <p>
-            <span class="s-num">7</span> Seiring dengan operasi pemadaman, pemerintah <span class="hl-node" data-hl="2"><strong>memosisikan</strong></span> perlindungan kesehatan masyarakat sebagai prioritas utama.
-            <span class="s-num">8</span> Upaya yang dilakukan demi menghindari dampak buruk paparan asap bagi warga.
-            <span class="s-num">9</span> Upaya mitigasi kesehatan ini digerakkan secara bergotong royong.
-            <span class="s-num">10</span> Bersinergi bersama Kementerian Kesehatan, jajaran pusat kesehatan masyarakat (<span class="hl-node" data-hl-err="2"><strong>Puskesmas</strong></span>), dan fasilitas pelayanan kesehatan setempat.
-          </p>
-        `,
-        source: "Diadaptasi dari <em>https://kemenlh.go.id/news/kebakaran-lahan-di-kalimantan-selatan</em>"
+        html: '<p>' +
+          '<span class="hl-node" data-hl="1"><span class="s-num">1</span> Hamparan abu kini <span class="hl-node" data-hl-clue="2">menutupi</span> puing-puing rumah adat di Desa Sade, Kabupaten Lombok Tengah, Nusa Tenggara Barat (NTB).</span> ' +
+          '<span class="s-num">2</span> Kebakaran pada Sabtu (22/8/2026) <span class="hl-node" data-hl-err="1">yang</span> <span class="hl-node" data-hl="2">melahap</span> 75 rumah adat dan meninggalkan duka bagi warga yang <span class="hl-node" data-hl="3">kehilangan rumah, harta benda, serta warisan budaya yang telah dijaga secara turun-temurun</span>. ' +
+          '<span class="s-num">3</span> <span class="hl-node" data-hl-err="1">Ada</span> suasana Desa Adat Sade masih <span class="hl-node" data-hl-clue="2">menyisakan</span> kepedihan pada Rabu (26/8/2026). ' +
+          '<span class="s-num">4</span> Udara panas <span class="hl-node" data-hl-clue="2">bercampur</span> debu dan abu sisa kebakaran berhembus di antara pondasi rumah yang tersisa.' +
+          '</p>' +
+          '<p>' +
+          '<span class="s-num">5</span> Resah (45), salah seorang warga, berdiri di atas pondasi rumahnya yang telah hangus. ' +
+          '<span class="s-num">6</span> Sejak remaja, perempuan Sasak itu menekuni pekerjaan menenun. ' +
+          '<span class="s-num">7</span> Baginya, <span class="hl-node" data-hl="3">menenun <span class="hl-node" data-hl-err="1">bukan</span> sekadar mata pencarian, <span class="hl-node" data-hl-err="1">tetapi</span> bagian dari tradisi yang <span class="hl-node" data-hl-clue="2">berkaitan erat</span> dengan kehidupan masyarakat Sasak</span>. ' +
+          '<span class="s-num">8</span> Ia mengatakan <span class="hl-node" data-hl-err="1">kalau</span> perempuan Sasak dapat menikah setelah mampu mengumpulkan satu saok atau peti berisi tenun yang dibuat sendiri.' +
+          '</p>',
+        source: "Diadaptasi dari dari <em>https://www.kompas.com/cerita-desa-sade</em>"
       },
 
       teks2: {
         badge: "Teks 2",
-        instruction: "Bacalah tulisan di bawah untuk menjawab soal 04 s.d. 07!",
-        html: `
-          <p>
-            <span class="s-num">1</span> Inovasi pemerintah di bidang pengembangan pendidikan tanah air bergelora ketika merdeka belajar digaungkan oleh pemerintah sejak 2019.
-            <span class="hl-node" data-hl="4"><span class="s-num">2</span> Dampak penerapannya makin terasa, khususnya menjelang penerapan kurikulum <span class="hl-node" data-hl-err="4">sebagai</span><span class="inline-cue" data-cue="4">✕ hilangkan</span> pengganti K13 pada tahun 2024.</span>
-            <span class="s-num">3</span> Namun, apa yang dimaksud dengan merdeka belajar dan benarkah hal ini akan secara efektif memberikan dampak bagi <span class="hl-node" data-hl="5">peningkatan kualitas siswa secara keseluruhan</span>, termasuk juga <span class="hl-node" data-hl="5"><span class="hl-node" data-hl-err="5">meningkatkan</span><span class="inline-cue" data-cue="5">→ peningkatan</span> mutu pendidikan Indonesia</span>?
-            <span class="s-num">4</span> Harus diketahui pula bahwa merdeka belajar erat kaitannya dengan Kurikulum Merdeka.
-            <span class="s-num">5</span> Bahkan, bisa dikatakan bahwa <span class="hl-node" data-hl="6">konsep dan tujuan merdeka belajar adalah <strong>landasan</strong> utama bagi implementasi kurikulum ini.</span>
-            <span class="s-num">6</span> <span class="hl-node" data-hl="7">Pemahaman yang baik atas istilah tersebut akan mempermudah pemahaman Kurikulum Merdeka beserta implementasinya ....<span class="inline-cue" data-cue="7">→ dalam proses belajar dan mengajar</span></span>
-          </p>
-        `,
-        source: "Diadaptasi dari <em>https://www.esaledukasi.com/</em>"
+        instruction: "Bacalah tulisan di bawah untuk menjawab soal 04 s.d. 05!",
+        html: '<p>' +
+          '<span class="hl-node" data-hl-clue="4"><span class="s-num">1</span> Padel adalah salah satu jenis olahraga raket yang mengombinasikan tenis dan <em>squash</em>.</span> ' +
+          '<span class="hl-node" data-hl-clue="4"><span class="s-num">2</span> Olahraga ini berasal dari Amerika Selatan pada tahun 1970-an.</span> ' +
+          '<span class="s-num">3</span> Kini, padel makin populer dan telah menyebar ke lebih dari 40 negara di dunia. ' +
+          '<span class="s-num">4</span> Padel dimainkan dalam lapangan yang berukuran lebih kecil daripada lapangan tenis. ' +
+          '<span class="hl-node" data-hl="4"><span class="s-num">5</span> Olahraga ini menarik perhatian semua kalangan, mulai dari anak-anak hingga orang dewasa, karena tidak membutuhkan kemampuan teknis tinggi atau peralatan kompleks.</span>' +
+          '</p>' +
+          '<p>' +
+          '<span class="s-num">6</span> Olahraga padel menjadi fenomena massal yang viral di segala penjuru tempat di Indonesia. ' +
+          '<span class="hl-node" data-hl="5"><span class="s-num">7</span> Karena keunikan cara mainnya, dan bagi mereka yang mudah terbawa arus tren, seseorang rela membayar harga yang [...]<span class="inline-cue" data-cue="5">→ tidak masuk akal</span> untuk membeli raket yang satuannya bisa sampai jutaan dan belum lagi biaya sewa lapangan yang [...]<span class="inline-cue" data-cue="5">→ tidak murah</span>.</span> ' +
+          '<span class="hl-node" data-hl-clue="4 5"><span class="s-num">8</span> Namun, ada juga yang mengikuti padel untuk alasan positif, seperti tujuan kesehatan dan menghilangkan rasa stres.</span> ' +
+          '<span class="hl-node" data-hl-clue="4"><span class="s-num">9</span> Selain itu, padel merupakan olahraga yang bisa dikuasai oleh siapa pun .</span> ' +
+          '<span class="hl-node" data-hl="4"><span class="s-num">10</span> Hal tersebut membuat olahraga ini bisa dimainkan oleh banyak kalangan tanpa harus menganut kemampuan atau keterampilan tertentu.</span> ' +
+          '<span class="s-num">11</span> Meskipun padel mempunyai elemen main seperti tenis, akan tetapi cara mainnya yang sederhana membuatnya mudah dilakukan.' +
+          '</p>',
+        source: "Diadaptasi dari <em>https://www.alodokter.com/olahraga-padel</em>"
       },
 
       teks3: {
         badge: "Teks 3",
-        instruction: "Bacalah tulisan di bawah untuk menjawab soal 08 s.d. 10!",
-        html: `
-          <p>
-            <span class="s-paren">(1)</span><span class="hl-node" data-hl="9">Longsoran es dan batu memicu banjir bandang besar di Sungai Lhende Khola di Nepal.</span>
-            <span class="s-paren">(2)</span> Dugaan awal terjadinya bencana mengacu pada gempa bumi yang melanda wilayah tersebut.
-            <span class="s-paren">(3)</span> Gempa ini kemudian memicu longsoran es dan batu <span class="hl-node" data-hl="10">sehingga diperlukan <span class="hl-node" data-hl-err="10"><span class="s-num">1</span><strong>permukiman</strong></span><span class="inline-cue" data-cue="10">✕ tidak tepat (seharusnya: evakuasi/pengungsian)</span> demi keselamatan warga dan wisatawan.</span>
-            <span class="s-paren">(4)</span> <span class="hl-node" data-hl="9">Sebanyak 384 wisatawan, termasuk 291 orang dari negara-negara, seperti India, Amerika Serikat, Inggris, dan Malaysia, dikabarkan masih hilang.</span>
-            <span class="s-paren">(5)</span> Sungai Bhotekoshi yang melintasi kawasan <span class="hl-node" data-hl-clue="10"><span class="s-num">2</span><strong>perbatasan</strong></span> antara Nepal dan China mulai meluap sekitar pukul 09.00.
-            <span class="hl-node" data-hl="8"><span class="s-paren">(6)</span> <span class="hl-node" data-hl="9">Banjir bandang ini segera menenggelamkan puluhan gedung bertingkat, kendaraan, dan rumah-rumah yang berada di sepanjang aliran sungai.</span></span><span class="inline-cue" data-cue="8">📍 Sisipkan kalimat di sini</span>
-          </p>
-          <p>
-            <span class="s-paren">(7)</span> Pihak berwenang memberi <span class="hl-node" data-hl-clue="10"><span class="s-num">3</span><strong>peringatan</strong></span> warga di beberapa distrik Nepal untuk menjauhi tepi Sungai Bhotekoshi, Trishuli, dan Narayani.
-            <span class="s-paren">(8)</span> <span class="hl-node" data-hl="9">Selain wisatawan, Pemerintah Korea Selatan mengatakan bahwa warga negara mereka yang sedang membangun pembangkit listrik di Nepal turut hilang.</span>
-            <span class="s-paren">(9)</span> Kementerian Luar Negeri Malaysia juga mengatakan bahwa kedutaan besarnya di Kathmandu telah menerima laporan dari agen <span class="hl-node" data-hl-clue="10"><span class="s-num">4</span><strong>perjalanan</strong></span> yang mengatakan mereka kehilangan kontak dengan sebelas warga Malaysia yang diyakini berada di distrik Rasuwa, yang terkena dampak parah banjir.
-            <span class="s-paren">(10)</span> <span class="hl-node" data-hl="9">Beberapa wilayah yang terkena banjir hari ini juga mengalami banjir bandang serupa pada Agustus tahun lalu.</span>
-            <span class="s-paren">(11)</span> Saat itu sebuah danau yang terbentuk di cekungan gunung bersalju atau danau glasial di Tibet meluap.
-            <span class="s-paren">(12)</span> Luapan itu terjadi karena suhu tinggi di wilayah <span class="hl-node" data-hl-clue="10"><span class="s-num">5</span><strong>pergunungan</strong></span> tersebut.
-            <span class="s-paren">(13)</span> Saat itu, banjir bandang menewaskan sembilan orang dan merusak sejumlah infrastruktur penting, termasuk jembatan yang menghubungkan Nepal dan China.
-            <span class="s-paren">(14)</span> Wilayah Himalaya, yang meliputi Nepal dan beberapa negara tetangga, termasuk India, sangat rentan terhadap hujan lebat, banjir, dan tanah longsor.
-          </p>
-        `,
-        source: "Diadaptasi dari <em>https://www.kompas.com/</em>"
+        instruction: "Bacalah tulisan di bawah untuk menjawab soal 06 s.d. 08!",
+        html: '<p>' +
+          '<span class="hl-node" data-hl-clue="6"><span class="s-num">1</span> <span class="hl-node" data-hl-clue="8">Aktivitas erupsi</span> gunung Anak Krakatau di Selat Sunda, Kabupaten Lampung selatan, Provinsi Lampung masih berlangsung. ' +
+          '<span class="s-num">2</span> <span class="hl-node" data-hl="8"><span class="hl-node" data-hl-clue="7"><strong>Pengamatan</strong></span> konsisten</span> erupsi dilakukan pada Jumat, sekitar pukul 23.07 WIB dan disertai <span class="hl-node" data-hl-clue="8">suara gemuruh</span> atau dentuman serta fenomena <em>lava fountain</em>. ' +
+          '<span class="s-num">3</span> Perkembangan aktivitas tersebut, mulai berdampak terhadap keberangkatan jadwal dan kenyamanan <span class="hl-node" data-hl="7"><strong>penerbangan</strong></span>.</span> ' +
+          '<span class="inline-cue" data-cue="6">✂️ Pemisah Paragraf 1 & 2</span>' +
+          '<span class="hl-node" data-hl="6"><span class="s-num">4</span> Berdasarkan <span class="hl-node" data-hl-clue="7"><strong>pemutakhiran</strong></span> status operasional bandara pada Minggu, pukul 07.41 WIB, empat bandara mengalami penutupan sementara sebagai langkah keselamatan penerbangan, yakni Bandara Soekarno-Hatta, Bandara Halim Perdanakusuma, Bandara Radin Inten II Lampung dan Bandara Budiarto Curug.</span> ' +
+          '<span class="s-num">5</span> Bandara Soekarno-Hatta (CGK) ditutup di pukul 02.08—09.30 WIB. ' +
+          '<span class="s-num">6</span> Bandara Halim Perdanakusuma (HLP) ditutup di pukul 07.20—10.00 WIB. ' +
+          '<span class="s-num">7</span> Sedangkan, Bandara Radin Inten II Lampung (TKG) ditutup pukul 04.18-10.00 WIB, dan Bandara Budiarto Curug (RTO) ditutup pada pukul 06.48—09.30 WIB. ' +
+          '<span class="s-num">8</span> <span class="hl-node" data-hl-clue="7"><strong>Penutupan</strong></span> tersebut, dilakukan sebagai langkah keselamatan menyusul sebaran <span class="hl-node" data-hl-clue="8">abu vulkanik</span> di ruang udara. ' +
+          '<span class="s-num">9</span> Status operasional masing-masing bandara dapat berubah mengikuti perkembangan sebaran abu, kondisi ruang udara, dan hasil <span class="hl-node" data-hl-clue="7"><strong>pemantauan</strong></span> keselamatan penerbangan. ' +
+          '<span class="s-num">10</span> Masyarakat pengguna jasa penerbangan diharapkan memantau informasi terbaru dari <span class="hl-node" data-hl-clue="8">operator bandara</span> dan otoritas penerbangan sebelum melakukan perjalanan.' +
+          '</p>',
+        source: "Diadaptasi dari <em>https://bnpb.go.id/berita/update-aktivitas-gunung-anak-krakatau</em>"
       },
 
       teks4: {
         badge: "Teks 4",
-        instruction: "Bacalah tulisan di bawah untuk menjawab soal 11 s.d. 13!",
-        html: `
-          <p>
-            <span class="s-num">1</span> Keanekaragaman hayati Indonesia saat ini mulai terancam karena ada beberapa spesiesendemik yang mulai terancam punah.
-            <span class="s-num">2</span> Salah satunya adalah ihan <span class="hl-node" data-hl-clue="12">(ikan Batak)</span> yang bernama Latin <em>Neolissochilus Thienemanni</em>.
-            <span class="s-num">3</span> Ikan ini juga masuk ke dalam kerabat ikan mas <span class="hl-node" data-hl-clue="12">(<em>Cyprinus carpio</em>)</span>.
-            <span class="s-num">4</span> Berbagai faktor, baik internal maupun eksternal, menyebabkan kelangkaan ihan ini, di antaranya <span class="hl-node" data-hl="12"><span class="hl-node" data-hl-err="12">a)</span> penangkapan berlebihan, <span class="hl-node" data-hl-err="12">b)</span> nilai ekonomi yang tinggi, <span class="hl-node" data-hl-err="12">c)</span> terjadi perburuan secara masif oleh pihak yang tidak bertanggung jawab, <span class="hl-node" data-hl-err="12">d)</span> penurunan habitat yang signifikan, dan <span class="hl-node" data-hl-err="12">e)</span> pencemaran di berbagai titik.<span class="inline-cue" data-cue="12">Seharusnya: (a), (b), (c), (d), (e)</span></span>
-            <span class="s-num">5</span> Faktor-faktor tersebut yang membuat ihan tidak bisa hidup dengan nyaman dan aman.
-          </p>
-          <p>
-            <span class="hl-node" data-hl="11"><span class="s-num">6</span>Masyarakat Batak Toba memercayai bahwa ihan ini mempunyai nilai budaya yang tinggi</span> sampai-sampai ikan ini dijuluki sebagai “Ikan Raja” karena dahulu ikan ini merupakan hidangan wajib bagi keluarga raja dan bangsawan Batak.
-            <span class="s-num">7</span> Ihan ini mempunyai nilai ritual atau keadatan yang tinggi bagi masyarakat Toba.
-            <span class="hl-node" data-hl="13"><span class="s-num">8</span>Biasanya, peruntukannya hanya <span class="hl-node" data-hl-err="13">untuk</span><span class="inline-cue" data-cue="13">✕ hilangkan</span> acara tertentu yang dipercayai dapat membawa keberuntungan dan rezeki.</span>
-            <span class="s-num">9</span> [...], ihan juga digunakan oleh masyarakat Toba saat pesta adat.
-          </p>
-        `,
-        source: "Diadaptasi dengan pengubahan <em>https://www.isw.co.id/</em>"
+        instruction: "Bacalah tulisan di bawah untuk menjawab soal 09 s.d. 12!",
+        html: '<p>' +
+          '<span class="s-num">1</span> <span class="hl-node" data-hl-clue="11">Sosok ibu</span> dalam film <em>Jangan Buang Ibu</em> digambarkan sebagai pribadi yang selalu berusaha menjadi <span class="hl-node" data-hl-clue="11">tempat pulang</span> bagi anak-anaknya. ' +
+          '<span class="s-num">2</span> Di tengah berbagai cobaan dan kekecewaan yang harus dihadapi, ia tetap memilih bertahan, mengayomi, dan menjaga <span class="hl-node" data-hl-clue="11">keutuhan keluarga</span> semampunya. ' +
+          '<span class="s-num">3</span> Film ini juga memperlihatkan bahwa kasih seorang ibu tidak diukur dari apa yang ia miliki, melainkan dari ketulusan hati untuk terus dicintai dan diterima keluarganya. ' +
+          '<span class="s-num">4</span> <span class="hl-node" data-hl="11">Kasih sayang</span> yang ditunjukkan bukan berarti kelemahan, melainkan wujud pengorbanan seorang ibu yang rela <span class="hl-node" data-hl="12">mengesampingkan kepentingan dirinya demi orang-orang yang dicintainya</span>. ' +
+          '<span class="s-num">5</span> Rumah yang ia bangun bukan hanya menjadi tempat tinggal, tetapi juga menjadi ruang aman yang <span class="hl-node" data-hl-clue="11">selalu terbuka</span> bagi anak-anaknya untuk kembali kapan pun mereka membutuhkan.' +
+          '</p>' +
+          '<p>' +
+          '<span class="s-num">6</span> Melalui penggambaran tersebut, <span class="hl-node" data-hl="10">film ini mengajak penonton untuk menyadari bahwa kasih seorang ibu seringkali hadir tanpa mengharapkan balasan</span>. ' +
+          '<span class="s-num">7</span> Namun, ketulusan itu bukan alasan untuk terus dianggap biasa. ' +
+          '<span class="s-num">8</span> Justru selama ibu masih ada, anak-anak memiliki tanggung jawab untuk menghargai setiap pengorbanannya <span class="hl-node" data-hl="9">dengan memberikan perhatian, meluangkan waktu, dan <span class="hl-node" data-hl-err="9">dipastikan</span><span class="inline-cue" data-cue="9">→ memastikan</span> bahwa ia tidak merasa berjuang sendirian</span>.' +
+          '</p>',
+        source: "Diadaptasi dari <em>https://www.kompasiana.com/</em>"
       },
 
       teks5: {
         badge: "Teks 5",
-        instruction: "Bacalah tulisan di bawah untuk menjawab soal 14 s.d. 16!",
-        html: `
-          <p>
-            <span class="s-num">1</span> Perkembangan teknologi dapur yang semakin pesat menjadikan kompor induksi sebagai pilihan utama bagi banyak rumah modern.
-            <span class="hl-node" data-hl="15"><span class="s-num">2</span> Alat masak ini <span class="hl-node" data-hl-clue="15">tidak hanya menawarkan</span> pengalaman memasak, <span class="hl-node" data-hl-err="15">melainkan</span><span class="inline-cue" data-cue="15">→ tetapi</span> juga keamanan dan kenyamanan.</span>
-            <span class="hl-node" data-hl="14"><span class="s-num">3</span> Keunggulannya meliputi pemanasan cepat, <span class="hl-node" data-hl-err="14">efisiensi energi tinggi<span class="inline-cue" data-cue="14">➕ kurang tanda koma (,)</span> serta</span> desain minimalis.</span>
-            <span class="s-num">4</span> Keunggulan utama kompor induksi adalah kemampuannya untuk memanaskan masakan dengan sangat cepat.
-            <span class="s-num">5</span> Hal ini disebabkan adanya teknologi elektromagnetik yang langsung memanaskan alat masak, bukan permukaan kompornya.
-            <span class="s-num">6</span> Selain itu, banyak model di tahun 2026 dilengkapi fitur pintar, seperti pengaturan suhu otomatis dan sensor keamanan.
-            <span class="s-num">7</span> Kompor induksi bekerja dengan teknologi elektromagnetik yang langsung memanaskan dasar panci berbahan <em>ferromagnetik</em>, misalnya <em>stainless steel</em> atau <em>cast iron</em>.
-            <span class="s-num">8</span> Karena itu, sesuaikan material panci karena kompor induksi memerlukan jenis panci yang kompatibel.
-            <span class="s-num">9</span>Tidak adanya api yang terbuka sehingga menjadikan dapur lebih aman dan bersih.
-            <span class="s-num">10</span> Selain itu, karena permukaan yang datar dengan kaca sebagai alas, kompor induksi mudah dibersihkan.
-            <span class="hl-node" data-hl="16"><span class="s-num">11</span> Walau demikian, pertimbangkan juga […]<span class="inline-cue" data-cue="16">→ kapasitas daya listrik yang ada</span>.</span>
-            <span class="hl-node" data-hl="16"><span class="s-num">12</span> Walau ada kompor induksi yang berdaya kecil (<em>low watt</em>), konsumsi listrik kompor induksi akan berkaitan dengan pengeluaran bulanan.</span>
-            <span class="s-num">13</span> Sesuaikan juga jumlah tungku yang akan dipakai agar kemudahan yang didapatkan dari kompor induksi lebih maksimal.
-          </p>
-        `,
-        source: "Diadaptasi <em>https://www.liputan6.com/</em>"
+        instruction: "Bacalah tulisan di bawah untuk menjawab soal 13 s.d. 15!",
+        html: '<p>' +
+          '<span class="hl-node" data-hl="13"><span class="s-num">1</span> Hari raya Nyepi umat Hindu identik dengan ogoh-ogoh, seni patung yang diarak mengelilingi desa</span> dan nantinya akan dibakar. ' +
+          '<span class="hl-node" data-hl-clue="14"><span class="s-num">2</span> Kata <em>ogoh-ogoh</em> berasal dari kata <em>ogah-ogah</em> yang dalam Kamus Umum Bahasa Indonesia berarti ‘ondel-ondel’ yang beraneka ragam dengan bentuk yang menyeramkan.</span> ' +
+          '<span class="hl-node" data-hl="14"><span class="s-num">3</span> Sementara itu, dalam bahasa Bali, <em>ogoh-ogoh</em> berarti ‘sesuatu yang digoyang-goyangkan’.</span>' +
+          '</p>' +
+          '<p>' +
+          '<span class="s-num">4</span> <span class="hl-node" data-hl="13">Tradisi pawai ogoh-ogoh</span> menjadi tradisi yang mengakar dari tradisi masa lalu. ' +
+          '<span class="hl-node" data-hl="15"><span class="s-num">5</span> Tradisi ini disinyalir<span class="inline-cue" data-cue="15">≈ diduga</span> berasal dari tradisi Barong Landung dan atraksi Ndong-Nding di Kabupaten Gianyar dan Karangasem.</span> ' +
+          '<span class="s-num">6</span> Dari tradisi yang berkembang ini, dikatakan bahwa ogoh-ogoh adalah patung lelakut yang berfungsi untuk mengusir burung di sawah.' +
+          '</p>',
+        source: "Diadaptasi dari <em>https://www.kompas.com/tradisi pawai ogoh-ogoh</em>"
       },
 
       teks6: {
         badge: "Teks 6",
-        instruction: "Bacalah tulisan di bawah untuk menjawab soal 17 s.d. 19!",
-        html: `
-          <p>
-            <span class="hl-node" data-hl="19"><span class="s-num">1</span> Rupiah <span class="hl-node" data-hl-clue="19">tidak hanya</span> berfungsi sebagai alat tukar dalam kegiatan ekonomi sehari-hari, <span class="hl-node" data-hl-clue="19">tetapi juga</span> menjadi lambang kemandirian dan kebangsaan nasional.</span>
-            <span class="hl-node" data-hl="17"><span class="s-num">2</span> Seiring berjalannya waktu, rupiah <span class="hl-node" data-hl-err="17">yang</span><span class="inline-cue" data-cue="17">✕ hilangkan</span> mengalami <span class="hl-node" data-hl-err="17">berbagai transformasi-transformasi</span><span class="inline-cue" data-cue="17">→ berbagai transformasi</span>.</span>
-            <span class="s-num">3</span> Setiap desain dan denominasi baru mencerminkan inovasi teknologi.
-            <span class="s-num">4</span> Rupiah juga memperkuat identitas budaya dan warisan nasional.
-            <span class="s-num">5</span> Gambar tokoh pahlawan, keindahan alam, dan keragaman budaya Indonesia merupakan hal yang ditampilkan sebagai desain rupiah.
-          </p>
-          <p>
-            <span class="s-num">6</span> Setelah Indonesia merdeka pada tahun 1945, berbagai mata uang dari masa penjajahan masih digunakan.
-            <span class="s-num">7</span> Hingga pada akhirnya, pemerintah Indonesia mengeluarkan mata uangnya sendiri, yaitu Oeang Republik Indonesia (ORI) pada 3 Oktober 1946.
-            <span class="hl-node" data-hl="18"><span class="s-num">8</span> ORI menjadi langkah awal bangsa Indonesia. <span class="s-num">9</span> ORI menciptakan sistem moneter yang independen.</span>
-            <span class="s-num">10</span> Rupiah sebagai mata uang resmi Indonesia diresmikan pada 2 November1949.
-            <span class="s-num">11</span> Penetapan ini mengakhiri penggunaan berbagai mata uang dari masa penjajahan dan memulai era baru ekonomi nasional.
-          </p>
-        `,
-        source: "Diadaptasi dengan beberapa pengubahan dari <em>https://rri.co.id</em>"
+        instruction: "Bacalah tulisan di bawah untuk menjawab soal 16 s.d. 17!",
+        html: '<p>' +
+          '<span class="s-num">1</span> Kurikulum pendidikan bersifat dinamis. ' +
+          '<span class="s-num">2</span> Hal ini dikarenakan, dalam pengembangannya, kurikulum harus dapat <span class="hl-node" data-hl-err="17">mencocok</span> kebutuhan dan karakteristik peserta didik sesuai dengan masanya. ' +
+          '<span class="s-num">3</span> Perancangan pengembangan kurikulum pendidikan harus melihat <span class="hl-node" data-hl-clue="17">gairah</span> kebutuhan, pendapat, pengalaman hasil belajar, dan kepentingan peserta didik <span class="hl-node" data-hl="16">sebagai hal yang utama</span>. ' +
+          '<span class="s-num">4</span> Ini membuktikan bahwa <span class="hl-node" data-hl-clue="17">denyut nadi</span> pendidikan adalah peserta didik itu sendiri.' +
+          '</p>' +
+          '<p>' +
+          '<span class="hl-node" data-hl="17"><span class="s-num">5</span> Kurikulum pendidikan di Indonesia telah berkembang beberapa kali.</span> ' +
+          '<span class="s-num">6</span> Sampai saat ini, terdapat sepuluh kali perubahan kurikulum pendidikan di Indonesia. ' +
+          '<span class="s-num">7</span> Pengembangan Kurikulum Pendidikan di Indonesia disusun dan dirancang sebagai <span class="hl-node" data-hl-clue="17">mercusuar</span> berdasarkan Kerangka Kualifikasi Nasional Indonesia (KKNI). ' +
+          '<span class="s-num">8</span> Kualifikasi ini merupakan suatu upaya dalam membentuk sebuah kerangka yang menetapkan standar mutu capaian pembelajaran peserta didik sesuai jenjang pendidikan dan pelatihan di Indonesia, baik pendidikan sekolah dasar hingga perguruan tinggi. ' +
+          '<span class="s-num">9</span> KKNI menjadi standar untuk satuan pendidikan merencanakan kurikulum yang relevan dengan kebutuhan masyarakat, serta menghasilkan lulusan yang memiliki keterampilan dan pengetahuan yang dibutuhkan dunia kerja.' +
+          '</p>',
+        source: "Diadaptasi dari <em>https://www.researchgate.net/publication/</em>"
+      },
+
+      teks7: {
+        badge: "Teks 7",
+        instruction: "Bacalah tulisan di bawah untuk menjawab soal 18 s.d. 19!",
+        html: '<p>' +
+          '<span class="s-num">1</span> Penelitian terbaru menunjukkan kebutuhan mendesak adanya bukti penelitian mengenai dampak perubahan iklim terhadap malaria dan penyakit tropis terabaikan atau <em>Neglected Tropical Disease</em> (NTD). ' +
+          '<span class="s-num">2</span> Para peneliti meninjau 42.693 artikel penelitian. ' +
+          '<span class="s-num">3</span> Artikel-artikel tersebut menyatakan bahwa belum ada pemahaman yang memadai tentang penyakit yang muncul sebagai akibat dari perubahan pola iklim yang disebabkan oleh manusia terhadap malaria dan NTD. ' +
+          '<span class="s-num">4</span> Temuan itu menyoroti pergeseran dalam prevalensi, kejadian, jangkauan, dan intensitas malaria dan sejumlah NTD. ' +
+          '<span class="hl-node" data-hl="18"><span class="s-num">5</span> Pergeseran tersebut mungkin <span class="hl-node" data-hl-err="18">yang terparah pada masyarakat</span><span class="inline-cue" data-cue="18">→ masyarakat mungkin mengalami pergeseran terparah</span></span> sebagai akibat dampak perubahan iklim secara tidak proporsional. ' +
+          '<span class="s-num">6</span> Penelitian itu juga menyoroti perlunya pemodelan yang lebih komprehensif, kolaboratif, dan terstandardisasi. ' +
+          '<span class="hl-node" data-hl="19"><span class="s-num">7</span> Pemodelan tersebut dapat membantu dalam upaya memahami dan memprediksi dampak perubahan iklim terhadap malaria dan NTD, baik secara langsung maupun tidak langsung.</span>' +
+          '</p>',
+        source: "Diadaptasi dari <em>https://sehatnegeriku.kemkes.go.id/</em>"
       },
 
       teks20: {
         badge: "Soal 20",
-        instruction: "Susunan Kalimat Menjadi Paragraf Padu",
-        html: `
-          <ul class="order-list-passage">
-            <li><strong>1.</strong> <span class="hl-node" data-hl="20">Teknologi rumah lipat dan rumah modular volumetrik</span> kini sedang disiapkan. <span class="inline-cue" data-cue="20">Urutan ke-2</span></li>
-            <li><strong>2.</strong> <span class="hl-node" data-hl="20">Dari aspek waktu, teknologi konstruksi yang mampu membangun rumah dalam waktu cepat</span> akan berpengaruh terhadap biaya yang lebih efisien. <span class="inline-cue" data-cue="20">Urutan ke-1 (Kalimat Utama)</span></li>
-            <li><strong>3.</strong> <span class="hl-node" data-hl="20">Inovasi itu</span> perlu diimplementasikan untuk pembangunan rumah yang lebih cepat. <span class="inline-cue" data-cue="20">Urutan ke-3 (merujuk ke no. 1)</span></li>
-            <li><strong>4.</strong> Menurut beberapa ahli teknologi, rumah saat ini sudah bisa dibangun <span class="hl-node" data-hl="20">paling lama 15 hari</span>. <span class="inline-cue" data-cue="20">Urutan ke-4 (bukti)</span></li>
-            <li><strong>5.</strong> Tidak tertutup kemungkinan, penerapan <span class="hl-node" data-hl="20">kedua teknologi itu</span> meniru penerapan teknologi rumah tesla. <span class="inline-cue" data-cue="20">Urutan ke-5 (merujuk 2 teknologi di no. 1)</span></li>
-          </ul>
-        `,
-        source: "Soal Mandiri • Penalaran Kohesi & Koherensi Paragraf"
+        instruction: "Analisis Pola Bahasa Buatan (Bahasa Panda)",
+        html: '<ul class="lang-card-list">' +
+          '<li>' +
+            '<span class="lang-id">1. Teknisi menginstal aplikasi</span>' +
+            '<span class="lang-tr">”<span class="hl-node" data-hl-clue="20">Setsebi</span> <span class="hl-node" data-hl="20">se kenya</span> <span class="hl-node" data-hl="20">ts’ebeliso</span>”</span>' +
+          '</li>' +
+          '<li>' +
+            '<span class="lang-id">2. Paman memperbaiki laptop</span>' +
+            '<span class="lang-tr">”<span class="hl-node" data-hl="20">Malome</span> <span class="hl-node" data-hl="20">o lokisa</span> <span class="hl-node" data-hl-clue="20">so’lamoea</span>”</span>' +
+          '</li>' +
+          '<li>' +
+            '<span class="lang-id">3. Aplikasi diinstal Paman</span>' +
+            '<span class="lang-tr">”<span class="hl-node" data-hl-clue="20">Setsebi</span> <span class="hl-node" data-hl-clue="20">se’lamoea</span> <span class="hl-node" data-hl-clue="20">kenyase</span>” <span class="inline-cue" data-cue="20">Pola Pasif 1: A₁ + O₂* + V₁p₁</span></span>' +
+          '</li>' +
+          '<li>' +
+            '<span class="lang-id">Target: Laptop diperbaiki teknisi</span>' +
+            '<span class="lang-tr">→ <span class="hl-node" data-hl="20">Malome ts’ebeliso lokisao</span> <span class="inline-cue" data-cue="20">Pola Pasif 2: A₂ + O₁ + V₂p₂</span></span>' +
+          '</li>' +
+          '</ul>',
+        source: "Soal Mandiri • Penalaran Bahasa Buatan (PPU)"
       }
     };
 
     // =========================================================================
     // DATA 20 SOAL & PEMBAHASAN LENGKAP
     // =========================================================================
-    const QUESTIONS = [
+    var QUESTIONS = [
       {
         id: 1,
         teksKey: "teks1",
-        topic: "EYD V • Huruf Kapital",
-        type: "mcq",
-        stem: "Penggunaan huruf kapital yang tepat pada bacaan di atas terdapat pada ….",
+        topic: "Kelogisan & Struktur Kalimat",
+        stem: "Kalimat yang logis dalam bacaan di atas adalah ....",
         options: [
           { key: "A", text: "Kalimat (1)" },
           { key: "B", text: "Kalimat (2)" },
           { key: "C", text: "Kalimat (3)" },
-          { key: "D", text: "Kalimat (4)" },
-          { key: "E", text: "Kalimat (5)" }
+          { key: "D", text: "Kalimat (7)" },
+          { key: "E", text: "Kalimat (8)" }
         ],
-        answer: "D",
-        highlightDesc: "Kalimat (4) pada Teks 1 (stabilo kuning) beserta kata salah kapital pada kalimat (1), (2), (3), dan (5) (garis merah).",
-        rule: "<strong>Kaidah EYD V (Huruf Kapital):</strong> Huruf kapital dipakai pada huruf pertama unsur nama jabatan yang diikuti nama orang (<em>Menteri Jumhur</em>). Kata tugas (<em>dan</em>), akronim bukan nama diri (<em>karhutla</em>, <em>pemda</em>), serta kata <em>pemerintah</em> yang tidak merujuk nama lembaga resmi spesifik ditulis dengan huruf kecil.",
+        answer: "A",
+        highlightDesc: "Kalimat (1) lengkap dan logis (stabilo kuning), dibandingkan kesalahan struktur/konjungsi pada kalimat (2), (3), (7), dan (8) (garis merah).",
+        rule: "<strong>Syarat Kalimat Logis & Efektif:</strong> Kalimat harus memiliki struktur minimal <strong>Subjek (S) + Predikat (P)</strong> yang jelas, maknanya masuk akal, dan menggunakan kata penghubung secara tepat sesuai kaidah baku bahasa Indonesia.",
         analysis: [
-          { text: "<strong>A. Kalimat (1) Salah:</strong> Kata penghubung <em>Dan</em> di tengah nama jabatan/lembaga seharusnya ditulis kecil (<em>dan</em>), dan akronim bukan nama diri <em>Karhutla</em> seharusnya ditulis huruf kecil semua (<em>karhutla</em>).", isKey: false },
-          { text: "<strong>B. Kalimat (2) Salah:</strong> Akronim bukan nama diri <em>Karhutla</em> (kebakaran hutan dan lahan) seharusnya ditulis dengan huruf nonkapital semua (<em>karhutla</em>).", isKey: false },
-          { text: "<strong>C. Kalimat (3) Salah:</strong> Kata <em>Pemerintah</em> berdiri sendiri tanpa rincian nama lembaga resmi tertentu, sehingga seharusnya ditulis kecil (<em>pemerintah</em>).", isKey: false },
-          { text: "<strong>D. Kalimat (4) Benar:</strong> Penulisan <strong><em>Menteri Jumhur</em></strong> tepat menggunakan huruf kapital karena merupakan nama jabatan yang diikuti langsung oleh nama orang.", isKey: true },
-          { text: "<strong>E. Kalimat (5) Salah:</strong> Penulisan <em>Pemerintah Pusat</em> (seharusnya <em>pemerintah pusat</em>) dan akronim bukan nama diri <em>Pemda</em> (seharusnya <em>pemda</em>) tidak tepat menggunakan huruf kapital.", isKey: false }
+          { text: "<strong>A. Kalimat (1) (BENAR):</strong> Berstruktur lengkap dan logis: <em>Hamparan abu</em> (S) + <em>kini</em> (K) + <em>menutupi</em> (P) + <em>puing-puing rumah adat</em> (O) + <em>di Desa Sade...</em> (K). Secara makna sangat masuk akal.", isKey: true },
+          { text: "<strong>B. Kalimat (2) (Salah):</strong> Kehadiran kata <em>yang</em> sebelum <em>melahap</em> membuat seluruh kalimat menjadi perluasan subjek semata sehingga <strong>tidak berpredikat</strong>.", isKey: false },
+          { text: "<strong>C. Kalimat (3) (Salah):</strong> Kata <em>Ada</em> di awal kalimat membuat struktur kalimat rancu (<em>Ada suasana ... masih menyisakan kepedihan</em>).", isKey: false },
+          { text: "<strong>D. Kalimat (7) (Salah):</strong> Memakai pasangan konjungsi korelatif yang tidak tepat: <em>bukan ..., tetapi ...</em> (seharusnya <em>bukan ..., melainkan ...</em>).", isKey: false },
+          { text: "<strong>E. Kalimat (8) (Salah):</strong> Menggunakan konjungsi syarat <em>kalau</em> setelah verba <em>mengatakan</em>; seharusnya menggunakan konjungsi isi <em>bahwa</em>.", isKey: false }
         ]
       },
       {
         id: 2,
         teksKey: "teks1",
-        topic: "EYD V • Kata Cetak Tebal (Akronim, Peluluhan, Maha-)",
-        type: "mcq",
-        stem: "Penulisan kata bercetak tebal yang tepat pada bacaan di atas terdapat pada kalimat ….",
+        topic: "Makna Kias (Makna Lain dari yang Tertulis)",
+        stem: "Kalimat yang mengandung makna lain dari yang tertulis adalah",
         options: [
-          { key: "A", text: "Kalimat (2)" },
-          { key: "B", text: "Kalimat (5)" },
-          { key: "C", text: "Kalimat (6)" },
-          { key: "D", text: "Kalimat (7)" },
-          { key: "E", text: "Kalimat (10)" }
+          { key: "A", text: "menutupi (kalimat 1)." },
+          { key: "B", text: "melahap (kalimat 2)." },
+          { key: "C", text: "menyisakan (kalimat 3)." },
+          { key: "D", text: "bercampur (kalimat 4)." },
+          { key: "E", text: "berkaitan erat (kalimat 7)." }
         ],
-        answer: "D",
-        highlightDesc: "Kata <strong>memosisikan</strong> pada Kalimat (7) (stabilo kuning) dibandingkan 4 kata bercetak tebal lainnya (garis merah).",
-        rule: "<strong>Kaidah KTSP & EYD V:</strong> (1) Kata dasar berawalan huruf <strong>k, t, s, p</strong> yang diikuti huruf vokal akan <strong>luluh</strong> bila mendapat imbuhan <em>meN-</em>: <em>meN- + posisi + -kan → <strong>memosisikan</strong></em>. (2) Akronim bukan nama diri (<em>karhutla, pemda, puskesmas</em>) ditulis kecil semua. (3) Bentuk terikat <em>maha-</em> yang merujuk sifat Tuhan selain <em>Esa</em> ditulis terpisah (<em>Tuhan Yang Maha Kuasa</em>).",
+        answer: "B",
+        highlightDesc: "Kata <strong>melahap</strong> pada Kalimat (2) yang bermakna kias (bukan makan secara harfiah).",
+        rule: "<strong>Makna Lain dari yang Tertulis (Makna Kias/Konotatif):</strong> Kata digunakan tidak dalam arti harfiah/leksikal aslinya, melainkan sebagai metafora atau perlambangan.",
         analysis: [
-          { text: "<strong>A. Kalimat (2) — Karhutla (Salah):</strong> Akronim bukan nama diri berupa gabungan suku kata ditulis seluruhnya dengan huruf kecil: <em>karhutla</em>.", isKey: false },
-          { text: "<strong>B. Kalimat (5) — Pemda (Salah):</strong> Akronim bukan nama diri (pemerintah daerah) ditulis huruf kecil semua: <em>pemda</em>.", isKey: false },
-          { text: "<strong>C. Kalimat (6) — Mahakuasa (Salah):</strong> Menurut EYD V, bentuk terikat <em>maha-</em> yang diikuti kata dasar yang mengacu kepada Tuhan ditulis <strong>terpisah</strong> (kecuali <em>Maha Esa</em> tetap terpisah, dan bentuk turunan seperti <em>Mahapengasih</em> jika diikuti kata berimbuhan, sedangkan <em>kuasa</em> kata dasar → <em>Tuhan Yang Maha Kuasa</em>).", isKey: false },
-          { text: "<strong>D. Kalimat (7) — memosisikan (Benar):</strong> Pengimbuhan <em>meN- + posisi + -kan</em> mengalami peluluhan huruf /p/ menjadi <em>m</em> sehingga bentuk bakunya adalah <strong><em>memosisikan</em></strong> (bukan <em>memposisikan</em>).", isKey: true },
-          { text: "<strong>E. Kalimat (10) — Puskesmas (Salah):</strong> Pusat kesehatan masyarakat bukan nama diri instansi tertentu (masih umum/jajaran puskesmas), sehingga ditulis huruf kecil semua: <em>puskesmas</em>.", isKey: false }
+          { text: "<strong>A. menutupi (kalimat 1) (Salah):</strong> Bermakna lugas/sebenarnya: abu secara fisik menutup puing-puing rumah.", isKey: false },
+          { text: "<strong>B. melahap (kalimat 2) (BENAR):</strong> Dalam KBBI, arti primer <em>melahap</em> adalah memakan banyak-banyak dan tidak memilih-milih. Pada kalimat <em>kebakaran ... yang melahap 75 rumah adat</em>, api tidak benar-benar makan, melainkan bermakna kias <strong>menghanguskan / memusnahkan</strong>.", isKey: true },
+          { text: "<strong>C. menyisakan (kalimat 3) (Salah):</strong> Bermakna meninggalkan sisa (keadaan kepedihan yang masih tersisa).", isKey: false },
+          { text: "<strong>D. bercampur (kalimat 4) (Salah):</strong> Bermakna lugas: udara panas berbaur secara fisik dengan debu dan abu.", isKey: false },
+          { text: "<strong>E. berkaitan erat (kalimat 7) (Salah):</strong> Bermakna lugas: saling berhubungan secara kuat.", isKey: false }
         ]
       },
       {
         id: 3,
         teksKey: "teks1",
-        topic: "Konjungsi Antarkalimat",
-        type: "mcq",
-        stem: "Kata penghubung yang paling tepat untuk melengkapi kalimat (5) adalah ....",
+        topic: "Simpulan Situasi Bacaan",
+        stem: "Kalimat yang tepat untuk menyimpulkan situasi dalam bacaan tersebut adalah ...",
         options: [
-          { key: "A", text: "Sehingga" },
-          { key: "B", text: "Oleh karena itu" },
-          { key: "C", text: "maka" },
-          { key: "D", text: "Selain itu" },
-          { key: "E", text: "Sementara itu" }
+          { key: "A", text: "kesedihan karena warga Desa Adat Sade tidak bisa lagi menempati rumah yang telah dijaga turun-temurun." },
+          { key: "B", text: "depresi karena warga Desa Adat Sade sudah menjaga rumah adat itu secara turun-temurun, tetapi terbakar." },
+          { key: "C", text: "kegetiran karena yang terbakar di Desa Adat Sade bukan hanya harta benda, melainkan juga warisan budaya." },
+          { key: "D", text: "kedukaan akibat kebakaran yang terjadi di Desa Adat Sade yang membuat warga Sasak tidak bisa kembali menenun." },
+          { key: "E", text: "kesengsaraan akibat kehilangan rumah dan harta benda yang dialami warga Desa Adat Sade." }
         ],
-        answer: "B",
-        highlightDesc: "Hubungan sebab-akibat antara akhir Kalimat (4) dan bagian rumpang [...] di awal Kalimat (5).",
-        rule: "<strong>Kaidah Konjungsi Antarkalimat:</strong> Bagian awal kalimat harus diawali huruf kapital dan diisi oleh <strong>konjungsi antarkalimat</strong> (bukan konjungsi intrakalimat seperti <em>sehingga</em> atau <em>maka</em>). Kalimat (5) merupakan akibat/tindak lanjut langsung dari penetapan prioritas pemadaman titik api pada kalimat (4).",
+        answer: "C",
+        highlightDesc: "Kalimat (2) tentang hilangnya harta benda & warisan budaya serta Kalimat (7) tentang tradisi menenun masyarakat Sasak.",
+        rule: "<strong>Syarat Simpulan Tepat:</strong> Harus mencakup gagasan penting dari <strong>seluruh paragraf</strong> (paragraf 1 tentang kebakaran rumah & warisan budaya, serta paragraf 2 tentang tradisi tenun Sasak) tanpa menambah klaim yang tidak ada dalam teks.",
         analysis: [
-          { text: "<strong>A. Sehingga (Salah):</strong> <em>Sehingga</em> adalah konjungsi intrakalimat (antar-klausa), tidak boleh digunakan sebagai penghubung di awal kalimat baru.", isKey: false },
-          { text: "<strong>B. Oleh karena itu (Benar):</strong> Merupakan konjungsi antarkalimat yang menyatakan hubungan <strong>akibat/konsekuensi logis</strong> dari kalimat sebelumnya dan penulisannya diawali huruf kapital serta diikuti tanda koma.", isKey: true },
-          { text: "<strong>C. maka (Salah):</strong> Selain merupakan konjungsi intrakalimat, huruf awalnya pun tidak kapital.", isKey: false },
-          { text: "<strong>D. Selain itu (Salah):</strong> Menyatakan hubungan penambahan informasi sejajar, padahal kalimat (5) merupakan pengerahan kekuatan sebagai akibat dari prioritas mutlak di kalimat (4).", isKey: false },
-          { text: "<strong>E. Sementara itu (Salah):</strong> Menyatakan peristiwa yang terjadi bersamaan atau pertentangan situasi, kurang tepat untuk hubungan sebab-akibat.", isKey: false }
+          { text: "<strong>A (Salah):</strong> Tidak mencakup aspek warisan budaya/tradisi tenun yang dibahas mendalam pada paragraf 2.", isKey: false },
+          { text: "<strong>B (Salah):</strong> Kata <em>depresi</em> terlalu berlebihan/klinis dan tidak disebutkan dalam bacaan.", isKey: false },
+          { text: "<strong>C (BENAR):</strong> Merangkum situasi kesedihan/kepedihan secara menyeluruh: kebakaran bukan hanya melenyapkan rumah dan harta benda (paragraf 1), melainkan juga warisan budaya berupa tradisi tenun masyarakat Sasak (paragraf 1 & 2).", isKey: true },
+          { text: "<strong>D (Salah):</strong> Menambahkan klaim keliru bahwa warga Sasak <em>tidak bisa kembali menenun</em> (tidak dinyatakan dalam teks).", isKey: false },
+          { text: "<strong>E (Salah):</strong> Hanya menyinggung kehilangan rumah dan harta benda, mengabaikan aspek warisan budaya.", isKey: false }
         ]
       },
       {
         id: 4,
         teksKey: "teks2",
-        topic: "Kehematan & Keefektifan Frasa",
-        type: "mcq",
-        stem: "Kata yang harus dihilangkan pada kalimat (2) adalah ....",
+        topic: "Pola Kalimat (S–P–O–K)",
+        stem: "Kalimat <em>Olahraga ini menarik perhatian semua kalangan, mulai dari anak-anak hingga orang dewasa, karena tidak membutuhkan kemampuan teknis tinggi atau peralatan yang kompleks.</em> memiliki pola kalimat yang sama dengan kalimat ....",
         options: [
-          { key: "A", text: "dampak" },
-          { key: "B", text: "penerapannya" },
-          { key: "C", text: "makin" },
-          { key: "D", text: "khususnya" },
-          { key: "E", text: "sebagai" }
+          { key: "A", text: "(1)" },
+          { key: "B", text: "(2)" },
+          { key: "C", text: "(8)" },
+          { key: "D", text: "(9)" },
+          { key: "E", text: "(10)" }
         ],
         answer: "E",
-        highlightDesc: "Frasa pada Kalimat (2): <em>penerapan kurikulum [sebagai] pengganti K13</em>.",
-        rule: "<strong>Kaidah Kehematan Kalimat:</strong> Kata depan/partikel <em>sebagai</em> dalam frasa benda <em>kurikulum sebagai pengganti K13</em> bersifat mubazir (berlebihan) dan memecah hubungan atributif langsung antara nomina inti (<em>kurikulum</em>) dan pewatasnya (<em>pengganti K13</em>).",
+        highlightDesc: "Kalimat (5) (kalimat soal) dan Kalimat (10) yang sama-sama berpola transitif aktif <strong>S – P – O – (Pel/K)</strong>.",
+        rule: "<strong>Analisis Pola Kalimat Soal (Kalimat 5):</strong><br><em>Olahraga ini</em> (<strong>S</strong>) + <em>menarik</em> (<strong>P</strong> verba transitif aktif) + <em>perhatian semua kalangan</em> (<strong>O</strong>) + <em>mulai dari... karena...</em> (<strong>K</strong>). Jadi, cari kalimat lain dengan verba aktif transitif yang memiliki <strong>Objek</strong>.",
         analysis: [
-          { text: "<strong>A. dampak (Salah):</strong> Merupakan inti subjek (<em>Dampak penerapannya</em>), jika dihapus kalimat kehilangan subjek yang logis.", isKey: false },
-          { text: "<strong>B. penerapannya (Salah):</strong> Menjelaskan dampak dari apa yang dirasakan.", isKey: false },
-          { text: "<strong>C. makin (Salah):</strong> Merupakan keterangan derajat bagi predikat <em>terasa</em>.", isKey: false },
-          { text: "<strong>D. khususnya (Salah):</strong> Berfungsi memberi penekanan pada keterangan waktu berikutnya.", isKey: false },
-          { text: "<strong>E. sebagai (Benar):</strong> Frasa <em>penerapan kurikulum pengganti K13</em> sudah utuh, efektif, dan lebih ringkas tanpa kata <em>sebagai</em> (kata <em>sebagai</em> tepat dipakai jika ada verba seperti <em>ditetapkan sebagai</em> atau <em>berfungsi sebagai</em>).", isKey: true }
+          { text: "<strong>A. Kalimat (1) (Salah):</strong> Berpola <strong>S – P (kopula <em>adalah</em>) – Pel</strong> (tidak punya objek).", isKey: false },
+          { text: "<strong>B. Kalimat (2) (Salah):</strong> Berpola <strong>S – P (<em>berasal</em>) – K – K</strong> (verba intransitif, tidak punya objek).", isKey: false },
+          { text: "<strong>C. Kalimat (8) (Salah):</strong> Berpola inversi eksistensial: <em>Namun</em> (Konj) + <em>ada</em> (P) + <em>yang mengikuti padel</em> (S) + <em>untuk alasan positif...</em> (K).", isKey: false },
+          { text: "<strong>D. Kalimat (9) (Salah):</strong> Berpola <strong>S – P (kopula <em>merupakan</em>) – Pel</strong>.", isKey: false },
+          { text: "<strong>E. Kalimat (10) (BENAR):</strong> Berpola <em>Hal tersebut</em> (<strong>S</strong>) + <em>membuat</em> (<strong>P</strong> verba aktif transitif) + <em>olahraga ini</em> (<strong>O</strong>) + <em>bisa dimainkan oleh banyak kalangan...</em> (<strong>Pel/K</strong>). Sama-sama memiliki struktur aktif transitif S–P–O dengan perluasan di akhir.", isKey: true }
         ]
       },
       {
         id: 5,
         teksKey: "teks2",
-        topic: "Kesejajaran Bentuk (Paralelisme)",
-        type: "mcq",
-        stem: "Kata <em>meningkatkan</em> dalam kalimat (3) seharusnya …",
+        topic: "Melengkapi Kalimat Rumpang",
+        stem: "Kalimat (4) dalam bacaan tersebut akan menjadi bermakna bila dilengkapi dengan kata-kata ....",
         options: [
-          { key: "A", text: "dibiarkan saja (sudah benar)." },
-          { key: "B", text: "dihilangkan." },
-          { key: "C", text: "diganti dengan kata <em>peningkatan</em>." },
-          { key: "D", text: "didahului kata <em>untuk</em>." },
-          { key: "E", text: "diikuti kata <em>kualitas</em>." }
+          { key: "A", text: "selangit; tidak cuma-cuma" },
+          { key: "B", text: "sangat besar; tidak gratis" },
+          { key: "C", text: "tidak masuk akal; tidak murah" },
+          { key: "D", text: "lumayan ; relatif mahal" },
+          { key: "E", text: "mencekik leher; berbayar" }
         ],
         answer: "C",
-        highlightDesc: "Perbandingan bentuk sejajar pada Kalimat (3): <em>peningkatan kualitas siswa ...</em> dengan <em>meningkatkan mutu pendidikan Indonesia</em>.",
-        rule: "<strong>Kaidah Kesejajaran (Paralelisme):</strong> Unsur-unsur yang dirangkaikan secara setara dalam satu kalimat harus menggunakan kelas kata/bentuk gramatikal yang sama. Karena unsur pertama berbentuk <strong>nomina</strong> (<em>bagi <strong>peningkatan</strong> kualitas siswa</em>), maka unsur lanjutannya (<em>termasuk juga ...</em>) harus berbentuk <strong>nomina</strong> pula.",
+        highlightDesc: "Bagian rumpang [...] pada kalimat berpasangan rumpang di paragraf 2 (tertulis nomor 7 pada Teks 2, yang dimaksud soal sebagai kalimat ke-4/rujukan rumpang).",
+        rule: "<strong>Catatan & Kaidah Konteks:</strong> Pada naskah soal, kalimat yang memiliki dua bagian rumpang [...] adalah kalimat bernomor (7) (tertulis (4) pada pertanyaan). Perhatikan kontras kalimat berikutnya (<em>Namun, ada juga yang mengikuti padel untuk alasan positif...</em>) serta frasa kedua <strong><em>biaya sewa lapangan yang [...]</em></strong>: kata <em>sewa</em> sudah bermakna berbayar/tidak gratis, sehingga kata yang mengisinya harus menjelaskan tingkat <strong>mahalnya</strong> biaya sewa tersebut.",
         analysis: [
-          { text: "<strong>A. dibiarkan saja (Salah):</strong> Terjadi ketimpangan bentuk antara nomina (<em>peningkatan</em>) dan verba aktif (<em>meningkatkan</em>).", isKey: false },
-          { text: "<strong>B. dihilangkan (Salah):</strong> Jika dihapus, makna kalimat menjadi rancu (<em>termasuk juga mutu pendidikan Indonesia</em>).", isKey: false },
-          { text: "<strong>C. diganti dengan kata <em>peningkatan</em> (Benar):</strong> Menjadikan struktur sejajar: <em>memberikan dampak bagi <strong>peningkatan</strong> kualitas siswa ..., termasuk juga <strong>peningkatan</strong> mutu pendidikan Indonesia</em>.", isKey: true },
-          { text: "<strong>D. didahului kata <em>untuk</em> (Salah):</strong> Tidak menyelesaikan ketidaksamaan kelas kata dengan <em>bagi peningkatan</em>.", isKey: false },
-          { text: "<strong>E. diikuti kata <em>kualitas</em> (Salah):</strong> Menyebabkan pemborosan makna karena sudah ada kata <em>mutu</em>.", isKey: false }
+          { text: "<strong>A. selangit; tidak cuma-cuma (Salah):</strong> <em>Tidak cuma-cuma</em> berarti harus membayar (tidak gratis), yang menjadi redundan dengan kata <em>biaya sewa</em> (sewa memang pasti berbayar).", isKey: false },
+          { text: "<strong>B. sangat besar; tidak gratis (Salah):</strong> Kolokasi <em>harga sangat besar</em> kurang lazim (biasanya tinggi/mahal), dan <em>tidak gratis</em> redundan dengan <em>sewa</em>.", isKey: false },
+          { text: "<strong>C. tidak masuk akal; tidak murah (BENAR):</strong> <em>Harga yang tidak masuk akal</em> selaras dengan nada kritis terhadap FOMO (<em>mudah terbawa arus tren</em>, sampai jutaan), dan <em>tidak murah</em> (litotes untuk mahal) logis serta tidak redundan dengan <em>biaya sewa lapangan</em>.", isKey: true },
+          { text: "<strong>D. lumayan ; relatif mahal (Salah):</strong> Kata <em>lumayan</em> (cukup/sedang) bertentangan dengan konteks harga jutaan.", isKey: false },
+          { text: "<strong>E. mencekik leher; berbayar (Salah):</strong> Frasa <em>biaya sewa yang berbayar</em> merupakan pemborosan makna (pleonasme).", isKey: false }
         ]
       },
       {
         id: 6,
-        teksKey: "teks2",
-        topic: "Diksi & Makna Kata (KBBI)",
-        type: "mcq",
-        stem: "Kata yang paling tepat menggantikan <em>landasan</em> dalam kalimat (5) adalah ....",
+        teksKey: "teks3",
+        topic: "Kepaduan & Pemisahan Paragraf",
+        stem: "Apabila gagasan pada bacaan tersebut dipisahkan menjadi dua paragraf yang padu dan utuh, pengelompokan kalimatnya adalah ....",
         options: [
-          { key: "A", text: "fondasi" },
-          { key: "B", text: "tumpuan" },
-          { key: "C", text: "sendi" },
-          { key: "D", text: "hakikat" },
-          { key: "E", text: "alas" }
+          { key: "A", text: "(1-2-3) dan (4-5-6-7-8-9-10)" },
+          { key: "B", text: "(1-2-3-4) dan (5-6-7-8-9-10)" },
+          { key: "C", text: "(1-2-3-4-5) dan (6-7-8-9-10)" },
+          { key: "D", text: "(1-2-3-4-5-6) dan (7-8-9-10)" },
+          { key: "E", text: "(1-2-3-4-5-6-7) dan (8-9-10)" }
         ],
-        answer: "B",
-        highlightDesc: "Frasa <em>landasan utama bagi implementasi kurikulum ini</em> pada Kalimat (5).",
-        rule: "<strong>Kaidah Diksi & Sinonimi KBBI:</strong> Dalam KBBI, kata <em>landasan</em> bermakna kiasan <em>dasar; tumpuan</em>. Sementara itu, kata <em>tumpuan</em> bermakna <em>dasar (yang digunakan sebagai pijakan suatu gagasan/studi/kebijakan)</em>.",
+        answer: "A",
+        highlightDesc: "Perpindahan gagasan tepat di antara Kalimat (3) dan Kalimat (4) pada Teks 3.",
+        rule: "<strong>Syarat Pemisahan Paragraf:</strong> Satu paragraf hanya mengandung satu gagasan utama yang utuh. Jangan memisahkan kalimat pernyataan umum dari kalimat-kalimat rinciannya langsung.",
         analysis: [
-          { text: "<strong>A. fondasi (Salah):</strong> Dalam KBBI, makna primer <em>fondasi</em> merujuk pada dasar bangunan yang kuat (biasanya fisik konstruksi, atau perluasan kolokasi bangunan), bukan padanan langsung bagi <em>landasan utama</em> dalam konteks konsep kebijakan.", isKey: false },
-          { text: "<strong>B. tumpuan (Benar):</strong> Sesuai KBBI, <em>tumpuan</em> merupakan sinonim langsung dari <em>landasan</em> dalam arti kiasan yaitu <strong>dasar / pijakan utama</strong> bagi pelaksanaan sesuatu.", isKey: true },
-          { text: "<strong>C. sendi (Salah):</strong> Bermakna tempat bersambungnya tulang atau asas/pokok yang menopang (lebih umum dalam frasa <em>sendi kehidupan</em>).", isKey: false },
-          { text: "<strong>D. hakikat (Salah):</strong> Bermakna intisari atau kenyataan yang sebenarnya (esensi), bukan dasar pijakan implementasi.", isKey: false },
-          { text: "<strong>E. alas (Salah):</strong> Bermakna benda pelapis bagian bawah secara fisik/lugas.", isKey: false }
+          { text: "<strong>A. (1-2-3) dan (4-5-6-7-8-9-10) (BENAR):</strong> Kalimat (1)–(3) fokus membahas <strong>aktivitas erupsi Gunung Anak Krakatau</strong> (Jumat) dan dampak umumnya. Mulai kalimat (4), fokus bergeser ke <strong>status penutupan empat bandara</strong> (Minggu) beserta rincian jadwal penutupannya (5–7), alasan sebaran abu (8), perubahan status (9), dan imbauan bagi penumpang (10).", isKey: true },
+          { text: "<strong>B (Salah):</strong> Memisahkan kalimat (4) (yang memperkenalkan 4 bandara tutup) dari kalimat (5–7) (yang merinci jam tutup ke-4 bandara tersebut) akan merusak keutuhan paragraf.", isKey: false },
+          { text: "<strong>C, D, E (Salah):</strong> Memotong rincian jadwal penutupan keempat bandara di tengah jalan.", isKey: false }
         ]
       },
       {
         id: 7,
-        teksKey: "teks2",
-        topic: "Kelengkapan Kalimat & Kohesi Konteks",
-        type: "mcq",
-        stem: "Agar sesuai dengan konteks bacaan, pernyataan yang paling tepat untuk melengkapi kalimat (6) adalah ....",
+        teksKey: "teks3",
+        topic: "Makna Imbuhan pe-an",
+        stem: "Bentuk <em>pe-an</em> pada kata <em>penunjukan</em> dalam kalimat <em>Sekarang, penunjukan Ketua OSIS bisa dilakukan secara daring.</em> mempunyai makna yang tidak sama dengan bentuk <em>pe-an</em> pada kata bercetak tebal pada kalimat ....",
         options: [
-          { key: "A", text: "oleh guru dan siswa" },
-          { key: "B", text: "pada pertengahan tahun 2024" },
-          { key: "C", text: "secara serentak dan merata" },
-          { key: "D", text: "di sekolah-sekolah dasar dan menengah" },
-          { key: "E", text: "dalam proses belajar dan mengajar" }
+          { key: "A", text: "(2)" },
+          { key: "B", text: "(3)" },
+          { key: "C", text: "(4)" },
+          { key: "D", text: "(8)" },
+          { key: "E", text: "(9)" }
         ],
-        answer: "E",
-        highlightDesc: "Kalimat (6) yang membahas pemahaman Kurikulum Merdeka beserta implementasinya.",
-        rule: "<strong>Kaidah Kohesi & Konteks Wacana:</strong> Teks 2 membahas konsep <em>merdeka belajar</em> dan <em>Kurikulum Merdeka</em> dalam pengembangan pendidikan nasional secara umum. Pelengkap yang tepat untuk <em>implementasinya</em> harus merujuk pada ruang lingkup penerapan kurikulum secara menyeluruh, tanpa mempersempit konteks secara sembarang.",
+        answer: "B",
+        highlightDesc: "Kata <strong>penerbangan</strong> pada Kalimat (3) dibandingkan 4 kata <em>peN-an</em> lainnya pada kalimat (2), (4), (8), dan (9).",
+        rule: "<strong>Analisis Makna Imbuhan:</strong> Kata <em>penunjukan</em> (dari verba transitif <em>menunjuk</em>) bermakna <strong>proses, cara, atau perbuatan menunjuk</strong>. Carilah kata bercetak tebal yang maknanya <em>bukan</em> proses/perbuatan verba transitifnya.",
         analysis: [
-          { text: "<strong>A. oleh guru dan siswa (Salah):</strong> Kurikulum tidak hanya diimplementasikan oleh guru dan siswa, melainkan juga satuan pendidikan dan pemangku kebijakan.", isKey: false },
-          { text: "<strong>B. pada pertengahan tahun 2024 (Salah):</strong> Tidak ada informasi dalam teks mengenai bulan/pertengahan tahun 2024.", isKey: false },
-          { text: "<strong>C. secara serentak dan merata (Salah):</strong> Menambahkan klaim pelaksanaan serentak yang tidak dibahas di teks.", isKey: false },
-          { text: "<strong>D. di sekolah-sekolah dasar dan menengah (Salah):</strong> Terlalu membatasi jenjang (teks membahas mutu pendidikan Indonesia secara keseluruhan, bukan hanya SD/SMP/SMA).", isKey: false },
-          { text: "<strong>E. dalam proses belajar dan mengajar (Benar):</strong> Paling relevan dan selaras dengan fungsi kurikulum sebagai panduan operasional dalam kegiatan pembelajaran.", isKey: true }
+          { text: "<strong>A. (2) Pengamatan (Sama):</strong> Proses, cara, atau perbuatan mengamati (dari <em>mengamati</em>).", isKey: false },
+          { text: "<strong>B. (3) penerbangan (TIDAK SAMA — BENAR):</strong> Dalam frasa <em>kenyamanan penerbangan</em>, kata <em>penerbangan</em> (dari kata dasar <em>terbang</em>) tidak bermakna 'proses menerbangkan', melainkan bermakna <strong>perjalanan dengan pesawat terbang / hal-hal atau urusan lalu lintas udara</strong>.", isKey: true },
+          { text: "<strong>C. (4) pemutakhiran (Sama):</strong> Proses, cara, atau perbuatan memutakhirkan (dari <em>memutakhirkan</em>).", isKey: false },
+          { text: "<strong>D. (8) Penutupan (Sama):</strong> Proses, cara, atau perbuatan menutup (dari <em>menutup</em>).", isKey: false },
+          { text: "<strong>E. (9) pemantauan (Sama):</strong> Proses, cara, atau perbuatan memantau (dari <em>memantau</em>).", isKey: false }
         ]
       },
       {
         id: 8,
         teksKey: "teks3",
-        topic: "Kepaduan Paragraf (Kalimat Sisipan)",
-        type: "mcq",
-        stem: `Kalimat berikut perlu dimasukkan dalam bacaan tersebut.<div class="q-insert-quote">Di distrik Nuwakat yang menjadi salah satu daerah terparah, banjir juga menghancurkan sebuah pembangkit listrik tenaga air…</div>Kalimat tersebut paling tepat ditempatkan setelah ....`,
+        topic: "Pola Makna Kelompok Kata (Frasa)",
+        stem: "Kelompok kata dalam bacaan tersebut yang memiliki pola makna yang sama dengan <em>demonstrasi massal</em> adalah ....",
         options: [
-          { key: "A", text: "Kalimat (5)" },
-          { key: "B", text: "Kalimat (6)" },
-          { key: "C", text: "Kalimat (7)" },
-          { key: "D", text: "Kalimat (8)" },
-          { key: "E", text: "Kalimat (9)" }
+          { key: "A", text: "pengamatan konsisten" },
+          { key: "B", text: "operator bandara" },
+          { key: "C", text: "abu vulkanik" },
+          { key: "D", text: "aktivitas erupsi" },
+          { key: "E", text: "suara gemuruh" }
         ],
-        answer: "B",
-        highlightDesc: "Akhir Kalimat (6) yang membahas dampak kerusakan fisik banjir bandang, tepat sebelum paragraf kedua.",
-        rule: "<strong>Kaidah Koherensi Antarkalimat:</strong> Perhatikan kata penanda <strong><em>banjir juga menghancurkan...</em></strong> pada kalimat sisipan. Kata <em>juga</em> menunjukkan penambahan rincian dampak kerusakan fisik akibat banjir bandang.",
+        answer: "A",
+        highlightDesc: "Frasa <strong>pengamatan konsisten</strong> pada Kalimat (2) dibandingkan frasa-frasa lain pada Teks 3.",
+        rule: "<strong>Pola Makna <em>demonstrasi massal</em>:</strong> Tersusun atas <strong>[Nomina kegiatan/tindakan] + [Adjektiva sifat/cara pelaksanaannya]</strong> → demonstrasi yang dilakukan secara massal.",
         analysis: [
-          { text: "<strong>A. Setelah Kalimat (5) (Salah):</strong> Kalimat (5) masih menceritakan Sungai Bhotekoshi mulai meluap pukul 09.00, belum masuk ke rincian kehancuran akibat banjir.", isKey: false },
-          { text: "<strong>B. Setelah Kalimat (6) (Benar):</strong> Kalimat (6) memaparkan kerusakan fisik akibat banjir bandang (<em>menenggelamkan puluhan gedung bertingkat, kendaraan, dan rumah-rumah</em>). Kalimat sisipan melanjutkan topik kerusakan fisik dengan kata <em>juga menghancurkan sebuah pembangkit listrik tenaga air</em>.", isKey: true },
-          { text: "<strong>C. Setelah Kalimat (7) (Salah):</strong> Kalimat (7) membahas imbauan/peringatan pihak berwenang, sehingga topik tidak nyambung jika disisipi kehancuran infrastruktur.", isKey: false },
-          { text: "<strong>D. Setelah Kalimat (8) (Salah):</strong> Kalimat (8) membahas warga Korea Selatan yang hilang (fokus korban), bukan dampak kerusakan bangunan.", isKey: false },
-          { text: "<strong>E. Setelah Kalimat (9) (Salah):</strong> Kalimat (9) membahas laporan warga Malaysia yang hilang kontak.", isKey: false }
+          { text: "<strong>A. pengamatan konsisten (BENAR):</strong> <em>Pengamatan</em> (nomina kegiatan/aktivitas) + <em>konsisten</em> (adjektiva sifat/cara pelaksanaannya) → pengamatan yang dilakukan secara konsisten. Pola kelas kata dan hubungan maknanya persis sama dengan <em>demonstrasi massal</em>.", isKey: true },
+          { text: "<strong>B. operator bandara (Salah):</strong> Nomina + Nomina (menyatakan pihak pengelola di/milik bandara).", isKey: false },
+          { text: "<strong>C. abu vulkanik (Salah):</strong> Nomina benda konkret (<em>abu</em>) + Adjektiva asal/jenis (<em>vulkanik</em> = berasal dari gunung berapi), bukan kegiatan + cara melakukannya.", isKey: false },
+          { text: "<strong>D. aktivitas erupsi (Salah):</strong> Nomina + Nomina (aktivitas berupa peristiwa erupsi).", isKey: false },
+          { text: "<strong>E. suara gemuruh (Salah):</strong> Nomina bunyi + sifat/jenis bunyi (bukan kegiatan + cara pelaksanaan).", isKey: false }
         ]
       },
       {
         id: 9,
-        teksKey: "teks3",
-        topic: "Menentukan Judul & EYD Penulisan Judul",
-        type: "mcq",
-        stem: "Apa judul yang paling tepat untuk teks tersebut?",
+        teksKey: "teks4",
+        topic: "Kesejajaran Bentuk (Paralelisme)",
+        stem: "Ungkapan <em>memberikan perhatian, meluangkan waktu, dan dipastikan bahwa ia tidak merasa berjuang sendirian</em> pada kalimat (8) dapat disempurnakan menjadi ....",
         options: [
-          { key: "A", text: "Upaya Pemerintah China dalam Membangun Infrastruktur Nepal" },
-          { key: "B", text: "Dampak Perubahaan Iklim terhadap Pariwisata di Kawasan Himalaya" },
-          { key: "C", text: "Banjir Bandang di Nepal dan Dampaknya" },
-          { key: "D", text: "Sejarah Bencana Alam yang Pernah melanda Nepal dan China" },
-          { key: "E", text: "Pembangunan Pembangkit Listrik Tenaga Air di Wilayah Penguatan Himalaya" }
+          { key: "A", text: "beri perhatian, luangkan waktu, dan pastikan bahwa ia tidak merasa berjuang sendirian." },
+          { key: "B", text: "diberi perhatian, meluangkan waktu, dan dipastikan bahwa ia tidak merasa berjuang sendirian." },
+          { key: "C", text: "memberikan perhatian, meluangkan waktu, dan memastikan bahwa ia tidak merasa berjuang sendirian." },
+          { key: "D", text: "diberi perhatian, diluangkan waktu, dan dipastikan bahwa ia tidak merasa berjuang sendirian." },
+          { key: "E", text: "memberikan perhatian, luangkan waktu, dan dipastikan bahwa ia tidak merasa berjuang sendirian." }
         ],
         answer: "C",
-        highlightDesc: "Kalimat-kalimat utama pada Teks 3 yang membahas peristiwa banjir bandang di Nepal beserta korban dan kerusakannya.",
-        rule: "<strong>Syarat Judul yang Baik:</strong> (1) Mencakup keseluruhan isi teks secara representatif (bukan hanya bagian kecil), (2) Singkat, padat, dan menarik, serta (3) Mengikuti kaidah huruf kapital judul (preposisi/konjungsi seperti <em>di</em> dan <em>dan</em> ditulis kecil).",
+        highlightDesc: "Perincian verba aktif berawalan <em>meN-</em> setelah kata <em>dengan</em> pada Kalimat (8).",
+        rule: "<strong>Kaidah Kesejajaran Bentuk:</strong> Rincian tindakan yang diawali preposisi <em>dengan</em> dan berpelaku sama (<em>anak-anak</em>) harus menggunakan bentuk verba yang sejajar (sama-sama aktif <strong>meN-kan</strong>).",
         analysis: [
-          { text: "<strong>A (Salah):</strong> Tidak sesuai isi teks; teks membahas bencana banjir di Nepal, bukan upaya pembangunan oleh China.", isKey: false },
-          { text: "<strong>B (Salah):</strong> Terlalu melebar dan tidak berfokus pada banjir bandang spesifik yang menjadi inti berita (plus terdapat salah eja <em>Perubahaan</em>).", isKey: false },
-          { text: "<strong>C. Banjir Bandang di Nepal dan Dampaknya (Benar):</strong> Merangkum keseluruhan isi paragraf 1 dan 2 (kejadian banjir bandang di Nepal, korban hilang, kerusakan infrastruktur, serta peringatan) dan penulisan huruf kapitalnya baku.", isKey: true },
-          { text: "<strong>D (Salah):</strong> Teks bukan membahas sejarah bencana alam secara menyeluruh, dan ada kesalahan huruf kapital pada kata <em>melanda</em>.", isKey: false },
-          { text: "<strong>E (Salah):</strong> Pembangkit listrik hanya disebut sepintas di kalimat (8), bukan topik utama teks.", isKey: false }
+          { text: "<strong>A (Salah):</strong> Menggunakan bentuk kata kerja perintah (<em>beri, luangkan, pastikan</em>) yang tidak cocok diletakkan setelah kata depan <em>dengan</em>.", isKey: false },
+          { text: "<strong>B (Salah):</strong> Mencampur bentuk pasif (<em>diberi, dipastikan</em>) dengan aktif (<em>meluangkan</em>).", isKey: false },
+          { text: "<strong>C (BENAR):</strong> Ketiga unsurnya sejajar menggunakan verba aktif <em>meN-kan</em>: <strong><em>memberikan</em></strong> ..., <strong><em>meluangkan</em></strong> ..., dan <strong><em>memastikan</em></strong> ...", isKey: true },
+          { text: "<strong>D (Salah):</strong> Pelaku tindakan adalah <em>anak-anak</em> sehingga seharusnya aktif, bukan pasif (<em>diberi, diluangkan, dipastikan</em>).", isKey: false },
+          { text: "<strong>E (Salah):</strong> Tidak sejajar (<em>memberikan</em> aktif, <em>luangkan</em> imperatif, <em>dipastikan</em> pasif).", isKey: false }
         ]
       },
       {
         id: 10,
-        teksKey: "teks3",
-        topic: "Ketepatan Diksi / Bentuk Kata",
-        type: "short",
-        stem: "Penggunaan kata bercetak tebal yang tidak tepat terdapat pada kata bernomor? <em>(Tulislah jawaban Anda dengan angka!)</em>",
-        answer: "1",
-        placeholder: "Ketik angka (contoh: 1)",
-        quickNums: ["1", "2", "3", "4", "5"],
-        highlightDesc: "Kata bernomor ¹<strong>permukiman</strong> pada Kalimat (3) dibandingkan ²perbatasan, ³peringatan, ⁴perjalanan, dan ⁵pergunungan.",
-        rule: "<strong>Kaidah Ketepatan Diksi (KBBI):</strong> Kata benda yang dipilih harus sesuai dengan logika makna kalimat. Dalam konteks penyelamatan darurat saat gempa dan longsoran es/batu, tindakan yang diperlukan untuk menyelamatkan warga adalah <strong>evakuasi</strong> atau <strong>pengungsian</strong>, bukan <em>permukiman</em> (daerah tempat tinggal permanen).",
+        teksKey: "teks4",
+        topic: "Cakupan Makna Kata (Hipernim)",
+        stem: "Kata yang memiliki makna lebih luas dari kata <em>mengajak</em> dalam kalimat (6) adalah ....",
+        options: [
+          { key: "A", text: "memengaruhi" },
+          { key: "B", text: "menghasut" },
+          { key: "C", text: "membujuk" },
+          { key: "D", text: "mengundang" },
+          { key: "E", text: "menyuruh" }
+        ],
+        answer: "A",
+        highlightDesc: "Kata <strong>mengajak</strong> dalam klausa <em>film ini mengajak penonton untuk menyadari...</em> pada Kalimat (6).",
+        rule: "<strong>Konsep Hipernim (Makna Lebih Luas):</strong> Kata X memiliki makna lebih luas daripada kata Y apabila Y merupakan salah satu bentuk, cara, atau bagian dari X.",
         analysis: [
-          { text: "<strong>1. permukiman (TIDAK TEPAT — Jawaban):</strong> Bermakna daerah tempat bermukim/tinggal. Tidak logis secara konteks karena setelah gempa dan longsoran yang diperlukan adalah <em>pengungsian</em> atau <em>evakuasi</em> demi keselamatan.", isKey: true },
-          { text: "<strong>2. perbatasan (Tepat):</strong> Merujuk pada daerah atau garis batas antara dua negara (Nepal dan China).", isKey: false },
-          { text: "<strong>3. peringatan (Tepat):</strong> Merujuk pada pemberitahuan/imbauan agar waspada menjauhi tepi sungai.", isKey: false },
-          { text: "<strong>4. perjalanan (Tepat):</strong> Frasa <em>agen perjalanan</em> sudah baku untuk biro wisata/travel.", isKey: false },
-          { text: "<strong>5. pergunungan (Tepat):</strong> Menurut KBBI, <em>pergunungan</em> adalah bentuk baku yang searti dengan tempat yang bergunung-gunung (wilayah gunung).", isKey: false }
+          { text: "<strong>A. memengaruhi (BENAR):</strong> Berarti berdaya membawa perubahan pada sikap, pikiran, atau tindakan orang lain (bisa dilakukan lewat mengajak, membujuk, menyuruh, memberi teladan, maupun menyadarkan lewat film). Jadi <em>mengajak</em> merupakan bagian dari cara <em>memengaruhi</em>.", isKey: true },
+          { text: "<strong>B. menghasut (Salah):</strong> Lebih sempit dan berkonotasi negatif (membangkitkan hati supaya marah/melawan).", isKey: false },
+          { text: "<strong>C. membujuk (Salah):</strong> Lebih sempit (cara halus/kata manis agar mau menurut).", isKey: false },
+          { text: "<strong>D. mengundang (Salah):</strong> Lebih sempit (meminta untuk hadir/datang).", isKey: false },
+          { text: "<strong>E. menyuruh (Salah):</strong> Lebih sempit (meminta dengan nada perintah/otoritas).", isKey: false }
         ]
       },
       {
         id: 11,
         teksKey: "teks4",
-        topic: "Inti Kalimat / Informasi Utama",
-        type: "mcq",
-        stem: "Apa informasi utama kalimat (6) dalam bacaan di atas adalah ….",
+        topic: "Kelompok Kata Berpasangan Tetap (Kata Majemuk)",
+        stem: "Kelompok kata berpasangan tetap dalam bacaan tersebut adalah",
         options: [
-          { key: "A", text: "Masyarakat Batak Toba memercayai bahwa ihan ini mempunyai nilai budaya yang tinggi." },
-          { key: "B", text: "Masyarakat Batak Toba memercayai ihan." },
-          { key: "C", text: "Masyarakat Batak Toba memercayai ihan ini merupakan hidangan wajib bangsawan batak." },
-          { key: "D", text: "Masyarakat Batak Toba memercayai ihan ini sebagai ikan raja." },
-          { key: "E", text: "Masyarakat Batak Toba memercayai ihan ini hidangan wajib." }
+          { key: "A", text: "sosok ibu (kalimat 1)" },
+          { key: "B", text: "tempat pulang (kalimat 1)" },
+          { key: "C", text: "keutuhan keluarga (kalimat 2)" },
+          { key: "D", text: "kasih sayang (kalimat 4)" },
+          { key: "E", text: "selalu terbuka (kalimat 5)" }
         ],
-        answer: "A",
-        highlightDesc: "Klausa inti (induk kalimat) di bagian awal Kalimat (6) sebelum konjungsi subordinatif <em>sampai-sampai...</em> dan <em>karena...</em>.",
-        rule: "<strong>Cara Menentukan Informasi Utama (Inti Kalimat):</strong> Ambil <strong>induk kalimat</strong> (Subjek + Predikat + Objek/Pelengkap inti) dan hilangkan anak kalimat perluasan (anak kalimat akibat <em>sampai-sampai...</em> dan anak kalimat sebab <em>karena...</em>).",
+        answer: "D",
+        highlightDesc: "Frasa <strong>Kasih sayang</strong> pada Kalimat (4) dibandingkan frasa biasa pada opsi lainnya.",
+        rule: "<strong>Kelompok Kata Berpasangan Tetap:</strong> Adalah gabungan dua kata (kata majemuk/kolokasi tetap) yang sudah membentuk satu kesatuan makna padu sehingga urutannya tetap dan tidak dapat disisipi kata lain di tengahnya tanpa mengubah status/maknanya.",
         analysis: [
-          { text: "<strong>A (Benar):</strong> Merupakan induk kalimat utuh dari kalimat (6): Subjek (<em>Masyarakat Batak Toba</em>) + Predikat (<em>memercayai</em>) + Objek berupa klausa (<em>bahwa ihan ini mempunyai nilai budaya yang tinggi</em>).", isKey: true },
-          { text: "<strong>B (Salah):</strong> Menghilangkan isi kepercayaan (objek klausa), sehingga maknanya berubah menjadi seolah memuja ikan.", isKey: false },
-          { text: "<strong>C (Salah):</strong> Mengambil bagian dari anak kalimat sebab (<em>karena dahulu ikan ini merupakan hidangan wajib...</em>), bukan inti utama kalimat.", isKey: false },
-          { text: "<strong>D (Salah):</strong> Mengambil keterangan julukan dari anak kalimat akibat (<em>sampai-sampai ikan ini dijuluki...</em>).", isKey: false },
-          { text: "<strong>E (Salah):</strong> Sama seperti C, mengambil keterangan tambahan di anak kalimat dan tidak lengkap secara struktur.", isKey: false }
+          { text: "<strong>A. sosok ibu (Salah):</strong> Frasa nomina biasa, dapat disisipi kata lain (<em>sosok seorang ibu</em>).", isKey: false },
+          { text: "<strong>B. tempat pulang (Salah):</strong> Frasa biasa, dapat disisipi (<em>tempat untuk pulang</em>).", isKey: false },
+          { text: "<strong>C. keutuhan keluarga (Salah):</strong> Frasa biasa, dapat disisipi (<em>keutuhan dalam keluarga</em>).", isKey: false },
+          { text: "<strong>D. kasih sayang (BENAR):</strong> Merupakan kata majemuk/pasangan tetap yang tercatat sebagai gabungan kata khusus di KBBI (bermakna cinta kasih/belas kasihan); tidak bisa dibalik (<em>sayang kasih</em>).", isKey: true },
+          { text: "<strong>E. selalu terbuka (Salah):</strong> Frasa adjektiva bebas, dapat dibalik (<em>terbuka selalu</em>).", isKey: false }
         ]
       },
       {
         id: 12,
         teksKey: "teks4",
-        topic: "EYD V • Tanda Kurung (...)",
-        type: "short",
-        stem: "Penggunaan tanda kurung yang salah terdapat pada kalimat nomor .... <em>(Tulislah jawaban Anda dengan angka!)</em>",
-        answer: "4",
-        placeholder: "Ketik angka kalimat",
-        quickNums: ["1", "2", "3", "4", "5"],
-        highlightDesc: "Penanda perincian <strong>a) ... b) ... c) ... d) ... e)</strong> pada Kalimat (4) yang tidak diapit tanda kurung pembuka.",
-        rule: "<strong>Kaidah EYD V (Tanda Kurung):</strong> Tanda kurung dipakai untuk <strong>mengapit</strong> huruf atau angka yang digunakan sebagai penanda pemerincian yang ditulis ke samping (dalam paragraf). Penulisan harus berpasangan: <strong>(a), (b), (c)</strong>, bukan separuh seperti <em>a), b), c)</em>.",
+        topic: "Kedekatan Makna Kata (Sinonim Kontekstual)",
+        stem: "Kata <em>mengesampingkan</em> dalam kalimat (4) paling dekat maknanya dengan kata ....",
+        options: [
+          { key: "A", text: "mengabaikan" },
+          { key: "B", text: "meremehkan" },
+          { key: "C", text: "meminggirkan" },
+          { key: "D", text: "membuang" },
+          { key: "E", text: "menyingkirkan" }
+        ],
+        answer: "A",
+        highlightDesc: "Konteks <em>rela mengesampingkan kepentingan dirinya demi orang-orang yang dicintainya</em> pada Kalimat (4).",
+        rule: "<strong>Definisi KBBI & Konteks Kalimat:</strong> Dalam KBBI, kata <em>mengesampingkan</em> (<em>menyampingkan</em>) memiliki dua makna: (1) menyingkirkan ke arah sisi/pinggir (arti fisik), dan (2) <strong>mengabaikan; meremehkan; tidak menghiraukan</strong> (arti nonfisik/abstrak). Karena objeknya abstrak (<em>kepentingan dirinya</em>), makna figuratif/abstrak yang paling tepat adalah <em>mengabaikan</em>.",
         analysis: [
-          { text: "<strong>Kalimat (4) (SALAH — Jawaban):</strong> Menggunakan tanda kurung penutup saja tanpa kurung pembuka pada perincian ke samping: <em>a) ..., b) ..., c) ..., d) ..., dan e) ...</em>. Seharusnya ditulis <strong><em>(a) ..., (b) ..., (c) ..., (d) ..., dan (e) ...</em></strong>.", isKey: true },
-          { text: "<strong>Kalimat (2) — (ikan Batak) (Benar):</strong> Tanda kurung dipakai secara tepat untuk mengapit tambahan keterangan atau penjelasan.", isKey: false },
-          { text: "<strong>Kalimat (3) — (Cyprinus carpio) (Benar):</strong> Tanda kurung tepat dipakai mengapit nama ilmiah sebagai keterangan tambahan.", isKey: false }
+          { text: "<strong>A. mengabaikan (BENAR):</strong> Dalam konteks pengorbanan, ungkapan <em>mengabaikan kepentingan diri demi orang lain</em> bermakna sengaja tidak mementingkan/tidak mengindahkan kebutuhan pribadi dan langsung sesuai makna kedua di KBBI.", isKey: true },
+          { text: "<strong>B. meremehkan (Salah):</strong> Bermakna menganggap rendah/sepele, kurang tepat untuk sikap pengorbanan diri.", isKey: false },
+          { text: "<strong>C. meminggirkan (Salah):</strong> Lebih bermakna menggeser ke tepi atau memarjinalkan.", isKey: false },
+          { text: "<strong>D. membuang (Salah):</strong> Terlalu ekstrem (menghilangkan/melemparkan sama sekali).", isKey: false },
+          { text: "<strong>E. menyingkirkan (Salah):</strong> Dalam KBBI <em>menyampingkan</em>, <em>menyingkirkan</em> mengacu pada arti fisik memindahkan ke pinggir (misal runtuhan pohon) atau meniadakan rintangan.", isKey: false }
         ]
       },
       {
         id: 13,
-        teksKey: "teks4",
-        topic: "Struktur Kalimat (Subjek–Predikat) & Kehematan",
-        type: "mcq",
-        stem: "Kalimat (8) perlu disempurnakan dengan cara ...",
+        teksKey: "teks5",
+        topic: "Analogi / Hubungan Kata dalam Teks",
+        stem: "Hubungan kata <em>Nyepi</em> dengan <em>ogoh-ogoh</em> dalam teks di atas sama seperti hubungan kata <em>Imlek</em> dengan ….",
         options: [
-          { key: "A", text: "menghilangkan kata <em>hanya</em>." },
-          { key: "B", text: "menghilangkan kata <em>untuk</em>." },
-          { key: "C", text: "menghilangkan kata <em>biasanya</em>." },
-          { key: "D", text: "mengganti kata <em>keberuntungan</em> menjadi <em>untung</em>." },
-          { key: "E", text: "menambahkan kata <em>berfungsi</em> setelah kata <em>peruntukannya</em>." }
+          { key: "A", text: "reog Ponorogo" },
+          { key: "B", text: "barongsai" },
+          { key: "C", text: "merah" },
+          { key: "D", text: "angpau" },
+          { key: "E", text: "kue bulan" }
         ],
         answer: "B",
-        highlightDesc: "Kalimat (8): <em>Biasanya, peruntukannya hanya [untuk] acara tertentu...</em>.",
-        rule: "<strong>Kaidah Kalimat Efektif:</strong> Kalimat (8) berbunyi <em>Biasanya, peruntukannya hanya untuk acara tertentu...</em>. Kata <em>peruntukannya</em> (S) langsung diikuti kata depan <em>untuk</em> sehingga kalimat <strong>kehilangan predikat</strong> sekaligus mengalami <strong>pleonasme</strong> (pengulangan makna <em>peruntukan</em> + <em>untuk</em>).",
+        highlightDesc: "Kalimat (1) & (4): Nyepi identik dengan ogoh-ogoh (seni patung yang diarak/pawai).",
+        rule: "<strong>Pola Analogi Teks:</strong> Dalam kalimat (1) dan (4), perayaan keagamaan/budaya <em>Nyepi</em> identik dengan <strong>seni pertunjukan/figur pawai yang diarak</strong> (<em>ogoh-ogoh</em>). Cari pasangan yang persis sama untuk perayaan <em>Imlek</em>.",
         analysis: [
-          { text: "<strong>A. menghilangkan kata <em>hanya</em> (Salah):</strong> Tidak memperbaiki ketiadaan predikat maupun pemborosan kata <em>untuk</em>.", isKey: false },
-          { text: "<strong>B. menghilangkan kata <em>untuk</em> (Benar):</strong> Dengan menghilangkan <em>untuk</em>, kalimat menjadi: <em>Biasanya, peruntukannya (S) hanya acara tertentu... (P nominal)</em>. Kalimat langsung berpola S–P lengkap dan hemat makna.", isKey: true },
-          { text: "<strong>C. menghilangkan kata <em>biasanya</em> (Salah):</strong> <em>Biasanya</em> adalah keterangan frekuensi di awal kalimat yang sudah sah.", isKey: false },
-          { text: "<strong>D. mengganti kata <em>keberuntungan</em> menjadi <em>untung</em> (Salah):</strong> Kata benda abstrak <em>keberuntungan</em> sudah sejajar dengan <em>rezeki</em>.", isKey: false },
-          { text: "<strong>E. menambahkan kata <em>berfungsi</em> (Salah):</strong> Menjadi rancu secara semantik (<em>peruntukannya berfungsi untuk...</em> adalah pemborosan/tautologi).", isKey: false }
+          { text: "<strong>A. reog Ponorogo (Salah):</strong> Kesenian tradisional dari Ponorogo (Jawa Timur), tidak berkaitan dengan Imlek.", isKey: false },
+          { text: "<strong>B. barongsai (BENAR):</strong> Merupakan kesenian/figur boneka singa yang dipentaskan dan diarak dalam pawai perayaan Imlek, persis sejajar dengan pawai patung <em>ogoh-ogoh</em> pada perayaan Nyepi.", isKey: true },
+          { text: "<strong>C. merah (Salah):</strong> Hanya warna identik, bukan kesenian pawai.", isKey: false },
+          { text: "<strong>D. angpau (Salah):</strong> Merupakan amplop hadiah uang, bukan kesenian pertunjukan/pawai.", isKey: false },
+          { text: "<strong>E. kue bulan (Salah):</strong> Merupakan penganan khas Festival Musim Gugur (Mid-Autumn), bukan kesenian pawai Imlek.", isKey: false }
         ]
       },
       {
         id: 14,
         teksKey: "teks5",
-        topic: "EYD V • Tanda Koma (Perincian)",
-        type: "short",
-        stem: "Penggunaan tanda baca koma yang salah terdapat pada kalimat nomor .... <em>(Tulislah jawaban Anda dengan angka!)</em>",
-        answer: "3",
-        placeholder: "Ketik angka kalimat",
-        quickNums: ["2", "3", "6", "7", "8"],
-        highlightDesc: "Perincian 3 unsur pada Kalimat (3): <em>pemanasan cepat, efisiensi energi tinggi [,] serta desain minimalis</em>.",
-        rule: "<strong>Kaidah EYD V (Tanda Koma):</strong> Tanda koma dipakai di antara unsur-unsur dalam perincian atau pembilangan yang terdiri atas tiga unsur atau lebih, termasuk <strong>sebelum kata penghubung</strong> (seperti <em>dan</em>, <em>atau</em>, <em>serta</em>) yang mengakhiri perincian.",
+        topic: "Fungsi Konjungsi Antarkalimat",
+        stem: "Fungsi kata penghubung <em>sementara itu</em> dalam kalimat (3) adalah ....",
+        options: [
+          { key: "A", text: "menyatakan pertentangan" },
+          { key: "B", text: "menjelaskan gagasan" },
+          { key: "C", text: "berkenaan dengan temporal" },
+          { key: "D", text: "berkaitan ide kalimat" },
+          { key: "E", text: "menggambarkan keadaan" }
+        ],
+        answer: "A",
+        highlightDesc: "Kontras antara arti kata dalam KUBI pada Kalimat (2) dan arti dalam bahasa Bali pada Kalimat (3) lewat kata <em>Sementara itu</em>.",
+        rule: "<strong>Fungsi Konjungsi <em>sementara itu</em>:</strong> Selain bisa menyatakan waktu bersamaan (temporal), dalam perbandingan dua definisi atau pandangan yang berbeda (kalimat 2: dalam KUBI berarti X; kalimat 3: dalam bahasa Bali berarti Y), <em>sementara itu</em> berfungsi <strong>menyatakan pertentangan/perbandingan kontras</strong> (sepadan dengan <em>sedangkan</em>).",
         analysis: [
-          { text: "<strong>Kalimat (3) (SALAH — Jawaban):</strong> Terdapat tiga unsur perincian (<em>pemanasan cepat</em>, <em>efisiensi energi tinggi</em>, <em>desain minimalis</em>), tetapi tidak dibubuhkan tanda koma sebelum kata <em>serta</em>. Seharusnya: <em>...pemanasan cepat, efisiensi energi tinggi<strong>,</strong> serta desain minimalis.</em>", isKey: true },
-          { text: "<strong>Kalimat lain (Tepat):</strong> Kalimat (2) koma sebelum konjungsi pertentangan; Kalimat (6) koma setelah konjungsi antarkalimat dan sebelum <em>seperti</em>; Kalimat (7) koma sebelum <em>misalnya</em>; Kalimat (8) koma setelah <em>Karena itu</em>; Kalimat (10) & (12) koma sesudah anak kalimat mendahului induk kalimat.", isKey: false }
+          { text: "<strong>A. menyatakan pertentangan (BENAR):</strong> Kalimat (3) mengontraskan makna kata <em>ogoh-ogoh</em> dalam bahasa Bali ('sesuatu yang digoyang-goyangkan') dengan makna dalam Kamus Umum Bahasa Indonesia pada kalimat (2) ('ondel-ondel').", isKey: true },
+          { text: "<strong>B. menjelaskan gagasan (Salah):</strong> Penjelas biasanya memakai <em>yakni, yaitu, artinya</em>.", isKey: false },
+          { text: "<strong>C. berkenaan dengan temporal (Salah):</strong> Tidak ada dua kejadian waktu yang berlangsung bersamaan pada kalimat (2) dan (3).", isKey: false },
+          { text: "<strong>D & E (Salah):</strong> Bukan fungsi gramatikal konjungsi antarkalimat.", isKey: false }
         ]
       },
       {
         id: 15,
         teksKey: "teks5",
-        topic: "Konjungsi Korelatif Baku",
-        type: "mcq",
-        stem: "Kalimat manakah yang merupakan perbaikan kalimat (2)?",
+        topic: "Asosiasi Makna Kata",
+        stem: "Kata <em>disinyalir</em> dalam kalimat (5) berasosiasi dengan ....",
         options: [
-          { key: "A", text: "Alat masak ini tidak hanya menawarkan pengalaman memasak, tapi keamanan dan kenyamanan." },
-          { key: "B", text: "Alat masak ini tidak hanya menawarkan pengalaman memasak, tetapi juga keamanan dan kenyamanan." },
-          { key: "C", text: "Alat masak ini bukan hanya menawarkan pengalaman memasak, tetapi juga keamanan dan kenyamanan." },
-          { key: "D", text: "Alat masak ini bukan hanya menawarkan pengalaman memasak, melainkan juga keamanan dan kenyamanan." },
-          { key: "E", text: "Alat masak ini bukan sekadar menawarkan pengalaman memasak, melainkan lebih ke keamanan dan kenyamanan." }
+          { key: "A", text: "diduga" },
+          { key: "B", text: "dianggap" },
+          { key: "C", text: "disangka" },
+          { key: "D", text: "diramal" },
+          { key: "E", text: "disangka" }
         ],
-        answer: "B",
-        highlightDesc: "Pasangan konjungsi korelatif pada Kalimat (2): <em>tidak hanya ... melainkan juga</em>.",
-        rule: "<strong>Kaidah Konjungsi Korelatif & Kata Ingkar:</strong> (1) Pasangan konjungsi korelatif yang baku adalah <strong><em>tidak hanya ..., tetapi juga ...</em></strong> dan <strong><em>bukan hanya ..., melainkan juga ...</em></strong> (tidak boleh disilangkan). (2) Kata ingkar <strong><em>tidak</em></strong> dipakai untuk menegasi verba/adjektiva (<em>menawarkan</em>), sedangkan <strong><em>bukan</em></strong> untuk nomina.",
+        answer: "A",
+        highlightDesc: "Kalimat (5): <em>Tradisi ini disinyalir berasal dari tradisi Barong Landung...</em>",
+        rule: "<strong>Asosiasi Makna Kata <em>disinyalir</em>:</strong> Kata dasar <em>sinyalir</em> (dari <em>sinyal</em>/petunjuk) dalam kalimat <em>Tradisi ini disinyalir berasal dari...</em> dipakai untuk menyatakan perkiraan atau kesimpulan sementara berdasarkan tanda-tanda/indikasi awal.",
         analysis: [
-          { text: "<strong>A (Salah):</strong> Kata <em>tapi</em> adalah ragam cakapan/tidak baku, dan menghilangkan unsur <em>juga</em>.", isKey: false },
-          { text: "<strong>B (Benar):</strong> Menggunakan kata ingkar <em>tidak</em> di depan verba <em>menawarkan</em> dan pasangan korelatif baku <strong><em>tidak hanya ..., tetapi juga ...</em></strong>.", isKey: true },
-          { text: "<strong>C (Salah):</strong> Salah menyilangkan pasangan <em>bukan hanya ... tetapi juga</em>, serta kata <em>bukan</em> tidak tepat mendahului verba <em>menawarkan</em>.", isKey: false },
-          { text: "<strong>D (Salah):</strong> Meskipun pasangan <em>bukan hanya ..., melainkan juga</em> sepadan, penggunaan <em>bukan</em> di depan verba <em>menawarkan</em> tidak baku (seharusnya <em>tidak</em>).", isKey: false },
-          { text: "<strong>E (Salah):</strong> Menggunakan <em>bukan</em> di depan verba dan frasa tidak baku <em>lebih ke</em>.", isKey: false }
+          { text: "<strong>A. diduga (BENAR):</strong> <em>Diduga</em> bermakna diperkirakan berdasarkan bukti/indikasi awal (netral dan ilmiah dalam penelusuran asal-usul sejarah tradisi).", isKey: true },
+          { text: "<strong>B. dianggap (Salah):</strong> Bermakna dipandang/dinilai sebagai, bukan merujuk indikasi asal-usul.", isKey: false },
+          { text: "<strong>C & E. disangka (Salah):</strong> Selain tercetak ganda pada naskah soal, <em>disangka</em> biasanya bermakna dikira/dituduh (sering bernuansa keliru).", isKey: false },
+          { text: "<strong>D. diramal (Salah):</strong> Merujuk prediksi masa depan, bukan asal-usul tradisi masa lalu.", isKey: false }
         ]
       },
       {
         id: 16,
-        teksKey: "teks5",
-        topic: "Kepaduan Paragraf (Melengkapi Kalimat)",
-        type: "mcq",
-        stem: "Pernyataan yang paling tepat untuk melengkapi kalimat (11) adalah ....",
+        teksKey: "teks6",
+        topic: "Lawan Kata (Antonim)",
+        stem: "Kata <em>utama</em> dalam kalimat (3) memiliki makna yang berlawanan dengan kata ....",
         options: [
-          { key: "A", text: "kapasitas daya listrik yang ada" },
-          { key: "B", text: "besarnya listrik di kompor induksi" },
-          { key: "C", text: "harga kompor induksi" },
-          { key: "D", text: "keamanan di rumah" },
-          { key: "E", text: "fitur tambahan yang ada" }
+          { key: "A", text: "monopoli" },
+          { key: "B", text: "minor" },
+          { key: "C", text: "dominan" },
+          { key: "D", text: "rendah" },
+          { key: "E", text: "kurang" }
         ],
-        answer: "A",
-        highlightDesc: "Kalimat (11) beserta Kalimat (12) yang langsung menjelaskan daya listrik (<em>low watt</em>) dan konsumsi listrik.",
-        rule: "<strong>Kaidah Kohesi Leksikal & Konteks:</strong> Kalimat rumpang (11) diawali konjungsi pertentangan <em>Walau demikian</em> (setelah menyebut keunggulan kemudahan dibersihkan) dan langsung dijelaskan oleh kalimat (12) yang membahas <strong>daya kecil (<em>low watt</em>)</strong> dan konsumsi listrik.",
+        answer: "B",
+        highlightDesc: "Frasa <em>sebagai hal yang utama</em> pada Kalimat (3) Teks 6.",
+        rule: "<strong>Makna & Antonim <em>utama</em>:</strong> Dalam KBBI, <em>utama</em> bermakna terbaik, nomor satu, terpenting, pokok (mayor). Lawan katanya adalah hal yang kecil, kurang penting, tidak pokok, atau <strong>minor</strong>.",
         analysis: [
-          { text: "<strong>A. kapasitas daya listrik yang ada (Benar):</strong> Berkohesi langsung dengan kalimat (12) yang membahas kompor induksi berdaya kecil (<em>low watt</em>) dan pengeluaran listrik bulanan.", isKey: true },
-          { text: "<strong>B. besarnya listrik di kompor induksi (Salah):</strong> Diksi tidak lazim/tidak baku (seharusnya <em>daya listrik</em>, bukan <em>besarnya listrik</em>).", isKey: false },
-          { text: "<strong>C. harga kompor induksi (Salah):</strong> Tidak dibahas pada kalimat (12).", isKey: false },
-          { text: "<strong>D. keamanan di rumah (Salah):</strong> Keamanan sudah dibahas sebelumnya pada kalimat (2), (6), dan (9), bukan di kalimat (12).", isKey: false },
-          { text: "<strong>E. fitur tambahan yang ada (Salah):</strong> Sudah dibahas di kalimat (6), tidak nyambung dengan kalimat (12).", isKey: false }
+          { text: "<strong>A. monopoli (Salah):</strong> Penguasaan tunggal terhadap pasar/hak, bukan lawan kata <em>utama</em>.", isKey: false },
+          { text: "<strong>B. minor (BENAR):</strong> Menurut KBBI, <em>minor</em> berarti kecil; tidak penting; kurang penting — berlawanan langsung dengan <em>utama</em> (terpenting/pokok).", isKey: true },
+          { text: "<strong>C. dominan (Salah):</strong> Bersifat menentukan/berkuasa (justru berdekatan makna dengan <em>utama</em>).", isKey: false },
+          { text: "<strong>D. rendah (Salah):</strong> Lawan kata dari <em>tinggi</em>.", isKey: false },
+          { text: "<strong>E. kurang (Salah):</strong> Lawan kata dari <em>lebih</em>.", isKey: false }
         ]
       },
       {
         id: 17,
         teksKey: "teks6",
-        topic: "Kalimat Efektif (Kelengkapan S-P & Kehematan)",
-        type: "mcq",
-        stem: "Kalimat manakah yang merupakan kalimat efektif dari kalimat (2)?",
+        topic: "Makna Sebenarnya (Denotatif)",
+        stem: "Kata dalam bacaan tersebut yang memiliki makna sebenarnya adalah ....",
         options: [
-          { key: "A", text: "Dalam perkembangannya, rupiah mengalami berbagai transformasi." },
-          { key: "B", text: "Seiring perkembangan waktu, rupiah mengalami transformasi-transformasi." },
-          { key: "C", text: "Dalam perjalanannya, rupiah mengalami berbagai bermacam-macam transformasi." },
-          { key: "D", text: "Dalam waktu yang berjalan, rupiah juga mengalami berbagai transformasi." },
-          { key: "E", text: "Perkembangan waktu yang berjalan, rupiah mengalami beragam transformasi-transformasi." }
+          { key: "A", text: "mencocok (kalimat 2)" },
+          { key: "B", text: "gairah (kalimat 3)" },
+          { key: "C", text: "denyut nadi (kalimat 4)" },
+          { key: "D", text: "berkembang (kalimat 5)" },
+          { key: "E", text: "mercusuar (kalimat 7)" }
         ],
-        answer: "A",
-        highlightDesc: "Kalimat (2) asli: <em>Seiring berjalannya waktu, rupiah <u>yang</u> mengalami <u>berbagai transformasi-transformasi</u>.</em>",
-        rule: "<strong>Dua Kesalahan Kalimat (2):</strong> (1) Kehadiran kata <strong><em>yang</em></strong> sebelum verba <em>mengalami</em> membuat kalimat tidak memiliki predikat (karena frasa <em>rupiah yang mengalami...</em> berubah menjadi satu kesatuan subjek). (2) Frasa <strong><em>berbagai transformasi-transformasi</em></strong> merupakan pleonasme/jamak ganda.",
+        answer: "D",
+        highlightDesc: "Kata <strong>berkembang</strong> pada Kalimat (5) dibandingkan kata kias/tidak tepat pada kalimat (2), (3), (4), dan (7).",
+        rule: "<strong>Makna Sebenarnya (Denotatif / Leksikal KBBI):</strong> Kata dipakai persis sesuai makna dasar/sebenarnya dalam kamus, bukan sebagai kiasan atau penyimpangan bentukan kata.",
         analysis: [
-          { text: "<strong>A (Benar):</strong> Menghilangkan <em>yang</em> sehingga struktur S–P terpenuhi (<em>rupiah</em> [S] + <em>mengalami</em> [P]), serta memperbaiki jamak ganda menjadi <strong><em>berbagai transformasi</em></strong> (tanpa pengulangan).", isKey: true },
-          { text: "<strong>B (Salah):</strong> Mengubah variasi frasa namun menyisakan bentuk tidak perlu <em>transformasi-transformasi</em> yang kurang efektif dibanding frasa tunggal atau variasi dengan penanda jamak leksikal.", isKey: false },
-          { text: "<strong>C (Salah):</strong> Terjadi pleonasme parah: <em>berbagai bermacam-macam transformasi</em>.", isKey: false },
-          { text: "<strong>D (Salah):</strong> Menambahkan kata <em>juga</em> yang tidak ada dalam makna asal kalimat (2) dan frasa <em>Dalam waktu yang berjalan</em> janggal.", isKey: false },
-          { text: "<strong>E (Salah):</strong> Mengalami pleonasme ganda: <em>beragam transformasi-transformasi</em>, serta keterangan awal tidak berpreposisi.", isKey: false }
+          { text: "<strong>A. mencocok (kalimat 2) (Salah):</strong> Arti sebenarnya dalam KBBI adalah <em>menusuk dengan benda runcing</em> (salah bentukan dari maksud <em>mencocokkan</em>), tidak sesuai makna sebenarnya.", isKey: false },
+          { text: "<strong>B. gairah (kalimat 3) (Salah):</strong> Bermakna kiasan/personifikasi (<em>gairah kebutuhan</em>, padahal gairah adalah hasrat makhluk hidup).", isKey: false },
+          { text: "<strong>C. denyut nadi (kalimat 4) (Salah):</strong> Bermakna kiasan sebagai <em>penggerak utama kehidupan</em>, bukan gerakan pembuluh darah sesungguhnya.", isKey: false },
+          { text: "<strong>D. berkembang (kalimat 5) (BENAR):</strong> Menurut KBBI, <em>berkembang</em> bermakna sebenarnya <em>menjadi bertambah luas/maju/sempurna</em>, sesuai tepat dengan konteks kurikulum yang mengalami perkembangan.", isKey: true },
+          { text: "<strong>E. mercusuar (kalimat 7) (Salah):</strong> Bermakna kiasan sebagai <em>pedoman/penunjuk arah</em>, bukan menara lampu laut sebenarnya.", isKey: false }
         ]
       },
       {
         id: 18,
-        teksKey: "teks6",
-        topic: "Penggabungan Kalimat Efektif",
-        type: "mcq",
-        stem: "Kalimat manakah yang paling efektif sebagai hasil penggabungan kalimat (8) dan (9)?",
+        teksKey: "teks7",
+        topic: "Penyempurnaan Kalimat",
+        stem: "Ungkapan <em>pergeseran tersebut mungkin yang terparah pada masyarakat</em> pada kalimat (5) dapat disempurnakan menjadi ....",
         options: [
-          { key: "A", text: "ORI menjadi langkah awal bangsa Indonesia guna menciptakan sistem moneter yang independen." },
-          { key: "B", text: "ORI menjadi langkah awal bangsa Indonesia dan ORI menciptakan sistem moneter yang independen." },
-          { key: "C", text: "ORI menjadi langkah awal bangsa Indonesia, sedangkan ORI menciptakan sistem moneter yang independen." },
-          { key: "D", text: "ORI menjadi langkah awal bangsa Indonesia karena menciptakan sistem moneter yang independen." },
-          { key: "E", text: "ORI menjadi langkah awal bangsa Indonesia kemudian ORI menciptakan sistem moneter yang independen." }
+          { key: "A", text: "pergeseran tersebut yang terparah mungkin pada masyarakat" },
+          { key: "B", text: "masyarakat mungkin mengalami pergeseran terparah" },
+          { key: "C", text: "masyarakat terparah mungkin mendapat pergeseran" },
+          { key: "D", text: "pergeseran mungkin terparah terjadi pada masyarakat" },
+          { key: "E", text: "terparah pergeseran munkin pada masyarakat" }
         ],
-        answer: "A",
-        highlightDesc: "Kalimat (8) dan (9): <em>ORI menjadi langkah awal bangsa Indonesia. ORI menciptakan sistem moneter yang independen.</em>",
-        rule: "<strong>Kaidah Penggabungan Kalimat Efektif:</strong> Jika dua kalimat memiliki subjek sama (<em>ORI</em>), penggabungan yang efektif menghilangkan pengulangan subjek tersebut dan memilih konjungsi yang mencerminkan hubungan logis (tujuan: <em>guna / untuk</em>).",
+        answer: "B",
+        highlightDesc: "Klausa <em>Pergeseran tersebut mungkin yang terparah pada masyarakat</em> pada Kalimat (5).",
+        rule: "<strong>Perbaikan Struktur S–P–O:</strong> Frasa asli <em>pergeseran tersebut mungkin yang terparah pada masyarakat</em> tidak memiliki predikat yang jelas karena kata <em>yang</em> membuat klausa kehilangan verba predikatif.",
         analysis: [
-          { text: "<strong>A (Benar):</strong> Paling hemat (menghilangkan pengulangan subjek <em>ORI</em> yang kedua) dan logis secara semantik karena menyatakan tujuan (<em>guna menciptakan sistem moneter yang independen</em>).", isKey: true },
-          { text: "<strong>B (Salah):</strong> Mengulang subjek <em>ORI</em> tanpa perlu (tidak hemat).", isKey: false },
-          { text: "<strong>C (Salah):</strong> Memakai konjungsi pertentangan <em>sedangkan</em> padahal kedua gagasan tidak bertentangan, dan mengulang subjek.", isKey: false },
-          { text: "<strong>D (Salah):</strong> Hubungan maknanya terbalik (penciptaan sistem moneter independen adalah tujuan langkah awal tersebut, bukan penyebabnya).", isKey: false },
-          { text: "<strong>E (Salah):</strong> Mengulang subjek <em>ORI</em> serta memakai konjungsi <em>kemudian</em> yang memaksakan urutan waktu.", isKey: false }
+          { text: "<strong>A (Salah):</strong> Masih memakai kata <em>yang</em> sehingga tetap tidak memiliki predikat.", isKey: false },
+          { text: "<strong>B (BENAR):</strong> Menjadikan kalimat lengkap, logis, dan aktif berpola S–P–O: <em>masyarakat</em> (S) + <em>mungkin mengalami</em> (P) + <em>pergeseran terparah</em> (O) + <em>sebagai akibat...</em> (K).", isKey: true },
+          { text: "<strong>C (Salah):</strong> Frasa <em>masyarakat terparah</em> dan <em>mendapat pergeseran</em> mengubah makna dan tidak lazim.", isKey: false },
+          { text: "<strong>D (Salah):</strong> Susunan kata janggal karena <em>mungkin</em> menyisip di tengah frasa <em>pergeseran terparah</em> (seharusnya jika memakai <em>terjadi</em>: <em>pergeseran terparah mungkin terjadi</em>).", isKey: false },
+          { text: "<strong>E (Salah):</strong> Susunan kacau serta terdapat salah ketik (<em>munkin</em>).", isKey: false }
         ]
       },
       {
         id: 19,
-        teksKey: "teks6",
-        topic: "Kesamaan Makna Kalimat (Parafrasa)",
-        type: "mcq",
-        stem: "Kalimat manakah yang maknanya sama dengan kalimat (1)?",
+        teksKey: "teks7",
+        topic: "Parafrasa / Kesamaan Gagasan Kalimat",
+        stem: "Gagasan dalam kalimat (7) dapat diungkapkan kembali dengan kalimat ....",
         options: [
-          { key: "A", text: "Rupiah berfungsi sebagai alat tukar kegiatan ekonomi dan menjadi lambang kemandirian serta kebangsaan nasional." },
-          { key: "B", text: "Dalam kegiatan ekonomi, rupiah menjadi lambang kemandirian dan alat tukar sehari-hari yang berfungsi sebagai kebangsaan nasional." },
-          { key: "C", text: "Rupiah tidak hanya berfungsi sebagai lambang kebangsaan nasional, tetapi juga melambangkan kemandirian alat tukar kegiatan ekonomi." },
-          { key: "D", text: "Selain lambang kemandirian, rupiah sebagai alat tukar sehari-hari juga melambangkan kebangsaan nasional." },
-          { key: "E", text: "Lambang kemandirian, lambang kebangsaan nasional, dan alat tukar sehatri-hari merupakan alat tukar dari rupiah." }
+          { key: "A", text: "Upaya memahami dan memprediksi dampak perubahan iklim terhadap malaria dan NTD sangat terbantu dari pemodelan langsung dan tidak langsung." },
+          { key: "B", text: "Pemodelan memahami dan memprediksi dampak perubahan iklim terhadap malaria dan NTD bisa saja terbantu, baik secara langsung maupun tidak langsung." },
+          { key: "C", text: "Upaya memahami dan memprediksi dampak perubahan iklim terhadap malaria dan NTD sanggup dibantu, baik secara langsung maupun tidak langsung." },
+          { key: "D", text: "Pemodelan tersebut berpotensi membantu upaya memahami dan memprediksi dampak perubahan iklim terhadap malaria dan NTD, langsung dan tidak langsung." },
+          { key: "E", text: "Pemodelan upaya memahami dan memprediksi dampak perubahan iklim terhadap malaria dan NTD mungkin membantu, baik langsung maupun tidak langsung." }
         ],
-        answer: "A",
-        highlightDesc: "Kalimat (1): <em>Rupiah tidak hanya berfungsi sebagai alat tukar dalam kegiatan ekonomi sehari-hari, tetapi juga menjadi lambang kemandirian dan kebangsaan nasional.</em>",
-        rule: "<strong>Kaidah Ekuivalensi Makna:</strong> Pola <em>tidak hanya X, tetapi juga Y</em> ekuivalen (bermakna sama) dengan pola penjumlahan <em>X dan Y</em> tanpa menukar posisi fungsi maupun maknanya.",
+        answer: "D",
+        highlightDesc: "Kalimat (7) Teks 7: <em>Pemodelan tersebut dapat membantu dalam upaya memahami dan memprediksi dampak...</em>",
+        rule: "<strong>Syarat Pengungkapan Kembali (Parafrasa):</strong> Harus mempertahankan: (1) Subjek dan objek tindakan yang sama, (2) <strong>Modalitas kemungkinan</strong> yang sepadan (<em>dapat membantu</em> ≈ <em>berpotensi membantu</em>), dan (3) Tidak menggeser rujukan keterangan <em>langsung maupun tidak langsung</em>.",
         analysis: [
-          { text: "<strong>A (Benar):</strong> Menyatakan dua peran rupiah secara tepat dan utuh: (1) berfungsi sebagai alat tukar kegiatan ekonomi, dan (2) menjadi lambang kemandirian serta kebangsaan nasional.", isKey: true },
-          { text: "<strong>B (Salah):</strong> Makna kacau karena menyatakan rupiah <em>berfungsi sebagai kebangsaan nasional</em>.", isKey: false },
-          { text: "<strong>C (Salah):</strong> Mengubah makna menjadi <em>kemandirian alat tukar</em> (padahal yang mandiri adalah bangsanya).", isKey: false },
-          { text: "<strong>D (Salah):</strong> Memposisikan rupiah hanya sebagai lambang kemandirian/kebangsaan dan menjadikan alat tukar sebagai keterangan aposisi semata, tidak seimbang.", isKey: false },
-          { text: "<strong>E (Salah):</strong> Logika kalimat terbalik dan terdapat salah ketik (<em>sehatri-hari</em>).", isKey: false }
+          { text: "<strong>A (Salah):</strong> Mengubah makna menjadi <em>pemodelan langsung dan tidak langsung</em> (padahal di kalimat asli yang langsung/tidak langsung adalah <em>dampak</em> atau bantuannya, bukan jenis pemodelannya), serta memakai kata berlebihan <em>sangat terbantu</em>.", isKey: false },
+          { text: "<strong>B (Salah):</strong> Subjeknya rancu menjadi <em>Pemodelan memahami... terbantu</em> (pemodelan yang membantu, bukan yang terbantu).", isKey: false },
+          { text: "<strong>C (Salah):</strong> Menghilangkan pelaku penolong (<em>pemodelan tersebut</em>) dan memakai kata tidak tepat <em>sanggup dibantu</em> untuk benda mati.", isKey: false },
+          { text: "<strong>D (BENAR):</strong> Mengubah frasa <em>dapat membantu</em> menjadi padanan yang tepat <strong><em>berpotensi membantu</em></strong>, mempertahankan subjek <em>Pemodelan tersebut</em>, objek <em>upaya memahami dan memprediksi...</em>, serta keterangan akhir secara akurat.", isKey: true },
+          { text: "<strong>E (Salah):</strong> Menggabungkan kata menjadi rancu (<em>Pemodelan upaya...</em>) dan membuang objek penerima bantuan.", isKey: false }
         ]
       },
       {
         id: 20,
         teksKey: "teks20",
-        topic: "Mengurutkan Kalimat Menjadi Paragraf Padu",
-        type: "mcq",
-        stem: `Perhatikan kalimat berikut!<div class="q-order-box"><ol><li>Teknologi rumah lipat dan rumah modular volumetrik kini sedang disiapkan.</li><li>Dari aspek waktu, teknologi konstruksi yang mampu membangun rumah dalam waktu cepat akan berpengaruh terhadap biaya yang lebih efisien.</li><li>Inovasi itu perlu diimplementasikan untuk pembangunan rumah yang lebih cepat.</li><li>Menurut beberapa ahli teknologi, rumah saat ini sudah bisa dibangun paling lama 15 hari.</li><li>Tidak tertutup kemungkinan, penerapan kedua teknologi itu meniru penerapan teknologi rumah tesla.</li></ol></div>Kalimat tersebut disusun menjadi paragraf, urutan kalimat yang tepat adalah ....`,
+        topic: "Penalaran Bahasa Buatan (Bahasa Panda)",
+        stem: `<div class="q-lang-box"><div class="q-lang-row"><span>Teknisi menginstal aplikasi</span><strong>”Setsebi se kenya ts’ebeliso”</strong></div><div class="q-lang-row"><span>Paman memperbaiki laptop</span><strong>”Malome o lokisa so’lamoea”</strong></div><div class="q-lang-row"><span>Aplikasi diinstal Paman</span><strong>”Setsebi se’lamoea kenyase”</strong></div></div>Bagaimana mengatakan ”Laptop diperbaiki teknisi” dengan bahasa tersebut?`,
         options: [
-          { key: "A", text: "2, 5, 3, 1, 4" },
-          { key: "B", text: "2, 4, 5, 1, 3" },
-          { key: "C", text: "2, 3, 4, 5, 1" },
-          { key: "D", text: "2, 1, 3, 4, 5" },
-          { key: "E", text: "2, 5, 1, 3, 4" }
+          { key: "A", text: "Malome ts’ebeliso lokisao" },
+          { key: "B", text: "Malome se’lamoea kenyase" },
+          { key: "C", text: "Malome se’lamoea lokisao" },
+          { key: "D", text: "Setsebi ts’ebeliso kenyase" },
+          { key: "E", text: "Kenyase ts’ebeliso lokisao" }
         ],
-        answer: "D",
-        highlightDesc: "Kata kunci rujukan (kohesi) pada setiap kalimat acak di panel kiri.",
-        rule: "<strong>Teknik Mengurutkan Kalimat (Kohesi & Rujukan Kata):</strong> Cari kalimat pernyataan umum sebagai pembuka (<strong>2</strong>), lalu lacak kata tunjuk/anafora: frasa <strong><em>kedua teknologi itu</em></strong> pada kalimat (5) pasti merujuk pada dua jenis teknologi yang baru diperkenalkan di kalimat (1) (<em>Teknologi rumah lipat dan rumah modular volumetrik</em>). Jadi, kalimat (1) <strong>wajib mendahului</strong> kalimat (5)!",
+        answer: "A",
+        highlightDesc: "Pemetaan simetris kata per kata dari Kalimat 1, 2, dan 3 pada panel Teks Soal 20.",
+        rule: "<strong>Pola Pemetaan Simetris (Substitusi Lintas Kalimat):</strong><br>• Kalimat 1 (Aktif 1): <strong>Teknisi</strong> (<em>Setsebi</em>) + <strong>menginstal</strong> (<em>se kenya</em>) + <strong>aplikasi</strong> (<em>ts’ebeliso</em>)<br>• Kalimat 2 (Aktif 2): <strong>Paman</strong> (<em>Malome</em>) + <strong>memperbaiki</strong> (<em>o lokisa</em>) + <strong>laptop</strong> (<em>so’lamoea</em>)<br>• Kalimat 3 (Pasif 1 — <em>Aplikasi diinstal Paman</em>): memadukan kata ke-1 dari Kalimat 1 (<strong><em>Setsebi</em></strong>) + variasi kata ke-3 dari Kalimat 2 (<strong><em>se’lamoea</em></strong> dari <em>so’lamoea</em>) + verba Kalimat 1 dengan partikel pindah ke belakang (<strong><em>kenyase</em></strong> dari <em>se kenya</em>).",
         analysis: [
-          { text: "<strong>Urutan 2 (Pembuka):</strong> Gagasan paling umum mengenai teknologi konstruksi cepat dan efisiensi biaya.", isKey: false },
-          { text: "<strong>Urutan 1 (Contoh Spesifik):</strong> Memperkenalkan dua contoh konkret teknologi konstruksi cepat: <em>rumah lipat</em> dan <em>rumah modular volumetrik</em>.", isKey: false },
-          { text: "<strong>Urutan 3 (Rujukan):</strong> Kata <em>Inovasi itu</em> merujuk kembali pada teknologi yang disebut pada kalimat (1).", isKey: false },
-          { text: "<strong>Urutan 4 (Bukti Fakta):</strong> Memberikan contoh bukti kecepatan pembangunan (<em>paling lama 15 hari</em>).", isKey: false },
-          { text: "<strong>Urutan 5 (Penutup & Rujukan Kedua Teknologi):</strong> Frasa <em>kedua teknologi itu</em> secara akurat mengacu pada <em>rumah lipat dan rumah modular volumetrik</em> di kalimat (1). Dari semua pilihan A–E, <strong>hanya opsi D (2, 1, 3, 4, 5)</strong> yang menempatkan kalimat 1 sebelum kalimat 5!", isKey: true }
+          { text: "<strong>A. Malome ts’ebeliso lokisao (BENAR):</strong> Mengikuti aturan simetris persis dari Kalimat 3 (<em>Pasif 2: Laptop diperbaiki teknisi</em>):<br>1) Kata ke-1 dari Kalimat 2: <em>Setsebi</em> ↔ <strong><em>Malome</em></strong><br>2) Kata ke-3 dari Kalimat 1: <em>se’lamoea</em> (dari <em>so’lamoea</em>) ↔ <strong><em>ts’ebeliso</em></strong><br>3) Verba Kalimat 2 (partikel pindah ke akhir): <em>kenyase</em> (dari <em>se kenya</em>) ↔ <strong><em>lokisao</em></strong> (dari <em>o lokisa</em>).", isKey: true },
+          { text: "<strong>B. Malome se’lamoea kenyase (Salah):</strong> Menggunakan kata kerja <em>kenyase</em> (instal), padahal yang ditanyakan adalah <em>diperbaiki</em> (dari <em>lokisa</em>).", isKey: false },
+          { text: "<strong>C. Malome se’lamoea lokisao (Salah):</strong> Jika memakai <em>se’lamoea</em> lagi, kata <em>se’lamoea</em> dipakai ganda baik untuk 'Aplikasi... Paman' maupun 'Laptop... teknisi', sementara kata <em>ts’ebeliso</em> tidak ikut terpetakan sama sekali (merusak simetri fungsi).", isKey: false },
+          { text: "<strong>D. Setsebi ts’ebeliso kenyase (Salah):</strong> Menggunakan akar kalimat 1 (<em>Setsebi</em> dan <em>kenyase</em>), bukan verba <em>memperbaiki</em> (<em>lokisa</em>).", isKey: false },
+          { text: "<strong>E. Kenyase ts’ebeliso lokisao (Salah):</strong> Menggabungkan dua verba (<em>kenyase</em> dan <em>lokisao</em>).", isKey: false }
         ]
       }
     ];
@@ -2131,23 +2018,29 @@
     // =========================================================================
     // STATE APLIKASI
     // =========================================================================
-    const STORAGE_KEY = "pbm_tryout5_inten_state_v1";
+    var STORAGE_KEY = "ppu_tryout5_inten_state_v1";
 
-    let state = {
+    var state = {
       currentIndex: 0,
-      answers: {},       // { [qId]: "A" | "1" }
-      revealed: {},      // { [qId]: true } (saat Mode Latihan)
+      answers: {},
+      revealed: {},
       globalBahasMode: false,
       theme: "light",
-      fontSize: "md",    // sm | md | lg
+      fontSize: "md",
       mobilePassageExpanded: false
     };
 
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      var saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved);
-        state = { ...state, ...parsed };
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          for (var k in parsed) {
+            if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+              state[k] = parsed[k];
+            }
+          }
+        }
       }
     } catch (e) {}
 
@@ -2157,10 +2050,7 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // ELEMEN DOM
-    // =========================================================================
-    const el = {
+    var el = {
       teksBadge: document.getElementById("teksBadge"),
       teksInstruction: document.getElementById("teksInstruction"),
       passageBody: document.getElementById("passageBody"),
@@ -2205,80 +2095,77 @@
       btnCloseModal: document.getElementById("btnCloseModal")
     };
 
-    // =========================================================================
-    // HELPER FUNCTIONS
-    // =========================================================================
     function getCurrentQ() {
-      return QUESTIONS[state.currentIndex];
+      return QUESTIONS[state.currentIndex] || QUESTIONS[0];
     }
 
     function isQuestionBahasOpen(qId) {
       return state.globalBahasMode || !!state.revealed[qId];
     }
 
-    function normalizeShortAnswer(val) {
-      return String(val || "").trim().replace(/[()]/g, "");
-    }
-
     function isCorrect(q) {
-      const userAns = state.answers[q.id];
-      if (!userAns) return false;
-      if (q.type === "short") {
-        return normalizeShortAnswer(userAns) === q.answer;
-      }
-      return userAns === q.answer;
+      return state.answers[q.id] === q.answer;
     }
 
     function hasToken(attrVal, idStr) {
       if (!attrVal) return false;
-      return attrVal.split(/\s+/).includes(idStr);
+      var parts = attrVal.split(/\s+/);
+      return parts.indexOf(idStr) !== -1;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     // =========================================================================
-    // RENDER & HIGHLIGHT TEKS BACAAN
+    // RENDER TEKS BACAAN + STABILO DINAMIS
     // =========================================================================
-    let renderedTeksKey = null;
+    var renderedTeksKey = null;
 
     function renderPassage(q) {
-      const passage = PASSAGES[q.teksKey];
+      var passage = PASSAGES[q.teksKey];
       el.teksBadge.textContent = passage.badge;
       el.teksInstruction.textContent = passage.instruction;
 
       if (renderedTeksKey !== q.teksKey) {
-        el.passageBody.innerHTML = `${passage.html}<div class="passage-source">${passage.source}</div>`;
+        el.passageBody.innerHTML = passage.html + '<div class="passage-source">' + passage.source + '</div>';
         renderedTeksKey = q.teksKey;
         el.passageBody.scrollTop = 0;
       }
 
-      // Apply font size class
       el.passageBody.classList.remove("font-sm", "font-lg");
       if (state.fontSize === "sm") el.passageBody.classList.add("font-sm");
       if (state.fontSize === "lg") el.passageBody.classList.add("font-lg");
 
-      // Apply mobile expand class
-      el.passageBody.classList.toggle("mobile-expanded", state.mobilePassageExpanded);
+      el.passageBody.classList.toggle("mobile-expanded", !!state.mobilePassageExpanded);
       el.btnMobileExpand.textContent = state.mobilePassageExpanded ? "⤡ Kecilkan Teks" : "⤢ Perbesar Teks";
 
       applyPassageHighlights(q.id, isQuestionBahasOpen(q.id));
     }
 
     function applyPassageHighlights(qId, showHighlights) {
-      const idStr = String(qId);
-      const nodes = el.passageBody.querySelectorAll(".hl-node");
-      const cues = el.passageBody.querySelectorAll(".inline-cue");
+      var idStr = String(qId);
+      var nodes = el.passageBody.querySelectorAll(".hl-node");
+      var cues = el.passageBody.querySelectorAll(".inline-cue");
 
-      nodes.forEach((node) => {
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
         node.classList.remove("active-stabilo", "active-err", "active-clue");
         if (showHighlights) {
-          if (hasToken(node.dataset.hl, idStr)) node.classList.add("active-stabilo");
-          if (hasToken(node.dataset.hlErr, idStr)) node.classList.add("active-err");
-          if (hasToken(node.dataset.hlClue, idStr)) node.classList.add("active-clue");
+          if (hasToken(node.getAttribute("data-hl"), idStr)) node.classList.add("active-stabilo");
+          if (hasToken(node.getAttribute("data-hl-err"), idStr)) node.classList.add("active-err");
+          if (hasToken(node.getAttribute("data-hl-clue"), idStr)) node.classList.add("active-clue");
         }
-      });
+      }
 
-      cues.forEach((cue) => {
-        cue.classList.toggle("show", showHighlights && hasToken(cue.dataset.cue, idStr));
-      });
+      for (var j = 0; j < cues.length; j++) {
+        var cue = cues[j];
+        cue.classList.toggle("show", showHighlights && hasToken(cue.getAttribute("data-cue"), idStr));
+      }
 
       el.stabiloBanner.classList.toggle("visible", showHighlights);
 
@@ -2288,41 +2175,44 @@
     }
 
     function scrollToActiveStabilo() {
-      requestAnimationFrame(() => {
-        const target =
+      setTimeout(function () {
+        var target =
           el.passageBody.querySelector(".active-stabilo") ||
           el.passageBody.querySelector(".active-err") ||
-          el.passageBody.querySelector(".inline-cue.show");
+          el.passageBody.querySelector(".active-clue");
 
         if (target) {
-          const container = el.passageBody;
-          const targetTop = target.offsetTop - container.offsetTop;
-          const desired = Math.max(0, targetTop - container.clientHeight * 0.28);
-          container.scrollTo({ top: desired, behavior: "smooth" });
+          var container = el.passageBody;
+          var cRect = container.getBoundingClientRect();
+          var tRect = target.getBoundingClientRect();
+          var relTop = (tRect.top - cRect.top) + container.scrollTop;
+          var desired = Math.max(0, relTop - container.clientHeight * 0.25);
+          container.scrollTop = desired;
         }
-      });
+      }, 40);
     }
 
     // =========================================================================
-    // RENDER NAVIGASI & PROGRESS
+    // RENDER NAVIGASI & SOAL
     // =========================================================================
     function renderTopAndGrid() {
-      const answeredCount = QUESTIONS.filter((q) => {
-        const a = state.answers[q.id];
-        return a !== undefined && String(a).trim() !== "";
-      }).length;
+      var answeredCount = 0;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        if (state.answers[QUESTIONS[i].id]) answeredCount++;
+      }
 
-      el.progressText.textContent = `${answeredCount}/20 Terjawab`;
-      el.topProgressFill.style.width = `${(answeredCount / QUESTIONS.length) * 100}%`;
+      el.progressText.textContent = answeredCount + "/20 Terjawab";
+      el.topProgressFill.style.width = ((answeredCount / QUESTIONS.length) * 100) + "%";
 
       el.btnModeLatihan.classList.toggle("active", !state.globalBahasMode);
-      el.btnModeBahas.classList.toggle("active", state.globalBahasMode);
+      el.btnModeBahas.classList.toggle("active", !!state.globalBahasMode);
 
-      // Desktop 1-20 Grid
-      el.desktopQGrid.innerHTML = QUESTIONS.map((q, idx) => {
-        const classes = ["q-pill"];
-        const hasAns = state.answers[q.id] !== undefined && String(state.answers[q.id]).trim() !== "";
-        const revealed = isQuestionBahasOpen(q.id);
+      var htmlGrid = "";
+      for (var idx = 0; idx < QUESTIONS.length; idx++) {
+        var q = QUESTIONS[idx];
+        var classes = ["q-pill"];
+        var hasAns = !!state.answers[q.id];
+        var revealed = isQuestionBahasOpen(q.id);
 
         if (idx === state.currentIndex) classes.push("current");
         if (revealed && hasAns) {
@@ -2331,137 +2221,74 @@
           classes.push("answered");
         }
 
-        return `<button class="${classes.join(" ")}" data-qidx="${idx}" title="Soal ${q.id}">${q.id}</button>`;
-      }).join("");
+        htmlGrid += '<button type="button" class="' + classes.join(" ") + '" data-qidx="' + idx + '" title="Soal ' + q.id + '">' + q.id + '</button>';
+      }
+      el.desktopQGrid.innerHTML = htmlGrid;
 
-      el.desktopQGrid.querySelectorAll(".q-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          goToQuestion(Number(btn.dataset.qidx));
-        });
-      });
-
-      // Mobile Grid Button Text
-      el.mobGridBtn.textContent = `${state.currentIndex + 1} / ${QUESTIONS.length} ▾`;
-    }
-
-    // =========================================================================
-    // RENDER SOAL & INTERAKSI
-    // =========================================================================
-    function renderQuestion() {
-      const q = getCurrentQ();
-      const bahasOpen = isQuestionBahasOpen(q.id);
-      const userAns = state.answers[q.id] || "";
-
-      el.qNumberBadge.textContent = `Soal ${String(q.id).padStart(2, "0")}`;
-      el.qTopicBadge.textContent = q.topic;
-      el.qTypeBadge.textContent = q.type === "short" ? "Isian Singkat" : "Pilihan Ganda";
-      el.qStem.innerHTML = q.stem;
-
-      if (q.type === "mcq") {
-        el.qInteractionArea.innerHTML = `
-          <div class="options-list">
-            ${q.options
-              .map((opt) => {
-                const isSelected = userAns === opt.key;
-                const isKeyOpt = opt.key === q.answer;
-                const cls = ["option-btn"];
-                let statusBadge = "";
-
-                if (bahasOpen) {
-                  if (isKeyOpt) {
-                    cls.push("bahas-correct");
-                    statusBadge = `<span class="option-status ok">✓ Kunci</span>`;
-                  } else if (isSelected && !isKeyOpt) {
-                    cls.push("bahas-wrong");
-                    statusBadge = `<span class="option-status no">✕ Pilihanmu</span>`;
-                  }
-                } else if (isSelected) {
-                  cls.push("selected");
-                }
-
-                return `
-                  <button class="${cls.join(" ")}" data-opt="${opt.key}">
-                    <span class="option-key">${opt.key}</span>
-                    <span class="option-text">${opt.text}</span>
-                    ${statusBadge}
-                  </button>
-                `;
-              })
-              .join("")}
-          </div>
-        `;
-
-        el.qInteractionArea.querySelectorAll(".option-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.answers[q.id] = btn.dataset.opt;
-            saveState();
-            renderAll();
-          });
-        });
-      } else {
-        // Short answer (No. 10, 12, 14)
-        const cleanVal = normalizeShortAnswer(userAns);
-        let inputClass = "short-input";
-        if (bahasOpen && cleanVal !== "") {
-          inputClass += cleanVal === q.answer ? " is-correct" : " is-wrong";
-        }
-
-        el.qInteractionArea.innerHTML = `
-          <div class="short-answer-box">
-            <div class="short-answer-row">
-              <input
-                type="text"
-                inputmode="numeric"
-                class="${inputClass}"
-                id="shortAnswerInput"
-                value="${escapeHtml(userAns)}"
-                placeholder="${q.placeholder}"
-                autocomplete="off"
-              />
-            </div>
-            <div class="quick-num-row">
-              <span class="short-hint">Pilih cepat angka:</span>
-              ${q.quickNums
-                .map(
-                  (num) =>
-                    `<button type="button" class="quick-num-btn ${cleanVal === num ? "active" : ""}" data-qnum="${num}">${num}</button>`
-                )
-                .join("")}
-            </div>
-          </div>
-        `;
-
-        const inputEl = document.getElementById("shortAnswerInput");
-        inputEl.addEventListener("input", (e) => {
-          const val = e.target.value.replace(/[^0-9]/g, "");
-          if (e.target.value !== val) e.target.value = val;
-          if (val === "") {
-            delete state.answers[q.id];
-          } else {
-            state.answers[q.id] = val;
-          }
-          saveState();
-          renderTopAndGrid();
-          updateQuickNumActive(val);
-          if (isQuestionBahasOpen(q.id)) renderBahas(q);
-        });
-
-        el.qInteractionArea.querySelectorAll(".quick-num-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.answers[q.id] = btn.dataset.qnum;
-            saveState();
-            renderAll();
-          });
+      var pills = el.desktopQGrid.querySelectorAll(".q-pill");
+      for (var p = 0; p < pills.length; p++) {
+        pills[p].addEventListener("click", function () {
+          goToQuestion(Number(this.getAttribute("data-qidx")));
         });
       }
 
-      // Navigation buttons
+      el.mobGridBtn.textContent = (state.currentIndex + 1) + " / " + QUESTIONS.length + " ▾";
+    }
+
+    function renderQuestion() {
+      var q = getCurrentQ();
+      var bahasOpen = isQuestionBahasOpen(q.id);
+      var userAns = state.answers[q.id] || "";
+      var numStr = q.id < 10 ? "0" + q.id : String(q.id);
+
+      el.qNumberBadge.textContent = "Soal " + numStr;
+      el.qTopicBadge.textContent = q.topic;
+      el.qTypeBadge.textContent = "Pilihan Ganda";
+      el.qStem.innerHTML = q.stem;
+
+      var optsHtml = '<div class="options-list">';
+      for (var i = 0; i < q.options.length; i++) {
+        var opt = q.options[i];
+        var isSelected = userAns === opt.key;
+        var isKeyOpt = opt.key === q.answer;
+        var cls = ["option-btn"];
+        var statusBadge = "";
+
+        if (bahasOpen) {
+          if (isKeyOpt) {
+            cls.push("bahas-correct");
+            statusBadge = '<span class="option-status ok">✓ Kunci</span>';
+          } else if (isSelected && !isKeyOpt) {
+            cls.push("bahas-wrong");
+            statusBadge = '<span class="option-status no">✕ Pilihanmu</span>';
+          }
+        } else if (isSelected) {
+          cls.push("selected");
+        }
+
+        optsHtml += '<button type="button" class="' + cls.join(" ") + '" data-opt="' + opt.key + '">' +
+          '<span class="option-key">' + opt.key + '</span>' +
+          '<span class="option-text">' + opt.text + '</span>' +
+          statusBadge +
+          '</button>';
+      }
+      optsHtml += '</div>';
+      el.qInteractionArea.innerHTML = optsHtml;
+
+      var optBtns = el.qInteractionArea.querySelectorAll(".option-btn");
+      for (var j = 0; j < optBtns.length; j++) {
+        optBtns[j].addEventListener("click", function () {
+          state.answers[q.id] = this.getAttribute("data-opt");
+          saveState();
+          renderAll();
+        });
+      }
+
       el.btnPrev.disabled = state.currentIndex === 0;
       el.btnNext.disabled = state.currentIndex === QUESTIONS.length - 1;
       el.mobPrev.disabled = state.currentIndex === 0;
       el.mobNext.disabled = state.currentIndex === QUESTIONS.length - 1;
 
-      // Bahas CTA state
       if (state.globalBahasMode) {
         el.btnToggleBahas.textContent = "✨ Mode Bahas Aktif";
         el.btnToggleBahas.classList.add("is-open");
@@ -2482,86 +2309,70 @@
       renderBahas(q);
     }
 
-    function updateQuickNumActive(val) {
-      el.qInteractionArea.querySelectorAll(".quick-num-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.qnum === val);
-      });
-    }
-
     function renderBahas(q) {
-      const open = isQuestionBahasOpen(q.id);
+      var open = isQuestionBahasOpen(q.id);
       el.bahasPanel.classList.toggle("open", open);
       if (!open) return;
 
-      const userAns = state.answers[q.id];
-      const hasAns = userAns !== undefined && String(userAns).trim() !== "";
-      const correct = isCorrect(q);
+      var userAns = state.answers[q.id];
+      var hasAns = !!userAns;
+      var correct = isCorrect(q);
 
       if (!hasAns) {
-        el.bahasVerdict.innerHTML = `<span class="verdict-pill info">Pembahasan</span> <span>Belum dijawab — menyorot bukti di teks</span>`;
+        el.bahasVerdict.innerHTML = '<span class="verdict-pill info">Pembahasan</span> <span>Belum dijawab — bukti disorot di teks</span>';
       } else if (correct) {
-        el.bahasVerdict.innerHTML = `<span class="verdict-pill ok">✓ Jawaban Benar</span> <span>Pilihanmu (${escapeHtml(userAns)}) tepat!</span>`;
+        el.bahasVerdict.innerHTML = '<span class="verdict-pill ok">✓ Jawaban Benar</span> <span>Pilihanmu (' + escapeHtml(userAns) + ') tepat!</span>';
       } else {
-        el.bahasVerdict.innerHTML = `<span class="verdict-pill no">✕ Kurang Tepat</span> <span>Jawabanmu: <strong>${escapeHtml(userAns)}</strong></span>`;
+        el.bahasVerdict.innerHTML = '<span class="verdict-pill no">✕ Kurang Tepat</span> <span>Jawabanmu: <strong>' + escapeHtml(userAns) + '</strong></span>';
       }
 
-      el.bahasKeyChip.textContent = `Kunci: ${q.type === "short" ? `Nomor ${q.answer}` : q.answer}`;
+      el.bahasKeyChip.textContent = "Kunci: " + q.answer;
 
-      el.bahasContent.innerHTML = `
-        <div class="bahas-rule-box">${q.rule}</div>
-        <div class="bahas-section-title">Analisis Pembahasan Lengkap</div>
-        <ul class="bahas-analysis-list">
-          ${q.analysis
-            .map((item) => `<li class="${item.isKey ? "is-key" : ""}">${item.text}</li>`)
-            .join("")}
-        </ul>
-        <div class="hl-inline-tip">
-          <span>🖍️ <strong>Stabilo Otomatis di Teks:</strong> ${q.highlightDesc}</span>
-          <button type="button" class="refocus-btn" id="inlineRefocusBtn">🎯 Lihat di Teks</button>
-        </div>
-      `;
+      var listHtml = "";
+      for (var i = 0; i < q.analysis.length; i++) {
+        var item = q.analysis[i];
+        listHtml += '<li class="' + (item.isKey ? "is-key" : "") + '">' + item.text + '</li>';
+      }
 
-      const inlineBtn = document.getElementById("inlineRefocusBtn");
+      el.bahasContent.innerHTML =
+        '<div class="bahas-rule-box">' + q.rule + '</div>' +
+        '<div class="bahas-section-title">Analisis Pembahasan Lengkap</div>' +
+        '<ul class="bahas-analysis-list">' + listHtml + '</ul>' +
+        '<div class="hl-inline-tip">' +
+          '<span>🖍️ <strong>Stabilo Otomatis di Teks:</strong> ' + q.highlightDesc + '</span>' +
+          '<button type="button" class="refocus-btn" id="inlineRefocusBtn">🎯 Lihat di Teks</button>' +
+        '</div>';
+
+      var inlineBtn = document.getElementById("inlineRefocusBtn");
       if (inlineBtn) {
-        inlineBtn.addEventListener("click", () => {
+        inlineBtn.addEventListener("click", function () {
           scrollToActiveStabilo();
-          if (window.innerWidth < 1024) {
+          if (window.innerWidth < 1024 && el.passageBody.scrollIntoView) {
             el.passageBody.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
         });
       }
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function renderAll() {
-      const q = getCurrentQ();
+      var q = getCurrentQ();
       renderTopAndGrid();
       renderPassage(q);
       renderQuestion();
     }
 
-    // =========================================================================
-    // NAVIGASI & AKSI
-    // =========================================================================
     function goToQuestion(idx) {
       if (idx < 0 || idx >= QUESTIONS.length) return;
       state.currentIndex = idx;
       saveState();
       renderAll();
       if (window.innerWidth < 1024 && !isQuestionBahasOpen(getCurrentQ().id)) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
       }
     }
 
     function toggleCurrentBahas() {
-      const q = getCurrentQ();
+      var q = getCurrentQ();
       if (state.globalBahasMode) {
         state.globalBahasMode = false;
         state.revealed[q.id] = false;
@@ -2573,87 +2384,78 @@
     }
 
     // =========================================================================
-    // MODAL SKOR & DAFTAR SOAL MOBILE
+    // MODAL SKOR & NAVIGATOR HP
     // =========================================================================
     function openScoreModal() {
-      let benar = 0;
-      let salah = 0;
-      let kosong = 0;
+      var benar = 0;
+      var salah = 0;
+      var kosong = 0;
 
-      QUESTIONS.forEach((q) => {
-        const a = state.answers[q.id];
-        if (a === undefined || String(a).trim() === "") {
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var a = state.answers[q.id];
+        if (!a) {
           kosong++;
         } else if (isCorrect(q)) {
           benar++;
         } else {
           salah++;
         }
-      });
+      }
 
-      const persen = Math.round((benar / QUESTIONS.length) * 100);
+      var persen = Math.round((benar / QUESTIONS.length) * 100);
+      var gridItems = "";
+      for (var j = 0; j < QUESTIONS.length; j++) {
+        var qItem = QUESTIONS[j];
+        var ans = state.answers[qItem.id];
+        var ok = ans && isCorrect(qItem);
+        var cls = ans ? (ok ? "ok" : "no") : "";
+        var badge = ans ? (ok ? "✓ " + ans : "✕ " + ans) : "—";
+        gridItems += '<button type="button" class="score-item-btn ' + cls + '" data-jump="' + j + '"><span>No. ' + qItem.id + '</span><span style="font-size:11px;font-weight:600;">' + badge + '</span></button>';
+      }
 
-      el.modalTitle.textContent = "📊 Rekap Jawaban & Skor Tryout";
-      el.modalBody.innerHTML = `
-        <div class="score-hero">
-          <div class="score-stat">
-            <div class="val" style="color: var(--primary);">${persen}%</div>
-            <div class="lbl">Akurasi (${benar}/20)</div>
-          </div>
-          <div class="score-stat">
-            <div class="val" style="color: var(--success);">${benar}</div>
-            <div class="lbl">Benar</div>
-          </div>
-          <div class="score-stat">
-            <div class="val" style="color: var(--danger);">${salah} <span style="font-size:14px;color:var(--text-muted)">/ ${kosong} kosong</span></div>
-            <div class="lbl">Salah / Belum</div>
-          </div>
-        </div>
-        <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Klik nomor soal di bawah untuk langsung menuju soal dan membuka pembahasannya:</p>
-        <div class="score-review-grid">
-          ${QUESTIONS.map((q, idx) => {
-            const a = state.answers[q.id];
-            const hasAns = a !== undefined && String(a).trim() !== "";
-            const ok = hasAns && isCorrect(q);
-            const cls = hasAns ? (ok ? "ok" : "no") : "";
-            const badge = hasAns ? (ok ? `✓ ${a}` : `✕ ${a}`) : "—";
-            return `
-              <button class="score-item-btn ${cls}" data-jump="${idx}">
-                <span>No. ${q.id}</span>
-                <span style="font-size:11px;font-weight:600;">${badge}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-      `;
+      el.modalTitle.textContent = "📊 Rekap Jawaban & Skor PPU";
+      el.modalBody.innerHTML =
+        '<div class="score-hero">' +
+          '<div class="score-stat"><div class="val" style="color: var(--primary);">' + persen + '%</div><div class="lbl">Akurasi (' + benar + '/20)</div></div>' +
+          '<div class="score-stat"><div class="val" style="color: var(--success);">' + benar + '</div><div class="lbl">Benar</div></div>' +
+          '<div class="score-stat"><div class="val" style="color: var(--danger);">' + salah + ' <span style="font-size:14px;color:var(--text-muted)">/ ' + kosong + ' kosong</span></div><div class="lbl">Salah / Belum</div></div>' +
+        '</div>' +
+        '<p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Klik nomor soal di bawah untuk membuka soal beserta pembahasannya:</p>' +
+        '<div class="score-review-grid">' + gridItems + '</div>';
 
-      el.modalFooter.innerHTML = `
-        <button class="nav-btn" id="btnResetAll" style="color:var(--danger);border-color:var(--danger-border);">🗑️ Reset Semua Jawaban</button>
-        <button class="bahas-cta" id="btnBahasSemuaModal">✨ Bahas Semua Soal</button>
-      `;
+      el.modalFooter.innerHTML =
+        '<button type="button" class="nav-btn" id="btnResetAll" style="color:var(--danger);border-color:var(--danger-border);">🗑️ Reset Jawaban</button>' +
+        '<button type="button" class="bahas-cta" id="btnBahasSemuaModal">✨ Bahas Semua Soal</button>';
 
-      el.modalBody.querySelectorAll("[data-jump]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.jump);
+      var jumpBtns = el.modalBody.querySelectorAll("[data-jump]");
+      for (var k = 0; k < jumpBtns.length; k++) {
+        jumpBtns[k].addEventListener("click", function () {
+          var idx = Number(this.getAttribute("data-jump"));
           state.revealed[QUESTIONS[idx].id] = true;
           closeModal();
           goToQuestion(idx);
         });
-      });
+      }
 
-      document.getElementById("btnResetAll").addEventListener("click", () => {
-        if (confirm("Yakin ingin menghapus seluruh jawaban dan mengulang latihan dari awal?")) {
-          state.answers = {};
-          state.revealed = {};
-          state.globalBahasMode = false;
-          state.currentIndex = 0;
-          saveState();
-          closeModal();
-          renderAll();
+      var resetArmed = false;
+      var resetBtn = document.getElementById("btnResetAll");
+      resetBtn.addEventListener("click", function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.textContent = "⚠️ Yakin? Klik Lagi untuk Reset";
+          return;
         }
+        state.answers = {};
+        state.revealed = {};
+        state.globalBahasMode = false;
+        state.currentIndex = 0;
+        saveState();
+        closeModal();
+        renderAll();
       });
 
-      document.getElementById("btnBahasSemuaModal").addEventListener("click", () => {
+      document.getElementById("btnBahasSemuaModal").addEventListener("click", function () {
         state.globalBahasMode = true;
         saveState();
         closeModal();
@@ -2664,36 +2466,30 @@
     }
 
     function openMobileGridModal() {
-      el.modalTitle.textContent = "Pilih Nomor Soal (01 – 20)";
-      el.modalBody.innerHTML = `
-        <div class="score-review-grid">
-          ${QUESTIONS.map((q, idx) => {
-            const a = state.answers[q.id];
-            const hasAns = a !== undefined && String(a).trim() !== "";
-            const revealed = isQuestionBahasOpen(q.id);
-            let cls = "";
-            if (revealed && hasAns) cls = isCorrect(q) ? "ok" : "no";
-            const isCurr = idx === state.currentIndex;
-            return `
-              <button class="score-item-btn ${cls}" data-jump="${idx}" style="${isCurr ? "outline: 2.5px solid var(--primary);" : ""}">
-                <span>No. ${q.id}</span>
-                <span style="font-size:11px;color:var(--text-muted);">${hasAns ? `Jawab: ${a}` : "Kosong"}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-      `;
-      el.modalFooter.innerHTML = `
-        <button class="nav-btn" id="mobModalScore">📊 Lihat Skor</button>
-        <button class="nav-btn" id="mobModalClose">Tutup</button>
-      `;
+      var gridItems = "";
+      for (var j = 0; j < QUESTIONS.length; j++) {
+        var q = QUESTIONS[j];
+        var ans = state.answers[q.id];
+        var revealed = isQuestionBahasOpen(q.id);
+        var cls = "";
+        if (revealed && ans) cls = isCorrect(q) ? "ok" : "no";
+        var isCurr = j === state.currentIndex;
+        gridItems += '<button type="button" class="score-item-btn ' + cls + '" data-jump="' + j + '" style="' + (isCurr ? "outline: 2.5px solid var(--primary);" : "") + '"><span>No. ' + q.id + '</span><span style="font-size:11px;color:var(--text-muted);">' + (ans ? "Jawab: " + ans : "Kosong") + '</span></button>';
+      }
 
-      el.modalBody.querySelectorAll("[data-jump]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+      el.modalTitle.textContent = "Pilih Nomor Soal (01 – 20)";
+      el.modalBody.innerHTML = '<div class="score-review-grid">' + gridItems + '</div>';
+      el.modalFooter.innerHTML =
+        '<button type="button" class="nav-btn" id="mobModalScore">📊 Lihat Skor</button>' +
+        '<button type="button" class="nav-btn" id="mobModalClose">Tutup</button>';
+
+      var jumpBtns = el.modalBody.querySelectorAll("[data-jump]");
+      for (var k = 0; k < jumpBtns.length; k++) {
+        jumpBtns[k].addEventListener("click", function () {
           closeModal();
-          goToQuestion(Number(btn.dataset.jump));
+          goToQuestion(Number(this.getAttribute("data-jump")));
         });
-      });
+      }
 
       document.getElementById("mobModalScore").addEventListener("click", openScoreModal);
       document.getElementById("mobModalClose").addEventListener("click", closeModal);
@@ -2707,21 +2503,21 @@
     // =========================================================================
     // EVENT LISTENERS
     // =========================================================================
-    el.btnPrev.addEventListener("click", () => goToQuestion(state.currentIndex - 1));
-    el.btnNext.addEventListener("click", () => goToQuestion(state.currentIndex + 1));
-    el.mobPrev.addEventListener("click", () => goToQuestion(state.currentIndex - 1));
-    el.mobNext.addEventListener("click", () => goToQuestion(state.currentIndex + 1));
+    el.btnPrev.addEventListener("click", function () { goToQuestion(state.currentIndex - 1); });
+    el.btnNext.addEventListener("click", function () { goToQuestion(state.currentIndex + 1); });
+    el.mobPrev.addEventListener("click", function () { goToQuestion(state.currentIndex - 1); });
+    el.mobNext.addEventListener("click", function () { goToQuestion(state.currentIndex + 1); });
 
     el.btnToggleBahas.addEventListener("click", toggleCurrentBahas);
     el.mobBahasBtn.addEventListener("click", toggleCurrentBahas);
 
-    el.btnModeLatihan.addEventListener("click", () => {
+    el.btnModeLatihan.addEventListener("click", function () {
       state.globalBahasMode = false;
       saveState();
       renderAll();
     });
 
-    el.btnModeBahas.addEventListener("click", () => {
+    el.btnModeBahas.addEventListener("click", function () {
       state.globalBahasMode = true;
       saveState();
       renderAll();
@@ -2731,14 +2527,8 @@
     el.btnScoreModal.addEventListener("click", openScoreModal);
     el.mobGridBtn.addEventListener("click", openMobileGridModal);
     el.btnCloseModal.addEventListener("click", closeModal);
-    el.modalBackdrop.addEventListener("click", (e) => {
+    el.modalBackdrop.addEventListener("click", function (e) {
       if (e.target === el.modalBackdrop) closeModal();
-    });
-
-    el.btnTheme.addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      applyTheme();
-      saveState();
     });
 
     function applyTheme() {
@@ -2746,27 +2536,33 @@
       el.btnTheme.textContent = state.theme === "dark" ? "☀️" : "🌙";
     }
 
-    el.btnFontUp.addEventListener("click", () => {
+    el.btnTheme.addEventListener("click", function () {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    el.btnFontUp.addEventListener("click", function () {
       state.fontSize = state.fontSize === "sm" ? "md" : "lg";
       saveState();
       renderPassage(getCurrentQ());
     });
 
-    el.btnFontDown.addEventListener("click", () => {
+    el.btnFontDown.addEventListener("click", function () {
       state.fontSize = state.fontSize === "lg" ? "md" : "sm";
       saveState();
       renderPassage(getCurrentQ());
     });
 
-    el.btnMobileExpand.addEventListener("click", () => {
+    el.btnMobileExpand.addEventListener("click", function () {
       state.mobilePassageExpanded = !state.mobilePassageExpanded;
       saveState();
       renderPassage(getCurrentQ());
     });
 
-    // Keyboard shortcuts (Desktop)
-    document.addEventListener("keydown", (e) => {
-      const tag = document.activeElement?.tagName;
+    document.addEventListener("keydown", function (e) {
+      var activeEl = document.activeElement;
+      var tag = activeEl ? activeEl.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (el.modalBackdrop.classList.contains("open")) {
         if (e.key === "Escape") closeModal();
@@ -2775,18 +2571,17 @@
 
       if (e.key === "ArrowLeft") goToQuestion(state.currentIndex - 1);
       if (e.key === "ArrowRight") goToQuestion(state.currentIndex + 1);
-      if (e.key.toLowerCase() === "b") toggleCurrentBahas();
+      if (e.key && e.key.toLowerCase() === "b") toggleCurrentBahas();
 
-      const upper = e.key.toUpperCase();
-      const q = getCurrentQ();
-      if (q.type === "mcq" && ["A", "B", "C", "D", "E"].includes(upper)) {
+      var upper = e.key ? e.key.toUpperCase() : "";
+      var q = getCurrentQ();
+      if (["A", "B", "C", "D", "E"].indexOf(upper) !== -1) {
         state.answers[q.id] = upper;
         saveState();
         renderAll();
       }
     });
 
-    // Init
     applyTheme();
     renderAll();
   </script>
