@@ -1,11 +1,11 @@
 /**
  * BELAJARKU 5.0.0 — Unified Data & Persistence Layer
  * Combines IndexedDB (primary data + photos) and localStorage (lightweight UI prefs).
- * Strictly non-destructive across versions.
+ * Auto-detects existing DB versions safely without VersionError or destructive resets,
+ * with automatic fallback storage if IndexedDB is blocked by browser privacy settings.
  */
 
 const DB_NAME = 'BelajarkuDB';
-const DB_VERSION = 1;
 
 export const STORES = {
   PROFILE: 'profile',
@@ -69,13 +69,45 @@ export const DEFAULT_REMINDER_SETTINGS = {
   id: 'main',
   enabled: false,
   times: ['19:30'],
-  days: [0, 1, 2, 3, 4, 5, 6], // 0=Min .. 6=Sab
+  days: [0, 1, 2, 3, 4, 5, 6],
   smartMode: true,
   soundVibrate: true,
   updatedAt: null
 };
 
+const STORE_KEY_PATHS = {
+  [STORES.PROFILE]: { keyPath: 'id', indexes: [] },
+  [STORES.SUBJECTS]: { keyPath: 'id', indexes: [] },
+  [STORES.STUDY_LOGS]: {
+    keyPath: 'id',
+    indexes: [
+      { idxName: 'date', path: 'date' },
+      { idxName: 'subjectId', path: 'subjectId' }
+    ]
+  },
+  [STORES.PHOTOS]: { keyPath: 'id', indexes: [] },
+  [STORES.MISTAKES]: {
+    keyPath: 'id',
+    indexes: [
+      { idxName: 'date', path: 'date' },
+      { idxName: 'subjectId', path: 'subjectId' }
+    ]
+  },
+  [STORES.MISTAKE_CAUSES]: { keyPath: 'id', indexes: [] },
+  [STORES.TRYOUTS_UTBK]: { keyPath: 'id', indexes: [{ idxName: 'date', path: 'date' }] },
+  [STORES.TRYOUTS_INTEN]: { keyPath: 'id', indexes: [{ idxName: 'date', path: 'date' }] },
+  [STORES.ACHIEVEMENTS_UNLOCKED]: { keyPath: 'id', indexes: [] },
+  [STORES.CUSTOM_ACHIEVEMENTS]: { keyPath: 'id', indexes: [] },
+  [STORES.REMINDER_SETTINGS]: { keyPath: 'id', indexes: [] },
+  [STORES.META]: { keyPath: 'key', indexes: [] }
+};
+
 let dbInstance = null;
+let initPromise = null;
+let useFallbackStorage = false;
+const fallbackMem = new Map();
+const FALLBACK_LS_KEY = 'belajarku_fallback_storage_v5';
+
 const changeListeners = new Set();
 
 export function subscribeDataChange(callback) {
@@ -155,68 +187,159 @@ export const prefs = {
 };
 
 /* ==========================================================================
-   IndexedDB Core Connection & Safe Migration
+   Fallback Memory + localStorage Driver (if IndexedDB is blocked)
    ========================================================================== */
-export async function initDB() {
-  if (dbInstance) return dbInstance;
+function loadFallbackFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem(FALLBACK_LS_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      for (const [storeName, arr] of Object.entries(parsed)) {
+        const keyPath = STORE_KEY_PATHS[storeName]?.keyPath || 'id';
+        const map = new Map();
+        if (Array.isArray(arr)) {
+          arr.forEach((item) => {
+            if (item && item[keyPath] !== undefined) {
+              map.set(item[keyPath], item);
+            }
+          });
+        }
+        fallbackMem.set(storeName, map);
+      }
+    }
+  } catch {}
+}
 
-  dbInstance = await new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) {
-      reject(new Error('Browser tidak mendukung IndexedDB untuk penyimpanan lokal.'));
+function persistFallbackToLocalStorage() {
+  try {
+    const out = {};
+    for (const storeName of Object.values(STORES)) {
+      if (storeName === STORES.PHOTOS) continue; // avoid blowing localStorage quota
+      const map = fallbackMem.get(storeName);
+      out[storeName] = map ? [...map.values()] : [];
+    }
+    localStorage.setItem(FALLBACK_LS_KEY, JSON.stringify(out));
+  } catch {}
+}
+
+function getFallbackMap(storeName) {
+  if (!fallbackMem.has(storeName)) {
+    fallbackMem.set(storeName, new Map());
+  }
+  return fallbackMem.get(storeName);
+}
+
+/* ==========================================================================
+   IndexedDB Safe Connection & Non-Destructive Schema Upgrade
+   ========================================================================== */
+function applySchemaUpgrade(db, tx) {
+  for (const [storeName, cfg] of Object.entries(STORE_KEY_PATHS)) {
+    let store;
+    if (!db.objectStoreNames.contains(storeName)) {
+      store = db.createObjectStore(storeName, { keyPath: cfg.keyPath });
+    } else {
+      store = tx.objectStore(storeName);
+    }
+    for (const { idxName, path, options } of cfg.indexes) {
+      if (!store.indexNames.contains(idxName)) {
+        store.createIndex(idxName, path, options || { unique: false });
+      }
+    }
+  }
+}
+
+function openIndexedDb(version = undefined) {
+  return new Promise((resolve, reject) => {
+    if (typeof window === 'undefined' || !('indexedDB' in window)) {
+      reject(new Error('IndexedDB tidak tersedia pada browser ini.'));
       return;
     }
 
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    const request =
+      version !== undefined ? indexedDB.open(DB_NAME, version) : indexedDB.open(DB_NAME);
 
     request.onupgradeneeded = (event) => {
-      const db = event.target.result;
-
-      const ensureStore = (name, keyPath, indexes = []) => {
-        let store;
-        if (!db.objectStoreNames.contains(name)) {
-          store = db.createObjectStore(name, { keyPath });
-        } else {
-          store = event.target.transaction.objectStore(name);
-        }
-        indexes.forEach(({ idxName, path, options }) => {
-          if (!store.indexNames.contains(idxName)) {
-            store.createIndex(idxName, path, options || { unique: false });
-          }
-        });
-      };
-
-      ensureStore(STORES.PROFILE, 'id');
-      ensureStore(STORES.SUBJECTS, 'id');
-      ensureStore(STORES.STUDY_LOGS, 'id', [
-        { idxName: 'date', path: 'date' },
-        { idxName: 'subjectId', path: 'subjectId' }
-      ]);
-      ensureStore(STORES.PHOTOS, 'id');
-      ensureStore(STORES.MISTAKES, 'id', [
-        { idxName: 'date', path: 'date' },
-        { idxName: 'subjectId', path: 'subjectId' }
-      ]);
-      ensureStore(STORES.MISTAKE_CAUSES, 'id');
-      ensureStore(STORES.TRYOUTS_UTBK, 'id', [{ idxName: 'date', path: 'date' }]);
-      ensureStore(STORES.TRYOUTS_INTEN, 'id', [{ idxName: 'date', path: 'date' }]);
-      ensureStore(STORES.ACHIEVEMENTS_UNLOCKED, 'id');
-      ensureStore(STORES.CUSTOM_ACHIEVEMENTS, 'id');
-      ensureStore(STORES.REMINDER_SETTINGS, 'id');
-      ensureStore(STORES.META, 'key');
+      applySchemaUpgrade(event.target.result, event.target.transaction);
     };
 
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Gagal membuka database lokal.'));
+    request.onerror = () => reject(request.error || new Error('Gagal membuka IndexedDB.'));
+    request.onblocked = () => reject(new Error('Akses IndexedDB tertahan oleh tab lain.'));
   });
+}
 
-  await seedInitialDefaultsIfNeeded();
-  return dbInstance;
+function hasAllRequiredStores(db) {
+  return Object.values(STORES).every((name) => db.objectStoreNames.contains(name));
+}
+
+export async function initDB() {
+  if (dbInstance || useFallbackStorage) return dbInstance;
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    try {
+      // Open without forcing version 1 so existing higher-version DBs never throw VersionError
+      let db = await openIndexedDb();
+
+      if (!hasAllRequiredStores(db)) {
+        const nextVersion = Math.max(1, (db.version || 1) + 1);
+        db.close();
+        db = await openIndexedDb(nextVersion);
+      }
+
+      db.onversionchange = () => {
+        db.close();
+        dbInstance = null;
+      };
+
+      dbInstance = db;
+      useFallbackStorage = false;
+      await seedInitialDefaultsIfNeeded();
+      return dbInstance;
+    } catch (err) {
+      console.warn('IndexedDB unavailable, switching to fallback storage:', err);
+      dbInstance = null;
+      useFallbackStorage = true;
+      loadFallbackFromLocalStorage();
+      await seedInitialDefaultsIfNeeded();
+      return null;
+    } finally {
+      initPromise = null;
+    }
+  })();
+
+  return initPromise;
 }
 
 async function withStore(storeName, mode, operation) {
-  const db = await initDB();
+  await initDB();
+
+  if (useFallbackStorage) {
+    const map = getFallbackMap(storeName);
+    const keyPath = STORE_KEY_PATHS[storeName]?.keyPath || 'id';
+    const fakeStore = {
+      getAll: () => [...map.values()],
+      get: (id) => map.get(id),
+      put: (item) => {
+        map.set(item[keyPath], item);
+        persistFallbackToLocalStorage();
+        return item;
+      },
+      delete: (id) => {
+        map.delete(id);
+        persistFallbackToLocalStorage();
+      },
+      clear: () => {
+        map.clear();
+        persistFallbackToLocalStorage();
+      }
+    };
+    return operation(fakeStore);
+  }
+
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(storeName, mode);
+    const tx = dbInstance.transaction(storeName, mode);
     const store = tx.objectStore(storeName);
     let result;
 
@@ -262,19 +385,16 @@ async function seedInitialDefaultsIfNeeded() {
 
   const now = new Date().toISOString();
 
-  // Seed profile if missing
   const existingProfile = await getById(STORES.PROFILE, 'main');
   if (!existingProfile) {
     await putItem(STORES.PROFILE, { ...DEFAULT_PROFILE, updatedAt: now });
   }
 
-  // Seed reminder settings if missing
   const existingReminder = await getById(STORES.REMINDER_SETTINGS, 'main');
   if (!existingReminder) {
     await putItem(STORES.REMINDER_SETTINGS, { ...DEFAULT_REMINDER_SETTINGS, updatedAt: now });
   }
 
-  // Seed subjects only if empty
   const existingSubjects = await getAll(STORES.SUBJECTS);
   if (existingSubjects.length === 0) {
     for (const sub of DEFAULT_SUBJECTS) {
@@ -282,7 +402,6 @@ async function seedInitialDefaultsIfNeeded() {
     }
   }
 
-  // Seed mistake causes only if empty
   const existingCauses = await getAll(STORES.MISTAKE_CAUSES);
   if (existingCauses.length === 0) {
     for (const c of DEFAULT_MISTAKE_CAUSES) {
@@ -297,7 +416,6 @@ async function seedInitialDefaultsIfNeeded() {
    Domain CRUD Operations
    ========================================================================== */
 
-// --- Profile ---
 export async function getProfile() {
   const p = await getById(STORES.PROFILE, 'main');
   return p ? { ...DEFAULT_PROFILE, ...p } : { ...DEFAULT_PROFILE };
@@ -318,7 +436,6 @@ export async function saveProfile(data) {
   return updated;
 }
 
-// --- Subjects ---
 export async function getSubjects(includeInactive = false) {
   const list = await getAll(STORES.SUBJECTS);
   const filtered = includeInactive ? list : list.filter((s) => s.isActive !== false);
@@ -355,7 +472,6 @@ export async function deleteSubjectSafe(subjectId) {
     mistakes.some((m) => m.subjectId === subjectId);
 
   if (isReferenced) {
-    // Soft-delete so historical records stay intact
     await putItem(STORES.SUBJECTS, {
       ...subject,
       isActive: false,
@@ -367,7 +483,6 @@ export async function deleteSubjectSafe(subjectId) {
   emitDataChange('subjects');
 }
 
-// --- Photos ---
 export async function savePhotoRecord({ dataUrl, mimeType, name, size }) {
   const item = {
     id: generateId('photo'),
@@ -410,7 +525,6 @@ async function cleanupUnusedPhotos(candidateIds = []) {
   }
 }
 
-// --- Unified Study Logs (Belajar Harian + Kalender Belajar) ---
 export async function getStudyLogs() {
   const logs = await getAll(STORES.STUDY_LOGS);
   return logs.sort((a, b) => {
@@ -424,7 +538,6 @@ export async function saveStudyLog(logInput) {
   const existing = logInput.id ? await getById(STORES.STUDY_LOGS, logInput.id) : null;
   const subject = logInput.subjectId ? await getById(STORES.SUBJECTS, logInput.subjectId) : null;
 
-  // Keep existing photos if not overridden
   const coverPhotoId =
     logInput.coverPhotoId !== undefined
       ? logInput.coverPhotoId
@@ -496,7 +609,6 @@ export async function deleteStudyLog(id) {
   emitDataChange('studyLogs');
 }
 
-// --- Mistake Bank & Causes ---
 export async function getMistakeCauses() {
   return getAll(STORES.MISTAKE_CAUSES);
 }
@@ -553,7 +665,6 @@ export async function deleteMistake(id) {
   emitDataChange('mistakes');
 }
 
-// --- Tryouts UTBK (Strictly Separate from INTEN) ---
 export async function getTryoutsUtbk() {
   const list = await getAll(STORES.TRYOUTS_UTBK);
   return list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
@@ -605,7 +716,6 @@ export async function deleteTryoutUtbk(id) {
   emitDataChange('tryoutsUtbk');
 }
 
-// --- Tryouts INTEN (Strictly Separate from UTBK) ---
 export async function getTryoutsInten() {
   const list = await getAll(STORES.TRYOUTS_INTEN);
   return list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
@@ -656,7 +766,6 @@ export async function deleteTryoutInten(id) {
   emitDataChange('tryoutsInten');
 }
 
-// --- Achievements ---
 export async function getUnlockedAchievements() {
   return getAll(STORES.ACHIEVEMENTS_UNLOCKED);
 }
@@ -697,7 +806,6 @@ export async function deleteCustomAchievement(id) {
   emitDataChange('achievements');
 }
 
-// --- Reminder Settings ---
 export async function getReminderSettings() {
   const res = await getById(STORES.REMINDER_SETTINGS, 'main');
   return res ? { ...DEFAULT_REMINDER_SETTINGS, ...res } : { ...DEFAULT_REMINDER_SETTINGS };
@@ -718,7 +826,6 @@ export async function saveReminderSettings(input) {
   return item;
 }
 
-// --- Full Snapshot for Stats & Backup ---
 export async function getAllDatabaseData() {
   const [
     profile,
@@ -762,7 +869,7 @@ export async function getAllDatabaseData() {
 }
 
 export async function restoreDatabaseData(payload, mode = 'replace') {
-  const db = await initDB();
+  await initDB();
 
   const storeEntries = [
     [STORES.PROFILE, payload.profile ? [payload.profile] : []],
@@ -778,25 +885,38 @@ export async function restoreDatabaseData(payload, mode = 'replace') {
     [STORES.REMINDER_SETTINGS, payload.reminderSettings ? [payload.reminderSettings] : []]
   ];
 
-  const txStoreNames = storeEntries.map(([name]) => name);
-
-  await new Promise((resolve, reject) => {
-    const tx = db.transaction(txStoreNames, 'readwrite');
+  if (useFallbackStorage) {
     for (const [storeName, items] of storeEntries) {
-      const store = tx.objectStore(storeName);
-      if (mode === 'replace') {
-        store.clear();
-      }
+      const map = getFallbackMap(storeName);
+      const keyPath = STORE_KEY_PATHS[storeName]?.keyPath || 'id';
+      if (mode === 'replace') map.clear();
       for (const item of items) {
-        if (item && typeof item === 'object') {
-          store.put(item);
+        if (item && typeof item === 'object' && item[keyPath] !== undefined) {
+          map.set(item[keyPath], item);
         }
       }
     }
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error || new Error('Gagal memulihkan database'));
-    tx.onabort = () => reject(tx.error || new Error('Pemulihan database dibatalkan'));
-  });
+    persistFallbackToLocalStorage();
+  } else {
+    const txStoreNames = storeEntries.map(([name]) => name);
+    await new Promise((resolve, reject) => {
+      const tx = dbInstance.transaction(txStoreNames, 'readwrite');
+      for (const [storeName, items] of storeEntries) {
+        const store = tx.objectStore(storeName);
+        if (mode === 'replace') {
+          store.clear();
+        }
+        for (const item of items) {
+          if (item && typeof item === 'object') {
+            store.put(item);
+          }
+        }
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error('Gagal memulihkan database'));
+      tx.onabort = () => reject(tx.error || new Error('Pemulihan database dibatalkan'));
+    });
+  }
 
   if (payload.preferences) {
     if (payload.preferences.theme) prefs.setTheme(payload.preferences.theme);
