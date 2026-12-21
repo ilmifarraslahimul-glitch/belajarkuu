@@ -1,5 +1,5 @@
 /**
- * belajarku-app-v5.0.1 — Service Worker
+ * belajarku-app-v5.0.2 — Service Worker
  * Offline caching, PWA support, and native notification handler.
  * Note: Never touches IndexedDB or localStorage during updates.
  */
