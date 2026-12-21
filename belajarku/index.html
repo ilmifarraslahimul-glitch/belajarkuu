@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="BELAJARKU — UTBK Study Dashboard 5.0.0. Platform manajemen belajar pribadi untuk persiapan UTBK/SNBT secara terstruktur." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BELAJARKU" />
+
+  <title>BELAJARKU — UTBK Study Dashboard</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.svg" />
+
+  <!-- Apply saved theme immediately to prevent flash -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('belajarku_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', savedTheme === 'dark' ? '#0f172a' : '#4f46e5');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Mobile Drawer Overlay -->
+    <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation (Desktop Collapsible + Mobile Drawer) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <a href="#beranda" class="brand-link" data-nav="beranda" aria-label="BELAJARKU Beranda">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="./assets/icon-192.svg" alt="" width="38" height="38" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">BELAJARKU</span>
+            <span class="brand-subtitle">UTBK Study Dashboard</span>
+          </div>
+        </a>
+        <button
+          id="sidebarCollapseBtn"
+          class="icon-btn sidebar-collapse-btn"
+          type="button"
+          title="Ciutkan / Lebarkan Sidebar"
+          aria-label="Ciutkan atau lebarkan sidebar"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button
+          id="closeDrawerBtn"
+          class="icon-btn mobile-close-btn"
+          type="button"
+          title="Tutup Menu"
+          aria-label="Tutup Menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" role="navigation">
+        <ul class="nav-list" id="navList">
+          <li>
+            <button type="button" class="nav-item active" data-page="beranda">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Beranda</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="kalender">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </span>
+              <span class="nav-label">Kalender Belajar</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="belajar-harian">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Belajar Harian</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="bank-kesalahan">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </span>
+              <span class="nav-label">Bank Kesalahan</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="tryout">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Tryout</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="progress">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <span class="nav-label">Progress Saya</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="pencapaian">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Pencapaian</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="pengaturan">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Pengaturan</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="tentang">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+              </span>
+              <span class="nav-label">Tentang Belajarku</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-version-badge">v5.0.0 • Modern Redesign</div>
+        <p class="sidebar-credit">Website by <strong>Rasfarilmi</strong></p>
+        <p class="sidebar-copyright">© 2026 Belajarku. All rights reserved.</p>
+      </div>
+    </aside>
+
+    <!-- Main Layout Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="mobileMenuBtn"
+            class="icon-btn mobile-menu-btn"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="topbarPageTitle" class="topbar-title">Beranda</h1>
+            <p id="topbarPageSubtitle" class="topbar-subtitle">Pusat ringkasan persiapan UTBK kamu</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="networkStatusBadge" class="status-pill online" title="Status Koneksi">
+            <span class="status-dot"></span>
+            <span class="status-text">Online</span>
+          </span>
+
+          <button
+            id="topbarInstallBtn"
+            class="btn btn-sm btn-soft-primary hidden"
+            type="button"
+            title="Pasang Aplikasi Belajarku"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="hide-xs">Install App</span>
+          </button>
+
+          <button
+            id="themeToggleBtn"
+            class="icon-btn theme-toggle-btn"
+            type="button"
+            title="Ganti Tema (Light / Dark Mode)"
+            aria-label="Ganti Tema Tampilan"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Page View Container -->
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <div id="pageContainer" class="page-container">
+          <div class="app-loading-state">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Memuat data Belajarku...</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Persistent Footer -->
+      <footer class="app-footer">
+        <span><strong>BELAJARKU</strong> • UTBK Study Dashboard v5.0.0 (Modern Redesign)</span>
+        <span>Website by <strong>Rasfarilmi</strong> • © 2026 Belajarku. All rights reserved.</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Global Modal Root -->
+  <div id="modalRoot" class="modal-root" aria-hidden="true"></div>
+
+  <!-- Interactive Photo Lightbox / Gallery Modal (Supports Zoom & Drag/Pan) -->
+  <div id="lightboxRoot" class="lightbox-root hidden" role="dialog" aria-modal="true" aria-label="Galeri Foto">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-toolbar">
+        <span id="lightboxCaption" class="lightbox-caption">Foto Dokumentasi</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lbPrevBtn" title="Sebelumnya" aria-label="Foto sebelumnya">◀</button>
+          <span id="lbCounter" class="lightbox-counter">1 / 1</span>
+          <button type="button" class="lightbox-btn" id="lbNextBtn" title="Berikutnya" aria-label="Foto berikutnya">▶</button>
+          <button type="button" class="lightbox-btn" id="lbZoomOutBtn" title="Perkecil" aria-label="Perkecil foto">−</button>
+          <button type="button" class="lightbox-btn" id="lbResetBtn" title="Reset Zoom" aria-label="Reset ukuran foto">100%</button>
+          <button type="button" class="lightbox-btn" id="lbZoomInBtn" title="Perbesar" aria-label="Perbesar foto">+</button>
+          <button type="button" class="lightbox-btn lightbox-close" id="lbCloseBtn" title="Tutup Galeri" aria-label="Tutup galeri">✕</button>
+        </div>
+      </div>
+      <div id="lightboxViewport" class="lightbox-viewport">
+        <img id="lightboxImage" class="lightbox-image" src="" alt="Preview Dokumentasi" draggable="false" />
+      </div>
+      <div class="lightbox-hint">Gunakan scroll / tombol + − untuk zoom, seret gambar untuk menggeser (pan).</div>
+    </div>
+  </div>
+
+  <!-- Floating In-App WhatsApp-Style Reminder Banner -->
+  <div id="inAppReminderRoot" class="in-app-reminder-root" aria-live="polite"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Entry -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
