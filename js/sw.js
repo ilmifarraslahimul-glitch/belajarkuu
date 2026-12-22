@@ -1,10 +1,10 @@
-const VERSION = 'belajarku-v2';
+const VERSION = 'belajarku-v3';
 const CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(VERSION)
-      .then((c) => Promise.allSettled(['./', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].map((u) => c.add(u))))
+      .then((c) => Promise.allSettled(['./', 'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/apple-touch-icon.png'].map((u) => c.add(u))))
       .then(() => self.skipWaiting())
   );
 });
@@ -43,4 +43,15 @@ self.addEventListener('fetch', (e) => {
       })
     );
   }
+});
+
+// Ketuk notifikasi: buka atau fokuskan aplikasi.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) { if ('focus' in c) return c.focus(); }
+      return clients.openWindow('./');
+    })
+  );
 });
