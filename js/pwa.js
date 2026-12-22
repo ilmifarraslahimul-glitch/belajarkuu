@@ -10,6 +10,23 @@ let deferredPrompt = null;
 let swRegistration = null;
 const pwaListeners = new Set();
 
+// Tangkap event install sedini mungkin agar tidak terlewat sebelum initPwa() dipanggil
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    updateTopbarInstallButton();
+    notifyPwaListeners();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    updateTopbarInstallButton();
+    notifyPwaListeners();
+    showToast('Belajarku berhasil dipasang di perangkat kamu!', 'success', 'Aplikasi Terpasang');
+  });
+}
+
 export function onPwaStateChange(fn) {
   pwaListeners.add(fn);
   return () => pwaListeners.delete(fn);
@@ -36,31 +53,33 @@ export function isIosDevice() {
   return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
+export function getNotificationStatus() {
+  const supported = typeof window !== 'undefined' && 'Notification' in window;
+  const isSecure = typeof window !== 'undefined' && Boolean(window.isSecureContext);
+  const requiresStandaloneInstall = isIosDevice() && !isRunningStandalone();
+  return {
+    supported,
+    isSecureContext: isSecure,
+    requiresStandaloneInstall,
+    permission: supported ? Notification.permission : 'unsupported'
+  };
+}
+
 export function getPwaStatus() {
   return {
     isStandalone: isRunningStandalone(),
     isIos: isIosDevice(),
     canPromptInstall: Boolean(deferredPrompt),
-    swActive: Boolean(swRegistration && swRegistration.active)
+    swActive: Boolean(swRegistration && swRegistration.active),
+    notificationPermission: 'Notification' in window ? Notification.permission : 'unsupported'
   };
 }
 
+export function getSwRegistration() {
+  return swRegistration;
+}
+
 export async function initPwa() {
-  // Listen for native install prompt
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    updateTopbarInstallButton();
-    notifyPwaListeners();
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    updateTopbarInstallButton();
-    notifyPwaListeners();
-    showToast('Belajarku berhasil dipasang di perangkat kamu!', 'success', 'Aplikasi Terpasang');
-  });
-
   const topbarInstallBtn = document.getElementById('topbarInstallBtn');
   if (topbarInstallBtn) {
     topbarInstallBtn.addEventListener('click', () => triggerPwaInstall());
@@ -69,9 +88,27 @@ export async function initPwa() {
   updateTopbarInstallButton();
 
   // Register Service Worker if supported
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  if (
+    'serviceWorker' in navigator &&
+    (window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ) {
     try {
       swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+
+      const pendingWorker = swRegistration.installing || swRegistration.waiting;
+      if (pendingWorker) {
+        pendingWorker.addEventListener('statechange', () => {
+          notifyPwaListeners();
+        });
+      }
+
+      navigator.serviceWorker.ready
+        .then((reg) => {
+          swRegistration = reg;
+          notifyPwaListeners();
+        })
+        .catch(() => {});
+
       notifyPwaListeners();
     } catch (err) {
       console.warn('Service Worker registration warning:', err);
@@ -122,6 +159,83 @@ export async function triggerPwaInstall() {
     openIosInstallModal();
   } else {
     openInstallGuideModal();
+  }
+}
+
+export async function requestNotificationPermission() {
+  if (!window.isSecureContext) {
+    showToast('Izin notifikasi hanya bisa diaktifkan melalui HTTPS atau localhost.', 'warning', 'Butuh HTTPS');
+    return 'denied';
+  }
+
+  if (isIosDevice() && !isRunningStandalone()) {
+    showToast('Di iPhone/iPad, install Belajarku ke Layar Utama dulu agar izin notifikasi muncul.', 'info', 'Install Diperlukan');
+    openIosInstallModal();
+    return 'default';
+  }
+
+  if (!('Notification' in window)) {
+    showToast('Browser ini tidak mendukung Web Notification.', 'warning');
+    return 'unsupported';
+  }
+
+  if (Notification.permission === 'granted') {
+    return 'granted';
+  }
+
+  if (Notification.permission === 'denied') {
+    showToast('Izin notifikasi diblokir browser. Aktifkan lewat Pengaturan Situs (ikon gembok di address bar).', 'warning', 'Notifikasi Diblokir');
+    return 'denied';
+  }
+
+  try {
+    // Dipanggil langsung (tanpa await sebelumnya) agar user gesture tidak terputus
+    const permission = await new Promise((resolve) => {
+      const maybePromise = Notification.requestPermission((perm) => resolve(perm));
+      if (maybePromise && typeof maybePromise.then === 'function') {
+        maybePromise.then(resolve).catch(() => resolve(Notification.permission));
+      }
+    });
+
+    notifyPwaListeners();
+
+    if (permission === 'granted') {
+      showToast('Izin notifikasi berhasil diaktifkan!', 'success', 'Notifikasi Aktif');
+    } else if (permission === 'denied') {
+      showToast('Izin notifikasi ditolak.', 'warning');
+    }
+    return permission;
+  } catch (err) {
+    console.error('Notification permission error:', err);
+    showToast('Gagal meminta izin notifikasi.', 'error');
+    return Notification.permission || 'default';
+  }
+}
+
+export async function showPwaNotification(title, options = {}) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') {
+    return false;
+  }
+
+  try {
+    const reg =
+      swRegistration ||
+      ('serviceWorker' in navigator ? await navigator.serviceWorker.ready : null);
+
+    if (reg && typeof reg.showNotification === 'function') {
+      await reg.showNotification(title, options);
+      return true;
+    }
+  } catch (err) {
+    console.warn('SW showNotification fallback:', err);
+  }
+
+  try {
+    new Notification(title, options);
+    return true;
+  } catch (err) {
+    console.error('Notification display error:', err);
+    return false;
   }
 }
 
