@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#170d33">
+    <meta name="theme-color" content="#9b7ebd">
     
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%20%3Crect%20width=%22512%22%20height=%22512%22%20fill=%22%23170D33%22%20/%3E%20%3Cg%20transform=%22translate(-25.6%20-38.8)%20scale(1.1)%22%3E%20%3Cpath%20fill=%22%23ffffff%22%20d=%22M256%20128L64%20224l192%2096%20144-72v88h48V224L256%20128zm0%20216l-128-64v64c0%2035.3%2057.3%2064%20128%2064s128-28.7%20128-64v-64l-128%2064z%22%20/%3E%20%3C/g%3E%20%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%20%3Crect%20width=%22512%22%20height=%22512%22%20fill=%22%239B7EBD%22%20/%3E%20%3Cg%20transform=%22translate(-25.6%20-38.8)%20scale(1.1)%22%3E%20%3Cpath%20fill=%22%23ffffff%22%20d=%22M256%20128L64%20224l192%2096%20144-72v88h48V224L256%20128zm0%20216l-128-64v64c0%2035.3%2057.3%2064%20128%2064s128-28.7%20128-64v-64l-128%2064z%22%20/%3E%20%3C/g%3E%20%3C/svg%3E">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -599,6 +599,32 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 @keyframes note{0%{opacity:0;transform:translateY(24px) rotate(-10deg) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px) rotate(14deg) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
+<style id="redesign2">
+html:root{--logo-bg:#9b7ebd;--logo-border-color:rgba(155,126,189,.35);--logo-badge-shadow:0 6px 16px -6px rgba(155,126,189,.7);
+ --utbk-calling-card-bg:linear-gradient(135deg,#ffffff,#f5f1ff);--utbk-calling-card-border:#e1e5f1;--utbk-calling-card-shadow:0 16px 36px -22px rgba(84,48,154,.35);
+ --utbk-calling-badge-bg:#ebe3ff;--utbk-calling-badge-border:#d6c7ff;--utbk-calling-badge-text:#54309a;--utbk-calling-title:#54309a;
+ --utbk-countdown-number:#170d33;--utbk-countdown-label:#6a3bc2;--utbk-countdown-timer-bg:#f5f1ff;--utbk-countdown-timer-border:#d6c7ff;--utbk-countdown-timer-text:#54309a;
+ --utbk-alarm-bell:#f59e0b;--utbk-alarm-body-gradient-start:#9b7ebd;--utbk-alarm-body-gradient-end:#ffffff;--utbk-alarm-wave:#9b7ebd;--utbk-alarm-glow:rgba(155,126,189,.4)}
+html:root.dark,html:root[data-theme="dark"]{--logo-border-color:rgba(255,255,255,.18);
+ --utbk-calling-card-bg:linear-gradient(135deg,#08080d,#16131f);--utbk-calling-card-border:rgba(255,255,255,.1);--utbk-calling-card-shadow:0 18px 40px -20px rgba(0,0,0,.8);
+ --utbk-calling-badge-bg:rgba(255,255,255,.1);--utbk-calling-badge-border:rgba(255,255,255,.16);--utbk-calling-badge-text:#ebe3ff;--utbk-calling-title:#fff;
+ --utbk-countdown-number:#fff;--utbk-countdown-label:#c9b6ff;--utbk-countdown-timer-bg:rgba(255,255,255,.08);--utbk-countdown-timer-border:rgba(255,255,255,.16);--utbk-countdown-timer-text:#ebe3ff;
+ --utbk-alarm-bell:#ffd84d;--utbk-alarm-wave:#c9b6ff;--utbk-alarm-glow:rgba(185,160,255,.5)}
+html:not(.dark):not([data-theme="dark"]) .utbk-countdown-number{text-shadow:none}
+/* hero cyan */
+.hero-univ{background:linear-gradient(135deg,#22d3ee,#0891b2 55%,#0e7490)!important;box-shadow:0 22px 44px -22px rgba(8,145,178,.8)!important}
+.univ-logo-xl{width:7rem;height:7rem;border-radius:1.6rem!important;background:#fff!important;border:3px solid rgba(255,255,255,.7)!important;box-shadow:0 14px 28px -12px rgba(8,51,68,.55)}
+.univ-logo-xl .univ-logo-placeholder{color:#0891b2}
+@media (min-width:640px){.univ-logo-xl{width:8.5rem;height:8.5rem}}
+.hero-stat{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.32);border-radius:1rem;padding:.8rem .95rem;backdrop-filter:blur(6px)}
+.hero-stat-icon{width:2.5rem;height:2.5rem;border-radius:.8rem;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-stat-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.09em;opacity:.88;font-weight:700}
+.hero-stat-value{font-weight:800;line-height:1.25;word-break:break-word}
+.hero-score{background:#fff;border-color:#fff;color:#0e7490}
+.hero-score .hero-stat-icon{background:#cffafe;color:#0e7490}
+.hero-score .hero-stat-label{opacity:.75}
+.hero-score #dash-target-score{font-size:1.9rem;line-height:1.05;font-weight:900;color:#0e7490}
+</style>
 </head>
 <body id="app-body" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col md:flex-row transition-colors duration-200 relative">
 
@@ -752,19 +778,28 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800/80 shadow-sm transition-all duration-300">
                 <div class="flex flex-col xl:flex-row items-stretch justify-between gap-6">
                     <!-- User Profile Column -->
-                    <div class="hero-univ flex-1 min-w-[280px] rounded-2xl p-5 text-white flex flex-col justify-center gap-4">
-  <div class="flex items-center gap-4">
-    <div class="ring-univ flex-shrink-0"><div class="w-20 h-20 univ-logo-container rounded-full flex items-center justify-center overflow-hidden">
-      <i data-lucide="building-2" class="w-9 h-9 univ-logo-placeholder" id="dash-logo-placeholder"></i>
+                    <div class="hero-univ flex-1 min-w-[280px] rounded-3xl p-5 sm:p-6 text-white flex flex-col gap-5">
+  <div class="flex items-center gap-4 sm:gap-5">
+    <div class="univ-logo-container univ-logo-xl flex-shrink-0 flex items-center justify-center overflow-hidden">
+      <i data-lucide="building-2" class="w-12 h-12 univ-logo-placeholder" id="dash-logo-placeholder"></i>
       <img id="dash-univ-logo" src="" class="w-full h-full object-contain hidden p-2" alt="Logo Univ">
-    </div></div>
-    <div class="min-w-0"><p class="text-xs font-semibold opacity-90">Halo, pejuang PTN 👋</p>
-      <h2 class="text-2xl font-extrabold tracking-tight break-words" id="dash-user-name">Siswa Ambis</h2></div>
+    </div>
+    <div class="min-w-0"><p class="text-xs sm:text-sm font-semibold opacity-90">Halo, pejuang PTN 👋</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words leading-tight" id="dash-user-name">Siswa Ambis</h2></div>
   </div>
-  <div class="rounded-xl bg-white/15 border border-white/25 px-3 py-2"><p class="text-[11px] opacity-90">🎯 Target Univ</p><p class="font-extrabold text-sm break-words" id="dash-target-univ">Belum Diatur</p></div>
-  <div class="grid grid-cols-2 gap-3">
-    <div class="rounded-xl bg-white/15 border border-white/25 px-3 py-2"><p class="text-[11px] opacity-90">Jurusan</p><p class="font-bold text-sm break-words" id="dash-target-major">Belum Diatur</p></div>
-    <div class="rounded-xl bg-white/15 border border-white/25 px-3 py-2"><p class="text-[11px] opacity-90">Target Skor</p><p class="font-black text-lg text-amber-300" id="dash-target-score">0</p></div>
+  <div class="hero-stat flex items-center gap-3">
+    <span class="hero-stat-icon"><i data-lucide="target" class="w-5 h-5"></i></span>
+    <div class="min-w-0"><p class="hero-stat-label">Target Univ</p><p class="hero-stat-value text-base sm:text-lg" id="dash-target-univ">Belum Diatur</p></div>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3">
+    <div class="hero-stat flex items-center gap-3 min-w-0">
+      <span class="hero-stat-icon"><i data-lucide="graduation-cap" class="w-5 h-5"></i></span>
+      <div class="min-w-0"><p class="hero-stat-label">Jurusan</p><p class="hero-stat-value text-sm sm:text-base" id="dash-target-major">Belum Diatur</p></div>
+    </div>
+    <div class="hero-stat hero-score flex items-center gap-3">
+      <span class="hero-stat-icon"><i data-lucide="trophy" class="w-5 h-5"></i></span>
+      <div><p class="hero-stat-label">Target Skor</p><p class="hero-stat-value" id="dash-target-score">0</p></div>
+    </div>
   </div>
 </div>
 <!-- UTBK Calling Card (Prominent, High-Contrast & Balanced) -->
@@ -772,8 +807,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
                         <!-- Left: Header Badge, Days Number, and Live Timer -->
                         <div class="flex flex-col items-start z-10 space-y-2 flex-grow min-w-0">
                             <div class="utbk-calling-badge px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                                <span class="animate-alarm-ring text-sm">⏰</span>
-                                <span class="utbk-calling-title tracking-widest font-black">UTBK CALLING</span>
+                                                                <span class="utbk-calling-title tracking-widest font-black">UTBK CALLING</span>
                             </div>
                             
                             <div class="flex items-baseline gap-2 pt-1">
@@ -1404,6 +1438,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
                     Belajarku adalah platform belajar yang dirancang untuk membantu mengatur kegiatan belajar, mencatat perkembangan, mengevaluasi hasil tryout, dan mempersiapkan UTBK dengan lebih terstruktur.
                 </p>
+                <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-xs font-bold text-indigo-700 dark:text-indigo-300"><i data-lucide="code-2" class="w-4 h-4"></i> Website by Rasfarilmi</p>
                 <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 space-y-1">
                     <p>Versi Dashboard: <span class="font-bold text-slate-600 dark:text-slate-300">5.0.0 (Modern Redesign)</span></p>
                     <p>&copy; 2026 Belajarku. All rights reserved.</p>
