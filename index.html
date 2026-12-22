@@ -831,7 +831,7 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words" id="dash-user-name">Siswa Ambis</h2>
         </div>
       </div>
-      <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3">
+      <div class="flex items-center">
         <div class="kartu-score">
           <span class="kartu-tile"><i data-lucide="trophy" class="w-5 h-5"></i></span>
           <div class="flex flex-col min-w-0">
@@ -839,7 +839,6 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
             <div class="flex items-baseline gap-1.5"><span class="num" id="dash-target-score">0</span><span class="kartu-unit">UTBK</span></div>
           </div>
         </div>
-        <button type="button" onclick="window.switchTab(9)" class="kartu-cta"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i><span>Atur Target</span></button>
       </div>
     </div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1187,15 +1186,6 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
 
         <!-- ================= PAGE 6: TRYOUT ================= -->
         <section id="page-6" class="hidden space-y-6">
-            <div class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex items-center justify-center gap-2">
-                <button onclick="window.setTOType('utbk')" id="to-tab-utbk" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition-all duration-200 text-center bg-indigo-600 text-white shadow-md">
-                    Tryout UTBK
-                </button>
-                <button onclick="window.setTOType('inten')" id="to-tab-inten" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition-all duration-200 text-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100">
-                    Tryout Mapel INTEN
-                </button>
-            </div>
-
             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
                 <h2 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2" id="to-form-title">
                     <i data-lucide="file-check-2" class="w-5 h-5 text-purple-500"></i> Input Nilai Tryout UTBK
@@ -1245,15 +1235,6 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
 
         <!-- ================= PAGE 7: PROGRESS SAYA ================= -->
         <section id="page-7" class="hidden space-y-6">
-            <div class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex items-center justify-center gap-2">
-                <button onclick="window.setProgressType('utbk')" id="progress-tab-utbk" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition-all duration-200 text-center bg-indigo-600 text-white shadow-md">
-                    Progress UTBK
-                </button>
-                <button onclick="window.setProgressType('inten')" id="progress-tab-inten" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition-all duration-200 text-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100">
-                    Progress Mapel INTEN
-                </button>
-            </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 bg-gradient-to-br from-indigo-600 to-violet-700 text-white p-6 rounded-2xl shadow-lg shadow-indigo-500/10">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Progress Menuju Target Skor</p>
@@ -1390,6 +1371,12 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
                     </button>
                 </div>
                 <div id="settings-achievement-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar"></div>
+            </div>
+
+            <!-- Pengaturan Nilai Tryout -->
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-3 flex items-center gap-2"><i data-lucide="file-check-2" class="w-4 h-4 text-indigo-500"></i> Pengaturan Nilai Tryout</h3>
+                <label class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer"><input id="set-split" type="checkbox" class="split-check mt-0.5 w-4 h-4 accent-indigo-600" onchange="window.toggleLindoSplit(this.checked)"> <span>Pisahkan Literasi B. Indo menjadi Soshum dan Saintek saat input nilai TO. Di catatan progres, nilainya tetap tampil sebagai Literasi B. Indo.</span></label>
             </div>
 
             <!-- Pasang Aplikasi (PWA) -->
@@ -2588,8 +2575,31 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
       <span class="text-rose-500 font-bold bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-900/40">${count} Salah</span>
     </div>`).join("");
   }
-  function setTOType(type) {
+  const LINDO = "Literasi B. Indo", LINDO_S = "Literasi B. Indo Soshum", LINDO_N = "Literasi B. Indo Saintek";
+  let toSplit = null;
+  function prefSplit() { return appData.prefs && typeof appData.prefs.splitLindo === "boolean" ? appData.prefs.splitLindo : true; }
+  function getTOList() { const sp = toSplit === null ? prefSplit() : toSplit; return utbkSubtests.flatMap((x) => x === LINDO ? (sp ? [LINDO_S, LINDO_N] : [LINDO]) : [x]); }
+  function lindoCombined(sc) { const v = [sc[LINDO], sc[LINDO_S], sc[LINDO_N]].map((x) => parseFloat(x) || 0).filter((x) => x > 0); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : 0; }
+  function avgFromScores(sc) {
+    const arr = [];
+    for (const [k, v] of Object.entries(sc)) { if (k === LINDO || k === LINDO_S || k === LINDO_N) continue; const n = parseFloat(v) || 0; if (n > 0) arr.push(n); }
+    const l = lindoCombined(sc); if (l > 0) arr.push(l);
+    return arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) : "0";
+  }
+  function readTOValues() { const o = {}; getTOList().forEach((k, i) => { const el = document.getElementById("to-sub-" + i); if (el && el.value !== "") o[k] = el.value; }); return o; }
+  function fillTOValues(o) { getTOList().forEach((k, i) => { const el = document.getElementById("to-sub-" + i); if (el && o[k] !== undefined) el.value = o[k]; }); }
+  function toggleLindoSplit(on) {
+    const keep = readTOValues();
+    appData.prefs = appData.prefs || {}; appData.prefs.splitLindo = !!on; saveAppData();
+    document.querySelectorAll(".split-check").forEach((c) => { c.checked = !!on; });
+    if (document.getElementById("to-inputs-container")) { setTOType("utbk", !!on); fillTOValues(keep); calculateTOAvg(); }
+    showToast(on ? "Literasi B. Indo dipisah: Soshum dan Saintek." : "Literasi B. Indo digabung kembali.");
+  }
+  function setTOType(type, split) {
+    type = "utbk";
+    if (typeof split === "boolean") toSplit = split; else if (toSplit === null) toSplit = prefSplit();
     currentTOType = type;
+    const splitToggle = `<label class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 mb-3 cursor-pointer"><input type="checkbox" class="split-check w-4 h-4 accent-indigo-600" ${toSplit ? "checked" : ""} onchange="window.toggleLindoSplit(this.checked)"> Pisahkan Literasi B. Indo menjadi Soshum &amp; Saintek</label>`;
     const container = document.getElementById("to-inputs-container");
     const tabUtbk = document.getElementById("to-tab-utbk");
     const tabInten = document.getElementById("to-tab-inten");
@@ -2599,8 +2609,8 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
       if (tabInten) tabInten.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100";
       if (title) title.innerHTML = `<i data-lucide="file-check-2" class="w-4 h-4 text-indigo-500"></i> Input Nilai Tryout UTBK (Skala 0 - 1000)`;
       if (container) {
-        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-        ${utbkSubtests.map((sub, i) => `
+        container.innerHTML = `${splitToggle}<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+        ${getTOList().map((sub, i) => `
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">${sub}</label>
             <input type="number" id="to-sub-${i}" min="0" max="1000" placeholder="0 - 1000" oninput="window.calculateTOAvg()" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold">
@@ -2634,18 +2644,9 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
     if (val > 10) input.value = "10";
   }
   function calculateTOAvg() {
-    const list = currentTOType === "utbk" ? utbkSubtests : intenSubjects;
-    let sum = 0;
-    let count = 0;
-    list.forEach((_, i) => {
-      const el = document.getElementById(`to-sub-${i}`);
-      const val = parseFloat(el?.value || "0") || 0;
-      if (val > 0) {
-        sum += val;
-        count++;
-      }
-    });
-    const avg = count > 0 ? (sum / count).toFixed(1) : "0";
+    const vals = {};
+    getTOList().forEach((k, i) => { const el = document.getElementById(`to-sub-${i}`); vals[k] = parseFloat(el?.value || "0") || 0; });
+    const avg = avgFromScores(vals);
     const preview = document.getElementById("to-avg-preview");
     if (preview) preview.innerText = avg;
     return parseFloat(avg);
@@ -2656,7 +2657,7 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
     const title = document.getElementById("to-title").value.trim();
     const date = document.getElementById("to-date").value;
     const notes = document.getElementById("to-notes").value.trim();
-    const list = currentTOType === "utbk" ? utbkSubtests : intenSubjects;
+    const list = getTOList();
     const scores = {};
     list.forEach((sub, i) => {
       const el = document.getElementById(`to-sub-${i}`);
@@ -2686,12 +2687,12 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
   function editTO(id) {
     const to = appData.toLogs.find((t) => t.id === id);
     if (!to) return;
-    setTOType(to.type);
+    setTOType("utbk", Object.keys(to.scores || {}).some((k) => k === LINDO_S || k === LINDO_N));
     document.getElementById("edit-to-id").value = String(id);
     document.getElementById("to-title").value = to.title;
     document.getElementById("to-date").value = to.date;
     document.getElementById("to-notes").value = to.notes || "";
-    const list = to.type === "utbk" ? utbkSubtests : intenSubjects;
+    const list = getTOList();
     list.forEach((sub, i) => {
       const el = document.getElementById(`to-sub-${i}`);
       if (el) el.value = to.scores[sub] !== void 0 ? String(to.scores[sub]) : "";
@@ -2703,11 +2704,12 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function resetTOForm() {
+    if (toSplit !== null && toSplit !== prefSplit()) { toSplit = prefSplit(); setTOType("utbk"); }
     document.getElementById("edit-to-id").value = "";
     document.getElementById("to-title").value = "";
     document.getElementById("to-date").value = "";
     document.getElementById("to-notes").value = "";
-    const list = currentTOType === "utbk" ? utbkSubtests : intenSubjects;
+    const list = getTOList();
     list.forEach((sub, i) => {
       const el = document.getElementById(`to-sub-${i}`);
       if (el) el.value = "";
@@ -2766,6 +2768,7 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
   `).join("");
   }
   function setProgressType(type) {
+    type = "utbk";
     currentProgressType = type;
     const tabUtbk = document.getElementById("progress-tab-utbk");
     const tabInten = document.getElementById("progress-tab-inten");
@@ -2879,7 +2882,7 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
     };
     const datasets = subjects.map((sub) => ({
       label: sub,
-      data: logs.map((l) => l.scores ? l.scores[sub] || 0 : 0),
+      data: logs.map((l) => l.scores ? (sub === LINDO ? lindoCombined(l.scores) : l.scores[sub] || 0) : 0),
       borderColor: colors[sub] || "#94a3b8",
       borderWidth: 2,
       tension: 0.2
@@ -3267,6 +3270,7 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
     notifDraft = JSON.parse(JSON.stringify(getNotif()));
     $n("n-smart").checked = !!notifDraft.smart; $n("n-sound").checked = !!notifDraft.sound;
     renderPermStatus(); renderNotifTimes(); renderNotifDays(); updateInstallUI();
+    const spc = $n("set-split"); if (spc) spc.checked = prefSplit();
   }
   async function notifRequestPermission() {
     if (permState() === "limited") { renderPermStatus(); return showToast(limitReason(), "error"); }
@@ -3454,6 +3458,7 @@ html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#
     w.notifToggleDay = notifToggleDay;
     w.notifSaveSettings = notifSaveSettings;
     w.installApp = installApp;
+    w.toggleLindoSplit = toggleLindoSplit;
     w.runDiag = runDiag;
     w.dismissInstall = dismissInstall;
     w.changeMonth = changeMonth;
