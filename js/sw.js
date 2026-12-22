@@ -1,10 +1,10 @@
-const VERSION = 'belajarku-v1';
+const VERSION = 'belajarku-v2';
 const CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(VERSION)
-      .then((c) => Promise.allSettled(['./', 'manifest.webmanifest', 'icon.svg'].map((u) => c.add(u))))
+      .then((c) => Promise.allSettled(['./', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].map((u) => c.add(u))))
       .then(() => self.skipWaiting())
   );
 });
@@ -22,6 +22,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // Halaman: ambil versi terbaru, kalau offline pakai cadangan.
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
@@ -31,6 +32,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // File sendiri dan CDN: tampilkan cache dulu, perbarui di belakang.
   if (url.origin === location.origin || CDN.includes(url.hostname)) {
     e.respondWith(
       caches.match(req).then((hit) => {
