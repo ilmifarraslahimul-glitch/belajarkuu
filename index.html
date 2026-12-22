@@ -19,9 +19,10 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%20%3Crect%20width=%22512%22%20height=%22512%22%20fill=%22%23170D33%22%20/%3E%20%3Cg%20transform=%22translate(-25.6%20-38.8)%20scale(1.1)%22%3E%20%3Cpath%20fill=%22%23ffffff%22%20d=%22M256%20128L64%20224l192%2096%20144-72v88h48V224L256%20128zm0%20216l-128-64v64c0%2035.3%2057.3%2064%20128%2064s128-28.7%20128-64v-64l-128%2064z%22%20/%3E%20%3C/g%3E%20%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1305,6 +1306,85 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
                 <div id="settings-achievement-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar"></div>
             </div>
 
+            <!-- Pasang Aplikasi (PWA) -->
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-2 flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-indigo-500"></i> Pasang Aplikasi Belajarku</h3>
+                <p id="install-status" class="text-xs text-slate-500 dark:text-slate-400 mb-3"></p>
+                <button id="install-btn" onclick="window.installApp()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Pasang Aplikasi</button>
+            </div>
+
+            <!-- Pengingat dan Notifikasi -->
+            <div id="notif-card" class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2"><i data-lucide="bell-ring" class="w-5 h-5 text-indigo-500"></i> Pengingat dan Notifikasi</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Notifikasi bisa diatur terhubung ke nomor WA. Masukkan nomor di sini, dan sistem akan mengirim pengingat ke nomor tersebut lewat WA, layaknya orang lain menghubungi. Nama pengirim notifikasi Belajarku adalah <b>chatbot ptn</b>.</p>
+                </div>
+
+                <!-- 11.1 -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2"><h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Izin Notifikasi</h3><span id="n-perm-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold"></span></div>
+                    <p id="n-perm-hint" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+                    <button onclick="window.notifRequestPermission()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl">Aktifkan Izin Notifikasi</button>
+                    <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Nomor WA</label>
+                            <input id="n-wa" type="tel" inputmode="numeric" placeholder="Contoh: 081234567890" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Alamat pengirim WA (gateway)</label>
+                            <input id="n-gw" type="url" placeholder="https://nama-worker.workers.dev" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Pesan WA hanya terkirim kalau nomor dan alamat pengirim sudah diisi. Aplikasi web tidak bisa mengirim WA sendirian, jadi butuh gateway (lihat file <code>wa-gateway-worker.js</code>).</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="window.notifSaveNumber()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl">Simpan nomor</button>
+                        <button onclick="window.notifDeleteNumber()" class="px-4 py-2 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 text-xs font-bold rounded-xl">Hapus nomor</button>
+                    </div>
+                    <p id="n-wa-status" class="text-[11px] font-semibold"></p>
+                </div>
+
+                <!-- 11.2 -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Tes Notifikasi</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="window.notifTestNow()" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl">Tes Notifikasi Sekarang</button>
+                        <button id="n-test5" onclick="window.notifTest5()" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl">Tes 5 Detik (Bisa Minimize)</button>
+                    </div>
+                </div>
+
+                <!-- 11.3 -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Jam Pengingat Belajar</h3>
+                    <div id="n-quick" class="flex flex-wrap gap-2"></div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="n-custom" type="time" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+                        <button onclick="window.notifAddCustom()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl">Tambah Jam Kustom</button>
+                    </div>
+                    <div id="n-times" class="space-y-2"></div>
+                </div>
+
+                <!-- 11.4 -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Hari Pengingat</h3>
+                    <div id="n-presets" class="flex flex-wrap gap-2"></div>
+                    <div id="n-days" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- 11.5 -->
+                <div class="space-y-3">
+                    <label class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200"><input id="n-smart" type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600"> <span>Hanya ingatkan jika belum mengisi progres belajar hari ini (Fitur Cerdas).</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200"><input id="n-sound" type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600"> <span>Bunyikan nada pengingat &amp; getar saat notifikasi muncul.</span></label>
+                </div>
+
+                <!-- 11.6 -->
+                <div class="space-y-2">
+                    <button onclick="window.notifSaveSettings()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl">Simpan Pengaturan Notifikasi</button>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Pengingat berbunyi saat Belajarku terbuka atau berjalan di latar belakang (termasuk saat di-minimize). Kalau aplikasi ditutup total, hanya pesan WA lewat gateway yang tetap bisa dikirim jika sudah dijadwalkan di server.</p>
+                </div>
+            </div>
+
+            <button id="install-pill" onclick="window.installApp()" class="hidden fixed bottom-6 left-6 md:left-72 z-40 px-4 py-3 bg-indigo-600 text-white text-xs font-bold rounded-full shadow-xl items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Pasang Aplikasi <span onclick="event.stopPropagation();window.dismissInstall()" class="ml-1 opacity-70 px-1">✕</span></button>
+
             <!-- Backup & Export/Import -->
             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
                 <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-2 flex items-center gap-2">
@@ -1846,6 +1926,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
     if (tabNum === 1) updateDashboard();
     if (tabNum === 2) renderCalendar();
     if (tabNum === 4) updateSubjectDropdowns();
+    if (tabNum === 9) renderNotifSettings();
     if (tabNum === 5) {
       updateSubjectDropdowns();
       renderMistakes();
@@ -3062,6 +3143,191 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
     };
     r.readAsText(f);
   }
+  /* ===== Pengingat & Notifikasi + Pasang Aplikasi ===== */
+  const NOTIF_TITLE = "chatbot ptn";
+  const QUICK_TIMES = [["07:00", "Pagi"], ["13:00", "Siang"], ["17:00", "Sore"], ["19:30", "Malam"], ["21:00", "Malam"]];
+  const DAY_ORDER = [[1, "Senin"], [2, "Selasa"], [3, "Rabu"], [4, "Kamis"], [5, "Jumat"], [6, "Sabtu"], [0, "Minggu"]];
+  const PRESETS = [["Setiap Hari", [0, 1, 2, 3, 4, 5, 6]], ["Hari Kerja (Senin\u2013Jumat)", [1, 2, 3, 4, 5]], ["Akhir Pekan", [0, 6]]];
+  let notifDraft = null, deferredInstall = null, test5Timer = null;
+  const $n = (id) => document.getElementById(id);
+  function getNotif() {
+    if (!appData.notif) appData.notif = { waNumber: "", gatewayUrl: "", times: ["19:30"], days: [0, 1, 2, 3, 4, 5, 6], smart: true, sound: true, lastFired: {} };
+    appData.notif.lastFired = appData.notif.lastFired || {};
+    return appData.notif;
+  }
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const chip = (on) => "px-3 py-1.5 rounded-xl border text-xs font-semibold transition " + (on ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300");
+  function permState() {
+    if (!("Notification" in window) || !window.isSecureContext) return "limited";
+    return Notification.permission === "granted" ? "granted" : Notification.permission === "denied" ? "denied" : "default";
+  }
+  function renderPermStatus() {
+    const st = permState();
+    const map = { default: ["Belum Diizinkan", "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400", "Klik tombol di bawah, lalu pilih Izinkan di jendela browser."], granted: ["Diizinkan", "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400", "Notifikasi browser aktif."], denied: ["Diblokir", "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400", "Buka pengaturan situs di browser (ikon gembok di address bar), ubah Notifikasi menjadi Izinkan, lalu muat ulang halaman."], limited: ["Dibatasi", "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", "Browser atau perangkat ini membatasi notifikasi. Pastikan membuka lewat https. Di iPhone, pasang dulu aplikasinya lewat Safari: Bagikan, lalu Tambah ke Layar Utama."] };
+    const [label, cls, hint] = map[st];
+    const b = $n("n-perm-badge"); b.textContent = label; b.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold " + cls;
+    $n("n-perm-hint").textContent = hint;
+    const n = getNotif(), s = $n("n-wa-status");
+    if (n.waNumber && n.gatewayUrl) { s.textContent = "WA terhubung ke +" + n.waNumber; s.className = "text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"; }
+    else if (n.waNumber) { s.textContent = "Nomor +" + n.waNumber + " tersimpan, tapi alamat pengirim WA belum diisi, jadi pesan WA belum terkirim."; s.className = "text-[11px] font-semibold text-amber-600 dark:text-amber-400"; }
+    else { s.textContent = "Nomor WA belum disimpan."; s.className = "text-[11px] font-semibold text-slate-400"; }
+  }
+  function renderNotifTimes() {
+    const d = notifDraft;
+    $n("n-quick").innerHTML = QUICK_TIMES.map(([t, l]) => `<button onclick="window.notifToggleQuick('${t}')" class="${chip(d.times.includes(t))}">${t} (${l})</button>`).join("");
+    d.times.sort();
+    $n("n-times").innerHTML = d.times.length ? d.times.map((t, i) => `<div class="flex items-center gap-2"><input type="time" value="${t}" onchange="window.notifEditTime(${i},this.value)" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-sm"><button onclick="window.notifDeleteTime(${i})" class="px-3 py-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 rounded-xl">Hapus</button></div>`).join("") : '<p class="text-[11px] text-slate-400">Belum ada jam pengingat.</p>';
+  }
+  function renderNotifDays() {
+    const d = notifDraft, key = [...d.days].sort().join();
+    $n("n-presets").innerHTML = PRESETS.map(([l, a], i) => `<button onclick="window.notifPreset(${i})" class="${chip(key === [...a].sort().join())}">${l}</button>`).join("");
+    $n("n-days").innerHTML = DAY_ORDER.map(([v, l]) => `<button onclick="window.notifToggleDay(${v})" class="${chip(d.days.includes(v))}">${l}</button>`).join("");
+  }
+  function renderNotifSettings() {
+    if (!$n("notif-card")) return;
+    notifDraft = JSON.parse(JSON.stringify(getNotif()));
+    $n("n-wa").value = notifDraft.waNumber ? "0" + notifDraft.waNumber.slice(2) : "";
+    $n("n-gw").value = notifDraft.gatewayUrl || "";
+    $n("n-smart").checked = !!notifDraft.smart; $n("n-sound").checked = !!notifDraft.sound;
+    renderPermStatus(); renderNotifTimes(); renderNotifDays(); updateInstallUI();
+  }
+  function normWA(v) {
+    let d = String(v).replace(/\D/g, "");
+    if (d.startsWith("0")) d = "62" + d.slice(1); else if (d.startsWith("8")) d = "62" + d;
+    return /^62\d{8,13}$/.test(d) ? d : "";
+  }
+  function notifSaveNumber() {
+    const num = normWA($n("n-wa").value), gw = $n("n-gw").value.trim();
+    if (!num) return showToast("Nomor WA tidak valid. Contoh: 081234567890", "error");
+    if (gw && !/^https:\/\//i.test(gw)) return showToast("Alamat pengirim harus diawali https://", "error");
+    const n = getNotif(); n.waNumber = num; n.gatewayUrl = gw; saveAppData(); renderPermStatus();
+    showToast(gw ? "Nomor WA tersimpan." : "Nomor tersimpan. Isi alamat pengirim agar WA bisa terkirim.", gw ? "success" : "info");
+  }
+  function notifDeleteNumber() {
+    const n = getNotif(); n.waNumber = ""; n.gatewayUrl = ""; saveAppData(); $n("n-wa").value = ""; $n("n-gw").value = ""; renderPermStatus(); showToast("Nomor WA dihapus.");
+  }
+  async function notifRequestPermission() {
+    if (permState() === "limited") { renderPermStatus(); return showToast("Browser ini membatasi notifikasi. Lihat keterangan di atas.", "error"); }
+    if (permState() === "denied") { renderPermStatus(); return showToast("Notifikasi diblokir. Izinkan lewat pengaturan situs di browser.", "error"); }
+    try { await Notification.requestPermission(); } catch (e) { /* browser lama memakai callback */ }
+    renderPermStatus();
+    showToast(permState() === "granted" ? "Izin notifikasi aktif." : "Izin belum diberikan.", permState() === "granted" ? "success" : "error");
+  }
+  function playTone() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext, ctx = new C(); let t = ctx.currentTime;
+      [880, 1175, 1568].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; o.type = "sine"; g.gain.setValueAtTime(0.0001, t + i * 0.18); g.gain.exponentialRampToValueAtTime(0.25, t + i * 0.18 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.18 + 0.16); o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.18); o.stop(t + i * 0.18 + 0.17); });
+    } catch (e) { /* audio diblokir */ }
+  }
+  async function showSysNotif(body, tag) {
+    const n = getNotif(), pat = [200, 100, 200, 100, 300];
+    const opts = { body, icon: "assets/icon-192.png", badge: "assets/icon-192.png", tag: tag || "belajarku", renotify: true, silent: !n.sound, data: { url: "./" } };
+    if (n.sound) opts.vibrate = pat;
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg && reg.showNotification) await reg.showNotification(NOTIF_TITLE, opts); else new Notification(NOTIF_TITLE, opts);
+    if (n.sound) { playTone(); try { navigator.vibrate && navigator.vibrate(pat); } catch (e) { /* tidak didukung */ } }
+  }
+  async function sendWA(message) {
+    const n = getNotif();
+    if (!n.waNumber) return { ok: false, why: "nomor WA belum disimpan" };
+    if (!n.gatewayUrl) return { ok: false, why: "alamat pengirim WA belum diisi" };
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000);
+    try {
+      const r = await fetch(n.gatewayUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: n.waNumber, message: "*" + NOTIF_TITLE + "*\n" + message }), signal: ac.signal });
+      return r.ok ? { ok: true } : { ok: false, why: "gateway membalas error " + r.status };
+    } catch (e) { return { ok: false, why: "gateway tidak bisa dihubungi" }; } finally { clearTimeout(to); }
+  }
+  function reminderText() {
+    const nm = (appData.profile && appData.profile.name || "").trim(), hi = nm ? "Hai " + nm + ", " : "Hai, ";
+    const list = [hi + "waktunya belajar UTBK. Catat progres hari ini ya!", hi + "belum ada catatan belajar hari ini. Mulai 25 menit saja?", hi + "sedikit demi sedikit, kamu makin dekat dengan PTN impian."];
+    return list[Math.floor(Math.random() * list.length)];
+  }
+  async function runTest(label) {
+    const msg = "Tes notifikasi" + label + " berhasil. Ini pesan percobaan dari Belajarku.";
+    try { await showSysNotif(msg, "tes"); showToast("Notifikasi browser ditampilkan."); } catch (e) { showToast("Notifikasi gagal ditampilkan: " + e.message, "error"); }
+    const n = getNotif();
+    if (n.waNumber) { const r = await sendWA(msg); showToast(r.ok ? "Pesan WA terkirim ke +" + n.waNumber : "WA tidak terkirim: " + r.why, r.ok ? "success" : "error"); }
+  }
+  function needPerm() {
+    if (permState() === "granted") return false;
+    renderPermStatus();
+    showToast("Izin notifikasi belum aktif, jadi tes tidak dijalankan. Klik Aktifkan Izin Notifikasi dulu.", "error");
+    return true;
+  }
+  function notifTestNow() { if (!needPerm()) runTest(""); }
+  function notifTest5() {
+    if (needPerm() || test5Timer) return;
+    const btn = $n("n-test5"), due = Date.now() + 5000; let done = false;
+    const tick = () => {
+      const left = Math.ceil((due - Date.now()) / 1000);
+      if (left > 0) { btn.textContent = "Menunggu " + left + " detik\u2026"; return; }
+      if (done) return; done = true;
+      clearInterval(test5Timer); test5Timer = null; document.removeEventListener("visibilitychange", tick);
+      btn.textContent = "Tes 5 Detik (Bisa Minimize)"; runTest(" 5 detik");
+    };
+    showToast("Silakan minimize aplikasi. Notifikasi muncul dalam 5 detik.", "info");
+    test5Timer = setInterval(tick, 250); document.addEventListener("visibilitychange", tick); tick();
+  }
+  const timeOK = (v) => /^\d{2}:\d{2}$/.test(v);
+  function notifToggleQuick(t) { const a = notifDraft.times, i = a.indexOf(t); i < 0 ? a.push(t) : a.splice(i, 1); renderNotifTimes(); }
+  function notifAddCustom() {
+    const v = $n("n-custom").value;
+    if (!timeOK(v)) return showToast("Pilih jam dulu.", "error");
+    if (notifDraft.times.includes(v)) return showToast("Jam itu sudah ada.", "info");
+    notifDraft.times.push(v); $n("n-custom").value = ""; renderNotifTimes();
+  }
+  function notifEditTime(i, v) {
+    if (!timeOK(v) || notifDraft.times.some((t, j) => j !== i && t === v)) { renderNotifTimes(); return showToast("Jam tidak valid atau sudah ada.", "error"); }
+    notifDraft.times[i] = v; renderNotifTimes();
+  }
+  function notifDeleteTime(i) { notifDraft.times.splice(i, 1); renderNotifTimes(); }
+  function notifPreset(i) { notifDraft.days = [...PRESETS[i][1]]; renderNotifDays(); }
+  function notifToggleDay(v) { const a = notifDraft.days, i = a.indexOf(v); i < 0 ? a.push(v) : a.splice(i, 1); renderNotifDays(); }
+  function notifSaveSettings() {
+    if (!notifDraft.days.length) return showToast("Pilih minimal satu hari.", "error");
+    const n = getNotif();
+    n.times = [...new Set(notifDraft.times)].sort(); n.days = [...notifDraft.days].sort();
+    n.smart = $n("n-smart").checked; n.sound = $n("n-sound").checked; n.lastFired = {};
+    saveAppData(); notifDraft = JSON.parse(JSON.stringify(n));
+    showToast(permState() === "granted" ? "Pengaturan notifikasi tersimpan." : "Pengaturan tersimpan, tapi izin notifikasi belum aktif.", permState() === "granted" ? "success" : "info");
+  }
+  const localDate = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  function hasLogToday() { const a = localDate(new Date()), b = new Date().toISOString().split("T")[0]; return (appData.studyLogs || []).some((l) => l.date === a || l.date === b); }
+  async function checkReminders() {
+    const n = getNotif(), now = new Date(), today = localDate(now);
+    if (!n.times.length || !n.days.includes(now.getDay())) return;
+    const mins = now.getHours() * 60 + now.getMinutes();
+    for (const t of n.times) {
+      const [h, m] = t.split(":").map(Number), diff = mins - (h * 60 + m);
+      if (diff < 0 || diff > 10 || n.lastFired[t] === today) continue;
+      n.lastFired[t] = today; saveAppData();
+      if (n.smart && hasLogToday()) continue;
+      const msg = reminderText();
+      if (permState() === "granted") { try { await showSysNotif(msg, "pengingat-" + t); } catch (e) { /* abaikan */ } }
+      if (!document.hidden) showToast(msg, "info");
+      sendWA(msg);
+    }
+  }
+  const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+  function updateInstallUI() {
+    const pill = $n("install-pill"), st = $n("install-status"), btn = $n("install-btn");
+    if (!st) return;
+    if (isStandalone()) { st.textContent = "Belajarku sudah berjalan sebagai aplikasi."; btn.classList.add("hidden"); pill.classList.add("hidden"); return; }
+    btn.classList.remove("hidden");
+    st.textContent = deferredInstall ? "Pasang Belajarku di layar utama supaya terbuka seperti aplikasi dan tetap bisa dipakai offline." : isIOS() ? "Di iPhone: buka lewat Safari, tap tombol Bagikan, lalu pilih Tambah ke Layar Utama." : "Kalau tombol belum bekerja, buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
+    const hide = localStorage.getItem("belajarku_install_dismissed") === "1";
+    pill.classList.toggle("hidden", !deferredInstall || hide); pill.classList.toggle("flex", !!deferredInstall && !hide);
+  }
+  async function installApp() {
+    if (!deferredInstall) { showToast(isIOS() ? "Buka lewat Safari, tap Bagikan, lalu Tambah ke Layar Utama." : "Buka menu browser lalu pilih Instal aplikasi.", "info"); return; }
+    deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) { /* abaikan */ }
+    deferredInstall = null; updateInstallUI();
+  }
+  function dismissInstall() { localStorage.setItem("belajarku_install_dismissed", "1"); updateInstallUI(); }
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; updateInstallUI(); });
+  window.addEventListener("appinstalled", () => { deferredInstall = null; updateInstallUI(); showToast("Belajarku terpasang sebagai aplikasi."); });
+  setTimeout(() => { updateInstallUI(); checkReminders(); setInterval(checkReminders, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) checkReminders(); }); }, 1500);
   function registerGlobals() {
     const w = window;
     w.switchTab = switchTab;
@@ -3069,6 +3335,20 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
     w.toggleMobileSidebar = toggleMobileSidebar;
     w.toggleTheme = toggleTheme;
     w.showToast = showToast;
+    w.notifRequestPermission = notifRequestPermission;
+    w.notifSaveNumber = notifSaveNumber;
+    w.notifDeleteNumber = notifDeleteNumber;
+    w.notifTestNow = notifTestNow;
+    w.notifTest5 = notifTest5;
+    w.notifToggleQuick = notifToggleQuick;
+    w.notifAddCustom = notifAddCustom;
+    w.notifEditTime = notifEditTime;
+    w.notifDeleteTime = notifDeleteTime;
+    w.notifPreset = notifPreset;
+    w.notifToggleDay = notifToggleDay;
+    w.notifSaveSettings = notifSaveSettings;
+    w.installApp = installApp;
+    w.dismissInstall = dismissInstall;
     w.changeMonth = changeMonth;
     w.selectCalendarDate = selectCalendarDate;
     w.closeDetailCard = closeDetailCard;
