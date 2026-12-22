@@ -1,5 +1,5 @@
 /**
- * BELAJARKU 5.0.0 — Main SPA Application Controller
+ * BELAJARKU 5.0.1 — Main SPA Application Controller
  * Coordinates database initialization, 9-menu SPA routing, collapsible sidebar,
  * mobile drawer, theme switching, online/offline indicator, PWA, and notifications.
  */
