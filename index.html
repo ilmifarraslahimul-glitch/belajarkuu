@@ -1310,7 +1310,9 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
                 <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-2 flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-indigo-500"></i> Pasang Aplikasi Belajarku</h3>
                 <p id="install-status" class="text-xs text-slate-500 dark:text-slate-400 mb-3"></p>
-                <button id="install-btn" onclick="window.installApp()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Pasang Aplikasi</button>
+                <div class="flex flex-wrap gap-2"><button id="install-btn" onclick="window.installApp()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Pasang Aplikasi</button>
+                <button onclick="window.runDiag()" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl">Cek Masalah Pemasangan &amp; Notifikasi</button></div>
+                <pre id="diag-out" class="hidden mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] leading-relaxed whitespace-pre-wrap break-words text-slate-700 dark:text-slate-300"></pre>
             </div>
 
             <!-- Pengingat dan Notifikasi -->
@@ -3142,13 +3144,21 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
   }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const chip = (on) => "px-3 py-1.5 rounded-xl border text-xs font-semibold transition " + (on ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300");
+  const inFrame = () => { try { return window.top !== window; } catch (e) { return true; } };
+  function limitReason() {
+    if (location.protocol === "file:") return "Halaman dibuka dari file di komputer (file://). Notifikasi dan pemasangan hanya jalan lewat alamat https, misalnya GitHub Pages.";
+    if (!window.isSecureContext) return "Alamat situs belum https. Buka lewat alamat https.";
+    if (inFrame()) return "Halaman dibuka di dalam bingkai atau pratinjau. Buka alamat situs di tab browser sendiri.";
+    if (!("Notification" in window)) return isIOS() ? "iPhone hanya mengizinkan notifikasi untuk aplikasi yang sudah dipasang ke Layar Utama (iOS 16.4 ke atas). Pasang dulu lewat Safari: Bagikan, lalu Tambah ke Layar Utama." : "Browser ini tidak mendukung notifikasi. Coba Chrome atau Edge.";
+    return "";
+  }
   function permState() {
-    if (!("Notification" in window) || !window.isSecureContext) return "limited";
+    if (limitReason()) return "limited";
     return Notification.permission === "granted" ? "granted" : Notification.permission === "denied" ? "denied" : "default";
   }
   function renderPermStatus() {
     const st = permState();
-    const map = { default: ["Belum Diizinkan", "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400", "Klik tombol di bawah, lalu pilih Izinkan di jendela browser."], granted: ["Diizinkan", "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400", "Notifikasi browser aktif."], denied: ["Diblokir", "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400", "Buka pengaturan situs di browser (ikon gembok di address bar), ubah Notifikasi menjadi Izinkan, lalu muat ulang halaman."], limited: ["Dibatasi", "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", "Browser atau perangkat ini membatasi notifikasi. Pastikan membuka lewat https. Di iPhone, pasang dulu aplikasinya lewat Safari: Bagikan, lalu Tambah ke Layar Utama."] };
+    const map = { default: ["Belum Diizinkan", "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400", "Klik tombol di bawah, lalu pilih Izinkan di jendela browser."], granted: ["Diizinkan", "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400", "Notifikasi browser aktif."], denied: ["Diblokir", "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400", "Buka pengaturan situs di browser (ikon gembok di address bar), ubah Notifikasi menjadi Izinkan, lalu muat ulang halaman."], limited: ["Dibatasi", "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", limitReason()] };
     const [label, cls, hint] = map[st];
     const b = $n("n-perm-badge"); b.textContent = label; b.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold " + cls;
     $n("n-perm-hint").textContent = hint;
@@ -3171,7 +3181,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
     renderPermStatus(); renderNotifTimes(); renderNotifDays(); updateInstallUI();
   }
   async function notifRequestPermission() {
-    if (permState() === "limited") { renderPermStatus(); return showToast("Browser ini membatasi notifikasi. Lihat keterangan di atas.", "error"); }
+    if (permState() === "limited") { renderPermStatus(); return showToast(limitReason(), "error"); }
     if (permState() === "denied") { renderPermStatus(); return showToast("Notifikasi diblokir. Izinkan lewat pengaturan situs di browser.", "error"); }
     try { await Notification.requestPermission(); } catch (e) { /* browser lama memakai callback */ }
     renderPermStatus();
@@ -3280,6 +3290,40 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
     if (!bad.length && "serviceWorker" in navigator && !(await navigator.serviceWorker.getRegistration())) bad.push("sw.js belum aktif, muat ulang halaman satu kali");
     return bad;
   }
+  async function runDiagnostics() {
+    const L = [], tips = [], ok = (b, t) => L.push((b ? "\u2705 " : "\u274C ") + t), ua = navigator.userAgent;
+    const secure = location.protocol === "https:" || location.hostname === "localhost";
+    const inApp = /FBAN|FBAV|Instagram|Line\/|; wv\)|MicroMessenger|TikTok|Snapchat/i.test(ua);
+    ok(secure, "Alamat aman: " + location.origin);
+    ok(!inFrame(), "Dibuka di tab sendiri, bukan di dalam bingkai");
+    ok(!inApp, "Dibuka di browser biasa, bukan browser di dalam aplikasi lain");
+    ok("Notification" in window, "Browser mendukung notifikasi" + ("Notification" in window ? " (izin: " + Notification.permission + ")" : ""));
+    ok("serviceWorker" in navigator, "Browser mendukung service worker");
+    let reg = null; try { reg = await navigator.serviceWorker.getRegistration(); } catch (e) { /* abaikan */ }
+    ok(!!reg, "Service worker aktif" + (window.__swError ? " (galat: " + window.__swError + ")" : ""));
+    let missing = 0;
+    for (const f of ["manifest.webmanifest", "sw.js", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png"]) {
+      let st = "gagal dimuat", good = false;
+      try { const r = await fetch(f, { cache: "no-store" }); st = r.status; good = r.ok; } catch (e) { /* abaikan */ }
+      if (!good) missing++; ok(good, f + " (" + st + ")");
+    }
+    L.push((deferredInstall ? "\u2705" : "\u274C") + " Browser menawarkan pemasangan");
+    L.push("\u2139\uFE0F Sedang berjalan sebagai aplikasi: " + (isStandalone() ? "ya" : "tidak"));
+    if (location.protocol === "file:") tips.push("Kamu membuka file langsung dari komputer. Unggah ke GitHub Pages lalu buka alamat https-nya.");
+    else if (!secure) tips.push("Buka lewat alamat yang diawali https://");
+    if (inFrame()) tips.push("Buka alamat situs di tab sendiri, bukan di pratinjau atau iframe.");
+    if (inApp) tips.push("Salin alamat situs lalu buka di Chrome (Android) atau Safari (iPhone).");
+    if (missing) tips.push("Ada file yang belum terunggah (tanda \u274C di atas). Unggah file tersebut ke GitHub, di folder yang sama dengan index.html.");
+    if (!reg && "serviceWorker" in navigator && secure && !missing) tips.push("Muat ulang halaman satu kali dengan Ctrl+Shift+R, lalu cek lagi.");
+    if (/Firefox/i.test(ua) && !/Android/i.test(ua)) tips.push("Firefox di komputer tidak bisa memasang aplikasi. Pakai Chrome atau Edge.");
+    if (isIOS()) tips.push("iPhone: pasang lewat Safari (Bagikan, lalu Tambah ke Layar Utama). Notifikasi baru bisa diaktifkan setelah dibuka dari ikon di Layar Utama.");
+    if (secure && !inFrame() && !missing && reg && !deferredInstall && !isIOS() && !isStandalone()) tips.push("Semua syarat terpenuhi tapi tombol belum muncul. Biasanya karena aplikasi pernah dipasang sebelumnya (hapus dulu, lalu coba lagi), atau pilih Instal aplikasi di menu browser.");
+    if (Notification.permission === "denied") tips.push("Notifikasi diblokir. Klik ikon gembok di address bar, ubah Notifikasi menjadi Izinkan, lalu muat ulang.");
+    L.push("\n" + (tips.length ? "Yang perlu diperbaiki:\n- " + tips.join("\n- ") : "Tidak ada masalah yang terdeteksi."));
+    L.push("\nBrowser: " + ua.slice(0, 110));
+    return L.join("\n");
+  }
+  async function runDiag() { const o = $n("diag-out"); o.classList.remove("hidden"); o.textContent = "Memeriksa\u2026"; o.textContent = await runDiagnostics(); }
   async function installApp() {
     if (!deferredInstall) {
       if (isIOS()) return showToast("Buka lewat Safari, tap Bagikan, lalu Tambah ke Layar Utama.", "info");
@@ -3312,6 +3356,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
     w.notifToggleDay = notifToggleDay;
     w.notifSaveSettings = notifSaveSettings;
     w.installApp = installApp;
+    w.runDiag = runDiag;
     w.dismissInstall = dismissInstall;
     w.changeMonth = changeMonth;
     w.selectCalendarDate = selectCalendarDate;
@@ -3393,7 +3438,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 <script>
 /* PWA: service worker + status koneksi */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>{window.__swError=e.message}));
 }
 window.addEventListener('offline',()=>window.showToast&&window.showToast('Kamu sedang offline. Data tetap tersimpan di perangkat.','error'));
 window.addEventListener('online',()=>window.showToast&&window.showToast('Kembali online.','success'));
