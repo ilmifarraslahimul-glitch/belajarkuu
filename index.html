@@ -625,6 +625,42 @@ html:not(.dark):not([data-theme="dark"]) .utbk-countdown-number{text-shadow:none
 .hero-score .hero-stat-label{opacity:.75}
 .hero-score #dash-target-score{font-size:1.9rem;line-height:1.05;font-weight:900;color:#0e7490}
 </style>
+<style id="redesign3">
+.kartu{position:relative;overflow:hidden;border-radius:1.75rem;padding:1.25rem;color:#1e1b4b;background:linear-gradient(135deg,#f7f5ff,#efeafc 50%,#e5ddfb);border:1px solid #ddd6fe;box-shadow:0 18px 42px -14px rgba(91,33,182,.16)}
+@media (min-width:640px){.kartu{padding:1.75rem}}
+.kartu-deco{position:absolute;border-radius:9999px;pointer-events:none}
+.kartu-deco.d1{right:-4rem;top:-4rem;width:16rem;height:16rem;border:1px solid rgba(196,181,253,.4);background:rgba(255,255,255,.35)}
+.kartu-deco.d2{bottom:-6rem;right:6rem;width:14rem;height:14rem;background:rgba(221,214,254,.45)}
+.kartu-emblem{width:5rem;height:5rem;border-radius:1rem!important;background:#fff!important;border:1px solid #e4ddfb!important;box-shadow:0 12px 28px -8px rgba(91,33,182,.14)}
+.kartu-emblem .univ-logo-placeholder{width:2.5rem;height:2.5rem;color:#5b21b6}
+@media (min-width:640px){.kartu-emblem{width:7rem;height:7rem;border-radius:1.5rem!important}.kartu-emblem .univ-logo-placeholder{width:3.25rem;height:3.25rem}}
+.kartu-muted{color:#5b527a}
+.kartu-chip{border-radius:9999px;background:rgba(255,255,255,.85);padding:.125rem .65rem;font-size:.7rem;font-weight:600;letter-spacing:.03em;color:#5b21b6;border:1px solid #ddd6fe}
+.kartu-tile{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.75rem;background:#f3effe;color:#5b21b6}
+.kartu-field .kartu-tile{background:#ede9fe}
+.kartu-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#645a88}
+.kartu-score{display:flex;align-items:center;gap:.75rem;border-radius:1rem;background:#fff;padding:.65rem .9rem;border:1px solid #e4ddfb;box-shadow:0 10px 24px -8px rgba(91,33,182,.12)}
+.kartu-score .num{font-size:1.5rem;font-weight:800;line-height:1;color:#1e1b4b;font-variant-numeric:tabular-nums}
+.kartu-unit{font-size:.72rem;font-weight:600;color:#94a3b8}
+.kartu-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;border-radius:1rem;background:#5b21b6;color:#fff;padding:0 1.1rem;font-size:.8rem;font-weight:700;box-shadow:0 10px 22px -6px rgba(91,33,182,.32)}
+.kartu-cta:hover{background:#4c1d95}
+.kartu-field{display:flex;align-items:center;gap:.9rem;text-align:left;border-radius:1rem;border:1px solid #ddd6fe;background:rgba(255,255,255,.8);padding:.8rem 1rem;min-width:0}
+.kartu-field:hover{background:#fff}
+.kartu-field .val{display:block;font-weight:700;font-size:.95rem;color:#1e1b4b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.dark .kartu,html[data-theme="dark"] .kartu{color:#f5f3ff;background:linear-gradient(135deg,#1c1536,#17122b 55%,#120e24);border-color:rgba(255,255,255,.1);box-shadow:0 18px 42px -16px rgba(0,0,0,.7)}
+html.dark .kartu-deco.d1,html[data-theme="dark"] .kartu-deco.d1{border-color:rgba(196,181,253,.15);background:rgba(255,255,255,.03)}
+html.dark .kartu-deco.d2,html[data-theme="dark"] .kartu-deco.d2{background:rgba(124,77,219,.14)}
+html.dark .kartu-muted,html[data-theme="dark"] .kartu-muted{color:#c4b8e8}
+html.dark .kartu-chip,html[data-theme="dark"] .kartu-chip{background:rgba(255,255,255,.1);color:#ddd6fe;border-color:rgba(255,255,255,.16)}
+html.dark .kartu-tile,html[data-theme="dark"] .kartu-tile,html.dark .kartu-field .kartu-tile,html[data-theme="dark"] .kartu-field .kartu-tile{background:rgba(255,255,255,.1);color:#c4b5fd}
+html.dark .kartu-label,html[data-theme="dark"] .kartu-label{color:#b6a9dc}
+html.dark .kartu-score,html[data-theme="dark"] .kartu-score{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none}
+html.dark .kartu-score .num,html[data-theme="dark"] .kartu-score .num,html.dark .kartu-field .val,html[data-theme="dark"] .kartu-field .val{color:#fff}
+html.dark .kartu-field,html[data-theme="dark"] .kartu-field{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+html.dark .kartu-field:hover,html[data-theme="dark"] .kartu-field:hover{background:rgba(255,255,255,.1)}
+html.dark .kartu-cta,html[data-theme="dark"] .kartu-cta{background:#7c4ddb}
+html.dark .kartu-cta:hover,html[data-theme="dark"] .kartu-cta:hover{background:#6a3bc2}
+</style>
 </head>
 <body id="app-body" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col md:flex-row transition-colors duration-200 relative">
 
@@ -776,32 +812,48 @@ html:not(.dark):not([data-theme="dark"]) .utbk-countdown-number{text-shadow:none
         <section id="page-1" class="space-y-6 animate-fadeIn">
             <!-- Profile Banner & UTBK CALLING -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800/80 shadow-sm transition-all duration-300">
-                <div class="flex flex-col xl:flex-row items-stretch justify-between gap-6">
+                <div class="flex flex-col items-stretch justify-between gap-6">
                     <!-- User Profile Column -->
-                    <div class="hero-univ flex-1 min-w-[280px] rounded-3xl p-5 sm:p-6 text-white flex flex-col gap-5">
-  <div class="flex items-center gap-4 sm:gap-5">
-    <div class="univ-logo-container univ-logo-xl flex-shrink-0 flex items-center justify-center overflow-hidden">
-      <i data-lucide="building-2" class="w-12 h-12 univ-logo-placeholder" id="dash-logo-placeholder"></i>
-      <img id="dash-univ-logo" src="" class="w-full h-full object-contain hidden p-2" alt="Logo Univ">
+                    <section class="kartu" aria-label="Ringkasan Target Siswa Ambis">
+  <span class="kartu-deco d1" aria-hidden="true"></span><span class="kartu-deco d2" aria-hidden="true"></span>
+  <div class="relative z-10 flex flex-col gap-5 sm:gap-6">
+    <div class="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+        <div class="kartu-emblem univ-logo-container flex-shrink-0 flex items-center justify-center overflow-hidden">
+          <i data-lucide="school" class="univ-logo-placeholder" id="dash-logo-placeholder"></i>
+          <img id="dash-univ-logo" src="" class="w-full h-full object-contain hidden p-2" alt="Logo Univ">
+        </div>
+        <div class="flex flex-col gap-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="kartu-muted text-xs sm:text-sm font-medium">Halo, pejuang PTN 👋</span>
+            <span class="kartu-chip">SNBT 2027</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words" id="dash-user-name">Siswa Ambis</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3">
+        <div class="kartu-score">
+          <span class="kartu-tile"><i data-lucide="trophy" class="w-5 h-5"></i></span>
+          <div class="flex flex-col min-w-0">
+            <span class="kartu-label">Target Skor</span>
+            <div class="flex items-baseline gap-1.5"><span class="num" id="dash-target-score">0</span><span class="kartu-unit">UTBK</span></div>
+          </div>
+        </div>
+        <button type="button" onclick="window.switchTab(9)" class="kartu-cta"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i><span>Atur Target</span></button>
+      </div>
     </div>
-    <div class="min-w-0"><p class="text-xs sm:text-sm font-semibold opacity-90">Halo, pejuang PTN 👋</p>
-      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words leading-tight" id="dash-user-name">Siswa Ambis</h2></div>
-  </div>
-  <div class="hero-stat flex items-center gap-3">
-    <span class="hero-stat-icon"><i data-lucide="target" class="w-5 h-5"></i></span>
-    <div class="min-w-0"><p class="hero-stat-label">Target Univ</p><p class="hero-stat-value text-base sm:text-lg" id="dash-target-univ">Belum Diatur</p></div>
-  </div>
-  <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3">
-    <div class="hero-stat flex items-center gap-3 min-w-0">
-      <span class="hero-stat-icon"><i data-lucide="graduation-cap" class="w-5 h-5"></i></span>
-      <div class="min-w-0"><p class="hero-stat-label">Jurusan</p><p class="hero-stat-value text-sm sm:text-base" id="dash-target-major">Belum Diatur</p></div>
-    </div>
-    <div class="hero-stat hero-score flex items-center gap-3">
-      <span class="hero-stat-icon"><i data-lucide="trophy" class="w-5 h-5"></i></span>
-      <div><p class="hero-stat-label">Target Skor</p><p class="hero-stat-value" id="dash-target-score">0</p></div>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <button type="button" onclick="window.switchTab(9)" class="kartu-field">
+        <span class="kartu-tile"><i data-lucide="landmark" class="w-5 h-5"></i></span>
+        <div class="flex flex-col min-w-0"><span class="kartu-label">Target Univ</span><span class="val" id="dash-target-univ">Belum Diatur</span></div>
+      </button>
+      <button type="button" onclick="window.switchTab(9)" class="kartu-field">
+        <span class="kartu-tile"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+        <div class="flex flex-col min-w-0"><span class="kartu-label">Jurusan</span><span class="val" id="dash-target-major">Belum Diatur</span></div>
+      </button>
     </div>
   </div>
-</div>
+</section>
 <!-- UTBK Calling Card (Prominent, High-Contrast & Balanced) -->
                     <div class="utbk-calling-card p-5 sm:p-6 rounded-2xl flex flex-row items-center justify-between gap-4 sm:gap-6 min-w-[300px] sm:min-w-[360px] md:min-w-[400px] relative overflow-hidden transition-all duration-300 flex-1">
                         <!-- Left: Header Badge, Days Number, and Live Timer -->
