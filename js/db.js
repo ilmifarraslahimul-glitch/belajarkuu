@@ -1,5 +1,5 @@
 /**
- * BELAJARKU 5.0.0 — Unified Data & Persistence Layer
+ * BELAJARKU 5.5.8 — Unified Data & Persistence Layer
  * Combines IndexedDB (primary data + photos) and localStorage (lightweight UI prefs).
  * Auto-detects existing DB versions safely without VersionError or destructive resets,
  * with automatic fallback storage if IndexedDB is blocked by browser privacy settings.
